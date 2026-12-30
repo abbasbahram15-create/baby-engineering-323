@@ -1,0 +1,21 @@
+// Wages: days not paid yet, advances in two currencies, a worker who left (lines 12, OF-10, OF-11)
+const test=require('node:test'), assert=require('node:assert'); const R=require('../rules_core.js'); const {mrSettle}=require('../mreq_core.js');
+const W='2026-11-28', att={'2026-11-28':{date:'x',by:'a',m_a:'p',m_b:'p'},'2026-12-03':{m_a:'h',m_b:''},'2026-12-04':{m_b:'a'},'2026-12-05':{m_b:'a'},meta:{m_a:'p'}};
+test('the pay week starts on Saturday',()=>{ assert.deepEqual(['2026-11-27','2026-11-28','2026-12-04','2026-12-05','2027-01-01'].map(R.payWeek),['2026-11-21',W,W,'2026-12-05','2026-12-26']); });
+test('days not paid yet, paid too much, several payments of one week',()=>{ const gap=pays=>R.weekGap(R.wageBooks(att,pays).a,W); const x=(days,o)=>Object.assign({workerId:'a',from:W,days},o);
+  assert.equal(gap([]),1.5); assert.equal(gap([x(1)]),0.5); assert.equal(gap([x(1),x(0.5)]),0); assert.equal(gap([x(2)]),-0.5); assert.equal(gap([x(0,{imported:'i'})]),0,'an imported payment of that week'); assert.equal(gap([x(0,{imported:'i',from:'2026-12-01'})]),0,'imported on a Tuesday');
+  assert.deepEqual(R.openWeeks(R.wageBooks(att,[]).a),[{from:W,days:1.5}]); assert.deepEqual(R.openWeeks(R.NO_WAGES),[]); });
+test('advances: each at its own rate, less what was deducted and paid back',()=>{ const A=(amount,cur,fx,k)=>({amount,cur,fx,k:k||1}), rest=(l,to,dec)=>R.advanceRest(l,to||'IQD',dec||0,mrSettle);
+  assert.equal(rest([A(100,'USD',1315)]).bal,131500); assert.equal(rest([A(250000,'IQD'),A(165000,'IQD',0,-1)]).bal,85000); assert.equal(rest([A(131500,'IQD',1315)],'USD',2).bal,100);
+  assert.equal(rest([A(33.35,'USD',1315),A(43855,'IQD',1,-1)]).bal,0,'0.25 dinars are nothing'); assert.equal(rest([A(0.01,'USD',1)],'USD',2).bal,0.01); assert.equal(rest([A(50000,'IQD'),A(60000,'IQD',1,-1)]).bal,0,'never below 0');
+  const n=rest([A(100,'USD',null),A(5000,'IQD')]); assert.equal(n.bal,5000); assert.equal(n.no.length,1); assert.equal(rest([A(0,'USD',null)]).no.length,0); assert.equal(rest([A(100,'USD',1315)]).conv[0].amt,131500); });
+test('a worker who left: his own weeks always, later weeks only while something is open',()=>{ const b=R.wageBooks(att,[]).a; const on=(w,s)=>R.leftOnPayroll(b,w,s);
+  assert.deepEqual([on('2026-11-21',false),on(W,false),on('2026-12-05',false),on('2027-06-05',false)],[false,true,true,true]); assert.deepEqual([on(W,true),on('2026-12-05',true)],[true,false]);
+  assert.equal(R.leftOnPayroll(R.NO_WAGES,'2026-12-05',false,'2026-12-12'),false); assert.equal(R.leftOnPayroll(R.NO_WAGES,'2026-12-12',false,'2026-12-12'),true); });
+test('a closed account: the days that were closed are finished, only days marked afterwards are open',()=>{ const N='2026-12-05'; const book=(o,pays,shut)=>{ const m={}; Object.entries(o).forEach(([d,v])=>{ m[d]={m_a:v}; }); return Object.assign({},R.wageBooks(m,pays||[]).a,{shut}); };
+  const week={'2026-11-28':'p','2026-11-29':'p','2026-11-30':'h'}, more=Object.assign({'2026-12-01':'h'},week), closed={[W]:2.5}, paid=d=>({workerId:'a',from:W,days:d});
+  assert.equal(R.weekGap(book(week),W),2.5,'not closed'); assert.equal(R.weekGap(book(week,[],closed),W),0,'closed with 2.5 days'); assert.deepEqual(R.openWeeks(book(week,[],closed)),[]);
+  assert.equal(R.weekGap(book(more,[],closed),W),0.5,'half a day more: only that half day'); assert.deepEqual(R.openWeeks(book(more,[],closed)),[{from:W,days:0.5}]); assert.equal(R.weekGap(book(more,[paid(0.5)],closed),W),0,'paid: finished again');
+  assert.equal(R.weekGap(book({'2026-11-28':'p'},[],closed),W),0,'a mark taken away afterwards is no payment too much'); assert.equal(R.weekGap(book(week,[paid(3)],closed),W),-0.5,'paid too much stays visible');
+  assert.deepEqual(R.openWeeks(book(Object.assign({[N]:'p'},week),[],closed)),[{from:N,days:1}],'a day in a later week');
+  assert.deepEqual(R.shutWeeks(book(week)),{[W]:2.5}); assert.deepEqual(R.shutWeeks(book(Object.assign({[N]:'p'},more),[paid(0.5)],closed)),{[W]:2.5,[N]:1},'closing again: all days without a payment, the closed ones too'); });

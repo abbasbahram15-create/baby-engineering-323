@@ -1,0 +1,34 @@
+Changed lines of the design that are YOURS (dates). Each entry: line number, size in characters, the section it stands in, and how it begins.
+Read the full text with: sed -n '<line>p' on the design file. The text this replaced is in fourth/changes.diff (find the hunk whose header has "+<line>").
+
+--- ### Mine (each can be overturned when he reads this)
+  102  (487 chars)  8. **One way of writing numbers in all four languages**: 273,152,287 and 194.7 (line 17). Turkish users get the same marks as everyone; a company whos
+  104  (923 chars)  **How that is made true** (third check: with the switch on, the dates on a paper and the digits inside translated texts such as "120x60 cm" would stil
+  106  (327 chars)  Two things follow, and the owner is told both: digits that someone typed in Arabic form, in a name or a note, also print as 1, 2, 3 on papers; and wit
+  154  (870 chars)  20. **Kurdish dates are written in numbers only** (line 70): the owner's answer to question 4, 13 December 2026. Day first and the same on every phone
+--- ## 7. Shared pieces (built once, used by several fixes)
+  295  (258 chars)  - One date wording for papers: fmtDate(Date.now()) (boq/app.js:78, month as a word) on the tender cover, the Excel heading, the WhatsApp bill text and
+  304  (686 chars)  - One new small file of pure rules with its own unit test, boq/rules_core.js + boq/tests/rules_core.test.js, written like mreq_core.js (plain function
+  309  (372 chars)  - Translations: one batch for dict.txt and dict_tr.txt - 'from {0} of {1} projects', 'Room type detected: {0}', 'Check type', 'The name suggests {0}. 
+--- ## 8. Where two fixes meet (read before planning)
+  343  (347 chars)  18. **`latinDigits` at every paper save** (decision 8) is built with line 17, in part C, before part B writes `tenderLine`. The nine page saves and th
+--- ## 9. Old projects and stored data
+  367  (630 chars)  | Number and date wording | 17, 70 | Marks and the form of dates only; no amount. Kurdish dates change from the phone's own language to numbers, day f
+--- #### Line 24 — Tender document always shows the client the direct cost, overheads, profit and wastage
+  876  (447 chars)  **The owner's answer (13 December 2026).** Question 4 reaches this line: a Kurdish paper carries its date in numbers, day first ('3/12/2026'), written
+--- #### Line 17 — Numbers follow the phone's language, not the app's
+ 1136  (480 chars)  **Designer's correction (third check).** Decision 8 as corrected: `latinDigits` runs over every saved page and over the text cells of the Excel files,
+--- #### Line 70 — Kurdish dates come out in the phone's language
+ 1175  (218 chars)  **The owner's answer (13 December 2026).** Question 4: **numbers only**. This section is rewritten for that answer (decision 20); the month-name desig
+ 1182  (239 chars)  - shared rules file: ckbDate(date, options), which builds the text from the date's own numbers with no word list, covering the 9 option sets in use (d
+ 1185  (2017 chars)  **Fix.** Never ask the browser for Kurdish. dFmt() is the one date function: for Kurdish it builds the text itself from the date's own numbers, day fi
+ 1187  (566 chars)  **Considered and not chosen.** Kurdish month and day names ('3ی کانوونی یەکەمی 2026', 'شەممە 28'): the design that was checked three times. It reads m
+ 1191  (1072 chars)  **It asserts:** Unit, for 3 December 2026 07:01 unless said: ckbDate with fmtDate's options === '3/12/2026'; with no options === '3/12/2026'; day and 
+ 1197  (313 chars)  **Guide.** Kurdish guide: its pictures that show a date (Home table, alerts, certificates, payroll week, schedule, phone requests, client portal) keep
+ 1199  (1051 chars)  **Risk and what to re-test.** A reader can take 3/12 for 12 March: the owner was told this with the question and chose numbers; day first is the order
+ 1201  (208 chars)  **Why it fits 3.2.1.** One function and no word list; the fifteen call changes are mechanical. Size M because of the nine option sets, the browser tes
+ 1203  (536 chars)  **Where the review was off.** Not 'in English': in the phone's language. English appeared because the test machine was English; on an Arabic-set phone
+ 1205  (184 chars)  **Waits for 3.3.** Kurdish month and day names, if the owner asks for them (the 19 words are kept in design321/ans4/kurdish-names.md); a Kurdish (sola
+--- ## 11. New text
+ 1738  (462 chars)  **Kurdish dates** (line 70; decision 20) are built by the app from the date's own numbers, not asked from the browser, and use no month or day names (
+ 1774  (175 chars)  7. Numbers and dates look the same on every phone. Kurdish dates are written in numbers, day first (3/12/2026). Printed papers and Excel files always 

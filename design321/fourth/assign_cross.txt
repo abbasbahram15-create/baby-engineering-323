@@ -1,0 +1,73 @@
+Changed lines of the design that are YOURS (cross). Each entry: line number, size in characters, the section it stands in, and how it begins.
+Read the full text with: sed -n '<line>p' on the design file. The text this replaced is in fourth/changes.diff (find the hunk whose header has "+<line>").
+
+--- # B.A.B.Y Engineering 3.2.1 — urgent fixes (design)
+    3  (393 chars)  Owner: Bawar Abbas · Written 6 December 2026; checked three times by independent readers and corrected, 13 December 2026 · Status: **the owner answere
+--- ### Goals — what people get
+   23  (156 chars)  6. **Numbers and dates look the same on every phone**, and Kurdish dates are written in numbers, day first (lines 17, 70; the owner's answer to questi
+--- ### Non-goals (they wait, see each fix's "Waits for 3.3")
+   34  (445 chars)  - At the first wall save of a plan that 3.2 turned into walls with a room's typed doors and windows only partly placed, the placed ones are counted tw
+   35  (132 chars)  - A "Mark as paid" button on the certificate heading for people who work the cash book but may not edit the bill (decision 32): 3.3.
+   36  (126 chars)  - Editing or deleting a supplier payment, and old other-currency payments made without choosing an invoice (decision 33): 3.3.
+   37  (143 chars)  - Room names the rule still misreads ("Bathroom lobby", "WC lobby", "Retail store", "Terrace kitchen", "Study hall", "BR-2"; decision 27): 3.3.
+--- ## 4. Approaches considered
+   73  (507 chars)  **Size.** The owner was told "about 20 faults". Reading the code showed that all 30 candidate lines fit: 15 are small (a few lines to an hour or two e
+--- ### The owner's (6 Dec 2026)
+   82  (536 chars)  - **His answers to the five questions** (13 December 2026): (1) all 30 lines go into 3.2.1, in one release; (2) the tender paper ends on the app's ten
+--- ## 7. Shared pieces (built once, used by several fixes)
+  322  (472 chars)  **Corrections to the lists above (after the check).** The repair step serves lines 35, 39 **and 46** and is the function `wlRepair` of decision 14. Th
+--- ## 8. Where two fixes meet (read before planning)
+  326  (989 chars)  1. **`loadProjects` (`features3.js:645-651`) is edited by lines 3, 8, 20 and 30.** Do them in that order. Line 3 separates "no connection" and "no acc
+  327  (956 chars)  2. **`guard` (`actions.js:847`, wrapped at `features4.js:315` and `features20.js:46`) is edited by lines 6 and 1.** Line 6 changes the catch branch (m
+  338  (666 chars)  13. **Lines that travel together.** The owner chose all 30 in one release (question 1), so none is split off; if a line is ever taken out while buildi
+  340  (669 chars)  15. **Line 5 uses line 6's reload** (decision 23); `s5_queue` (a) also asserts that the name box and the tree read "Living room" after the refusal, an
+  342  (807 chars)  17. **Existing tests that change with a fix**: `tests_mr/t9d_version.js` (version, section 3); the scripts that click `[data-act=tender]` and expect a
+  344  (311 chars)  19. **`tenderLine` is shared by the tender paper and the WhatsApp bill message** (decisions 18 and 24): one function gives each line's printed quantit
+  345  (327 chars)  20. **The fallback of line 1** (decision 5) has its own rule and its own version of `s6_typing`. If the trial of section 12, step 2 chooses it, the ke
+--- ## 9. Old projects and stored data
+  359  (230 chars)  | Device only | `babyT_<key>`, `babyQx_<uid>` | Last known card of a team project (name, area, rooms, progress, currency, updatedAt; no money, decisio
+  368  (809 chars)  | Tender document | 10, 24 | Every line is printed as net quantity × all-in rate = amount (demo line 1.1: 217.80 × 41,195 = 8,762,530 becomes 198.00 ×
+  370  (298 chars)  | WhatsApp bill text | decision 18 | The "Direct cost" line is gone. Each trade's amount is the sum of the tender paper's printed lines (in the demo 1
+  373  (515 chars)  | Company total in one currency | 20 | Each project is converted at its own rate, so every person reads the same figure when the total is shown in one
+  374  (506 chars)  | Supplier balances | 23 | A 3.2 payment aimed at an invoice in the other currency now settles that invoice at its stored rate; the supplier's stray "
+  381  (492 chars)  | Restored copies made before 3.2.1 | 8 | The borrowed client link is removed from the copy when the original is in the same person's list and can be 
+  387  (730 chars)  **The on-screen bill of quantities of an existing project in which nobody changes anything and nobody opens a plan in Edit keeps exactly the same quan
+  389  (107 chars)  **What people must do once, by hand** (the app cannot do these for them; the owner is told in his summary):
+  391  (112 chars)  1. Open Edit once on every plan that was changed in 3.2; until then the wrong sizes and counts stay in the bill.
+  392  (149 chars)  2. Anyone who removed a team project because of the weak-signal fault joins it again with the invite link (the app cannot bring a removed link back).
+  393  (151 chars)  3. For each room marked "Check type", look at it: choose the right type and fill its items again, or keep the type. The bill stays as it is until then
+  394  (189 chars)  4. The accountant looks once at old supplier payments made in the other currency (the rate saved with them was never used before 3.2.1, line 23) and c
+  395  (282 chars)  5. After the app has taken a borrowed client link off a restored copy: open the original and press "Update now", so the client sees the right project 
+  396  (549 chars)  6. Two cases the app cannot settle (decision 31). A copy that was restored into another person's account still holds the original's link: that person 
+  397  (207 chars)  7. A wall that 3.2 left slanted: delete it and draw it again. A window that 3.2 slid along its wall: drag it back. Merged rooms whose walls were moved
+  398  (105 chars)  8. Before a project is switched to centre lines, everyone working on it must have version 3.2.1 or newer.
+--- ## 10. The fixes, one by one
+  402  (643 chars)  Each section is the code reader's report, complete. "Fails today because" is the reason the proving test fails on 3.2. Where a section says "see owner
+--- ## 11. New text
+ 1736  (436 chars)  About 78 new or changed pieces of text, listed under "New text" in each section, plus the designer's additions and the "What's new" lines below. Every
+ 1768  (440 chars)  1. What you type while the app is saving is now kept and saved, as long as the page stays open. A tap during a save is answered with "Still saving" in
+ 1770  (388 chars)  3. Tender document: every line multiplies (quantity × rate = amount). Quantities are net; wastage is inside the rate. The client's copy shows the fina
+ 1771  (355 chars)  4. Money: one name for each figure (Tender price, Direct cost, Cash balance); owner and accountant read the same totals; a dollar invoice paid in dina
+ 1775  (395 chars)  8. Plan: turning rooms into walls and moving a wall no longer change other rooms; doors and windows stay on their walls. Open Edit once on each plan c
+ 1781  (73 chars)  **Text added by the designer's corrections** (not in the readers' lists):
+ 1783  (145 chars)  - "You no longer have access to this team project. Ask its owner for a new invite link, or remove it from your list." · "No access" (decision 21)
+ 1784  (103 chars)  - "Still working - try again in a moment." (decision 22) · "Working…" (the fallback's sign, decision 5)
+ 1785  (113 chars)  - "No connection" as a heading, with "This could not be opened. Try again when the signal returns." (decision 30)
+ 1786  (117 chars)  - "Change" as the name of a refused entry whose kind has no name (decision 30; the word is already in the dictionary)
+ 1791  (124 chars)  - "Change rate" · "Supplier payment rate changed" · "Only the rate changes. The money paid stays as recorded." (decision 33)
+ 1792  (145 chars)  - "Open the original project and press Update now, so the client sees the right project again." (added to the restored-copy message, decision 31)
+--- ## 13. Testing
+ 1822  (500 chars)  - **Not testable here, said plainly**: how the real server answers a reset invite link (line 3; decision 21 covers both answers), whether the publishe
+--- ## 15. Not verified yet (to settle while building, before each fix)
+ 1838  (661 chars)  **The third check** (13 December 2026) was made by five independent readers: part A against the code; the plan decisions against the code and by trial
+ 1840  (511 chars)  **Its limit, said plainly.** The money-and-papers reader was stopped by a usage limit after it had read lines 10, 24, 11, 23, 12, 13, 30 and 20, and t
+ 1842  (622 chars)  **Where the findings went.** Decisions 5 to 9, 14, 17, 18, 21, 23, 24, 27 and 28; the new decisions 29 to 35; section 2 (non-goals); section 8 (items 
+--- ## 16. Open with the owner
+ 1892  (121 chars)  Nothing is open. The owner answered the five questions on 13 December 2026, and this document is written for his answers:
+ 1894  (70 chars)  1. **All 30 lines in 3.2.1**, in one release (the recommended answer).
+ 1895  (116 chars)  2. **Tender paper**: one small "Rounding" row, so the paper ends on the app's tender price (the recommended answer).
+ 1896  (400 chars)  3. **Plans 3.2 already damaged**: repaired when the plan is drawn in Edit, with a message naming what changed (decision 14; the recommended answer). H
+ 1897  (433 chars)  4. **Kurdish dates: numbers only**, day first (3/12/2026). This was not the recommended answer; decision 20, line 70, section 11 and the places that n
+ 1898  (242 chars)  5. **"Guest room"**: the room where guests sit, a Living room in every language (decision 28; the recommended answer). Every existing room named Guest
+ 1900  (436 chars)  Still with him, not urgent: the Arabic and Kurdish room-name words used by "Detect from name" (line 16; printed at the end of his paper, the new ones 
+ 1902  (703 chars)  He is also told plainly: that five of the 30 are stop-gaps until 3.3 (lines 1, 5, 13, 30, 57); that the "kept and saved" part of line 1 is not tried y

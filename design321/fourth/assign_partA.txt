@@ -1,0 +1,45 @@
+Changed lines of the design that are YOURS (partA). Each entry: line number, size in characters, the section it stands in, and how it begins.
+Read the full text with: sed -n '<line>p' on the design file. The text this replaced is in fourth/changes.diff (find the hunk whose header has "+<line>").
+
+--- ### Mine (each can be overturned when he reads this)
+   89  (659 chars)  5. **Typing while the app saves** (line 1): what is typed is kept and applied when the running save ends; taps and plan gestures during a save are ref
+   91  (643 chars)  **The fallback's own rule** (third check; "while a save runs" is not enough once decision 22 has separated saving from busy). The page (`#main`) is lo
+   93  (554 chars)  One plan rule comes with the lock. A wall line is ended by a double click, and the second click normally lands while the last wall is being saved (abo
+   95  (79 chars)  `s6_typing` gets a fallback version (the third-check correction of line 1).
+   97  (683 chars)  6. **A full phone** (line 5): the app deletes its offline *reading* copies, with a message, to keep the person's unsent entries. Only the copies of si
+  100  (411 chars)  **A card that cannot be read** (a team project with no connection, line 3) shows the project's name, area, rooms, progress and "—" where the price sta
+  155  (1210 chars)  21. **A team project that cannot be read** (line 3): a failure that is clearly "no permission" is tried once more when the card is tapped; if it is re
+  157  (279 chars)  23. **After an offline spell** (line 5): when entries are moved to "Not saved" and their project is open, the screen is reloaded once from the server 
+  159  (401 chars)  **Which entries.** An entry belongs to the open project when its path starts with that project's root or with `w/<P.siteKey>/` (in the site app `w/<wk
+  161  (734 chars)  **When.** The reload is owed from the moment such an entry is moved to "Not saved". It is made at the end of the first flush that leaves the waiting l
+  163  (238 chars)  **After "Try again".** When an entry of the open project is sent again from the "Not saved" list and the server takes it, the same reload runs, with t
+  165  (294 chars)  A flush is started by a timer, by the signal coming back (`features13.js:52`) or by "Send now" in the Connection window (`:61`). In the site app the r
+  197  (568 chars)  29. **A read that the offline queue answers by itself is not an answer from the server** (lines 3 and 5; third check). With changes waiting, the queue
+  199  (615 chars)  Such a read is marked on what the wrapper returns (for example `queueOnly: true`); a read answered from a stored copy, as the site app's reads are, is
+  201  (165 chars)  `s2_offline_team` gains: cut the signal, rename a room, go to My projects: the card keeps its name with the "No connection" chip, and `babyT_<key>` is
+  203  (91 chars)  30. **What the "Not saved" list holds, and its two headings** (lines 5 and 6; third check).
+  205  (794 chars)  **The list** holds and counts every refused entry except the app's own background writes: paths under `sh/` (the client page), the site copy, the acti
+  207  (440 chars)  **The headings.** "Not saved" is used only when the call that failed was a write (`wrapDb` knows which). A read that fails for lack of signal, such as
+  209  (69 chars)  31. **The one-time repair of restored copies** (line 8; third check).
+  211  (302 chars)  (a) `loadProjects` copies `restoredAt` as well as `clientKey` from a team record onto the list entry. A team project's entry never showed `restoredAt`
+  213  (397 chars)  (b) The link is removed from the opened copy only when another project in the list holds the same `clientKey` and truly has no `restoredAt`. When ever
+  215  (259 chars)  (c) The repair runs only under the conditions `publishClient` itself uses (`features5.js:273`): not in a shared view, not in the admin view, and only 
+  217  (665 chars)  (d) The repair does not publish. A copy that was edited has overwritten the client's page with its own data (that is the fault itself), and the page s
+--- #### Line 32 — A client's comment typed in the client link can run as code on the office screens
+  413  (601 chars)  **Designer's correction (third check).** Two more places of the same kind get the same fixed-list check and join the list at the end of part A: the st
+--- #### Line 8 — A restored backup copy stays tied to the original project's client link
+  453  (1376 chars)  **Designer's correction (third check).** (1) Decision 31 corrects three points of this section. The repair needs `restoredAt` as well as `clientKey` o
+--- #### Line 3 — On a weak signal a team project looks deleted and the app offers to remove it
+  494  (966 chars)  **Designer's correction (after the check).** Decision 21 replaces the open point under Risk. Remove is offered in two cases only: a read that succeeds
+  496  (887 chars)  **Designer's correction (third check).** (1) Decision 29: a read that the offline queue answered by itself, or a record with no name, is "no connectio
+--- #### Line 6 — A refused save stays on the screen as if it were saved, with the server's raw English text
+  540  (634 chars)  **Designer's correction (third check).** (1) The reload after a refused save also waits while a box in the page holds text that is not saved yet (deci
+--- #### Line 5 — Entries the server refuses after an offline spell are thrown away; a full phone loses the waiting list
+  588  (801 chars)  **Designer's correction (after the check).** Decision 23: after a flush that moves entries to "Not saved", the open project is reloaded once (line 6's
+  590  (1116 chars)  **Designer's correction (third check).** (1) Which entries count, when the reload is made and what it waits for: decision 23. Entries under the site p
+--- #### Line 1 — What is typed or tapped while the app is saving is silently dropped
+  645  (1087 chars)  **Designer's correction (third check).** (1) The fallback has its own rule now (decision 5): the page is locked while `guard` is busy for any reason, 
+  696  (172 chars)  - features17.js:37 - guarantee row: x.status raw in a class attribute (written by signed-in team members; allowed: active, released, called, done; add
+  697  (183 chars)  - features30.js:255 - plan drawing: the kind of a door or window (o.kind) raw in a class attribute (written by signed-in team members; allowed: door, 
+--- #### Line 30 — Home shows company money to people who may not see it
+ 1253  (295 chars)  **Designer's correction (third check).** On a card that cannot be read (a team project with no connection) the price is "—" for everyone, and the last

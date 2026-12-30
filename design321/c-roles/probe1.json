@@ -1,0 +1,16 @@
+{
+ "err1": "Error: page.evaluate: ReferenceError: loadProjects is not defined\n    at eval (eval at evaluate (:311:30), <anonymous>:4:10)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+ "coAll_u_acc": "All projects in one currency IQD TRY USD EUR GBP × Contract value ≈ $ 211,948.31 Money received ≈ $ 43,095.18 Money spent ≈ $ 9,339.46 Cash balance ≈ $ 33,755.72 Rates used: 1 USD = 1,310 IQD (approximate) — record today's rates in the Price tracker for exact figures.",
+ "err_u_acc": "Error: page.evaluate: ReferenceError: PH is not defined\n    at eval (eval at evaluate (:311:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+ "coAll_u_owner": "All projects in one currency IQD TRY USD EUR GBP × Contract value ≈ $ 211,142.42 Money received ≈ $ 42,931.32 Money spent ≈ $ 9,303.94 Cash balance ≈ $ 33,627.37 Rates used: 1 USD = 1,315 IQD",
+ "err_u_owner": "Error: page.evaluate: ReferenceError: PH is not defined\n    at eval (eval at evaluate (:311:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+ "tryHome": {
+  "card": "IQD 273,152,287",
+  "tile": [
+   "CONTRACT VALUE IQD 277,652,287"
+  ]
+ },
+ "tryProj": [
+  "TENDER PRICE ₺ 273,152,287.24 direct ₺ 232,075,010.40"
+ ]
+}

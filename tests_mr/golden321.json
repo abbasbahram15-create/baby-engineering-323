@@ -1,0 +1,1434 @@
+{
+ "s8/0 Ankawa Residence – Block A": {
+  "name": "Ankawa Residence – Block A",
+  "lines": [
+   {
+    "trade": "Floor Tiling",
+    "surface": "floor",
+    "desc": "Porcelain floor tile 120x60 cm",
+    "unit": "m2",
+    "q": 217.8,
+    "amt": 7444800,
+    "amtP": {
+     "IQD": 7444800,
+     "USD": 0
+    },
+    "mat": 5662800,
+    "lab": 1782000
+   },
+   {
+    "trade": "Floor Tiling",
+    "surface": "floor",
+    "desc": "Tile skirting (10 cm)",
+    "unit": "mL",
+    "q": 806.4,
+    "amt": 5568000,
+    "amtP": {
+     "IQD": 5568000,
+     "USD": 0
+    },
+    "mat": 4032000,
+    "lab": 1536000
+   },
+   {
+    "trade": "Floor Tiling",
+    "surface": "floor",
+    "desc": "Anti-slip ceramic tile (wet areas) — 30x30 cm",
+    "unit": "m2",
+    "q": 158.4,
+    "amt": 3225600,
+    "amtP": {
+     "IQD": 3225600,
+     "USD": 0
+    },
+    "mat": 2217600,
+    "lab": 1008000
+   },
+   {
+    "trade": "Floor Tiling",
+    "surface": "floor",
+    "desc": "Porcelain floor tile 60x60 cm",
+    "unit": "m2",
+    "q": 471.92,
+    "amt": 11553222.4,
+    "amtP": {
+     "IQD": 11553222.4,
+     "USD": 0
+    },
+    "mat": 8494502.4,
+    "lab": 3058720
+   },
+   {
+    "trade": "Floor Waterproofing & Insulation",
+    "surface": "floor",
+    "desc": "Liquid polyurethane waterproofing (with 15 cm upturn) — 2 coats",
+    "unit": "m2",
+    "q": 55.27,
+    "amt": 708008,
+    "amtP": {
+     "IQD": 708008,
+     "USD": 0
+    },
+    "mat": 497448,
+    "lab": 210560
+   },
+   {
+    "trade": "Screeds & Coatings",
+    "surface": "floor",
+    "desc": "Cement-sand screed — 50 mm thick, mix 1:4",
+    "unit": "m2",
+    "q": 43.68,
+    "amt": 428480,
+    "amtP": {
+     "IQD": 428480,
+     "USD": 0
+    },
+    "mat": 262080,
+    "lab": 166400
+   },
+   {
+    "trade": "Plaster & Render",
+    "surface": "wall",
+    "desc": "Cement plaster (internal) — 15 mm thick, mix 1:4",
+    "unit": "m2",
+    "q": 2217.1,
+    "amt": 17367252,
+    "amtP": {
+     "IQD": 17367252,
+     "USD": 0
+    },
+    "mat": 9976932,
+    "lab": 7390320
+   },
+   {
+    "trade": "Plaster & Render",
+    "surface": "wall",
+    "desc": "Skim coat / putty — 2 coats",
+    "unit": "m2",
+    "q": 1906.38,
+    "amt": 6154884,
+    "amtP": {
+     "IQD": 6154884,
+     "USD": 0
+    },
+    "mat": 3431484,
+    "lab": 2723400
+   },
+   {
+    "trade": "Paints & Coatings",
+    "surface": "wall",
+    "desc": "Wall primer / sealer — 1 coat",
+    "unit": "m2",
+    "q": 2217.1,
+    "amt": 2718582,
+    "amtP": {
+     "IQD": 2718582,
+     "USD": 0
+    },
+    "mat": 1662822,
+    "lab": 1055760
+   },
+   {
+    "trade": "Paints & Coatings",
+    "surface": "wall",
+    "desc": "Acrylic emulsion paint — silk — 2 coats",
+    "unit": "m2",
+    "q": 430.33,
+    "amt": 1905756,
+    "amtP": {
+     "IQD": 1905756,
+     "USD": 0
+    },
+    "mat": 1290996,
+    "lab": 614760
+   },
+   {
+    "trade": "Paints & Coatings",
+    "surface": "wall",
+    "desc": "Anti-fungal paint (wet areas) — 2 coats",
+    "unit": "m2",
+    "q": 499.13,
+    "amt": 2459988,
+    "amtP": {
+     "IQD": 2459988,
+     "USD": 0
+    },
+    "mat": 1746948,
+    "lab": 713040
+   },
+   {
+    "trade": "Paints & Coatings",
+    "surface": "wall",
+    "desc": "Acrylic emulsion paint — matt — 2 coats",
+    "unit": "m2",
+    "q": 1476.05,
+    "amt": 5798760,
+    "amtP": {
+     "IQD": 5798760,
+     "USD": 0
+    },
+    "mat": 3690120,
+    "lab": 2108640
+   },
+   {
+    "trade": "Wall Tiling & Cladding",
+    "surface": "wall",
+    "desc": "Kitchen backsplash tile — 30x60 cm",
+    "unit": "m2",
+    "q": 15.84,
+    "amt": 432000,
+    "amtP": {
+     "IQD": 432000,
+     "USD": 0
+    },
+    "mat": 316800,
+    "lab": 115200
+   },
+   {
+    "trade": "Wall Tiling & Cladding",
+    "surface": "wall",
+    "desc": "Ceramic wall tile 30x60 cm — to 2.4 m height",
+    "unit": "m2",
+    "q": 165,
+    "amt": 3525000,
+    "amtP": {
+     "IQD": 3525000,
+     "USD": 0
+    },
+    "mat": 2475000,
+    "lab": 1050000
+   },
+   {
+    "trade": "Wall Waterproofing & Insulation",
+    "surface": "wall",
+    "desc": "Waterproofing to wet-area walls — 2 coats, to 1.8 m height",
+    "unit": "m2",
+    "q": 116.42,
+    "amt": 1147608,
+    "amtP": {
+     "IQD": 1147608,
+     "USD": 0
+    },
+    "mat": 814968,
+    "lab": 332640
+   },
+   {
+    "trade": "Ceiling Systems",
+    "surface": "ceiling",
+    "desc": "Concealed-grid gypsum ceiling 12.5 mm — standard",
+    "unit": "m2",
+    "q": 666.71,
+    "amt": 14477088,
+    "amtP": {
+     "IQD": 14477088,
+     "USD": 0
+    },
+    "mat": 10667328,
+    "lab": 3809760
+   },
+   {
+    "trade": "Ceiling Systems",
+    "surface": "ceiling",
+    "desc": "Concealed-grid gypsum ceiling — moisture-resistant",
+    "unit": "m2",
+    "q": 151.2,
+    "amt": 3888000,
+    "amtP": {
+     "IQD": 3888000,
+     "USD": 0
+    },
+    "mat": 3024000,
+    "lab": 864000
+   },
+   {
+    "trade": "Ceiling Finishes",
+    "surface": "ceiling",
+    "desc": "Ceiling emulsion paint (matt) — 2 coats",
+    "unit": "m2",
+    "q": 817.91,
+    "amt": 2005822,
+    "amtP": {
+     "IQD": 2005822,
+     "USD": 0
+    },
+    "mat": 1226862,
+    "lab": 778960
+   },
+   {
+    "trade": "Cornices & Details",
+    "surface": "ceiling",
+    "desc": "Gypsum cornice",
+    "unit": "mL",
+    "q": 606.48,
+    "amt": 5082880,
+    "amtP": {
+     "IQD": 5082880,
+     "USD": 0
+    },
+    "mat": 3638880,
+    "lab": 1444000
+   },
+   {
+    "trade": "Ceiling-Mounted Services",
+    "surface": "ceiling",
+    "desc": "LED downlight",
+    "unit": "No.",
+    "q": 56,
+    "amt": 672000,
+    "amtP": {
+     "IQD": 672000,
+     "USD": 0
+    },
+    "mat": 504000,
+    "lab": 168000
+   },
+   {
+    "trade": "Ceiling-Mounted Services",
+    "surface": "ceiling",
+    "desc": "Smoke detector",
+    "unit": "No.",
+    "q": 8,
+    "amt": 240000,
+    "amtP": {
+     "IQD": 240000,
+     "USD": 0
+    },
+    "mat": 200000,
+    "lab": 40000
+   },
+   {
+    "trade": "Doors",
+    "surface": "openings",
+    "desc": "Solid-core wooden door (frame + leaf)",
+    "unit": "No.",
+    "q": 48,
+    "amt": 15360000,
+    "amtP": {
+     "IQD": 15360000,
+     "USD": 0
+    },
+    "mat": 13440000,
+    "lab": 1920000
+   },
+   {
+    "trade": "Doors",
+    "surface": "openings",
+    "desc": "Door ironmongery set",
+    "unit": "set",
+    "q": 56,
+    "amt": 3080000,
+    "amtP": {
+     "IQD": 3080000,
+     "USD": 0
+    },
+    "mat": 2520000,
+    "lab": 560000
+   },
+   {
+    "trade": "Doors",
+    "surface": "openings",
+    "desc": "Door architrave (both sides)",
+    "unit": "mL",
+    "q": 342.72,
+    "amt": 3051840,
+    "amtP": {
+     "IQD": 3051840,
+     "USD": 0
+    },
+    "mat": 2399040,
+    "lab": 652800
+   },
+   {
+    "trade": "Doors",
+    "surface": "openings",
+    "desc": "WPC / PVC door (wet areas)",
+    "unit": "No.",
+    "q": 8,
+    "amt": 1120000,
+    "amtP": {
+     "IQD": 1120000,
+     "USD": 0
+    },
+    "mat": 960000,
+    "lab": 160000
+   },
+   {
+    "trade": "Windows & Glass",
+    "surface": "openings",
+    "desc": "Thermal-break aluminum window, double-glazed 6-12-6 argon",
+    "unit": "m2",
+    "q": 72.58,
+    "amt": 11543040,
+    "amtP": {
+     "IQD": 11543040,
+     "USD": 0
+    },
+    "mat": 10160640,
+    "lab": 1382400
+   },
+   {
+    "trade": "Windows & Glass",
+    "surface": "openings",
+    "desc": "Marble window sill",
+    "unit": "mL",
+    "q": 50.4,
+    "amt": 1500000,
+    "amtP": {
+     "IQD": 1500000,
+     "USD": 0
+    },
+    "mat": 1260000,
+    "lab": 240000
+   },
+   {
+    "trade": "Opening Accessories",
+    "surface": "openings",
+    "desc": "Silicone sealant around frames",
+    "unit": "mL",
+    "q": 453.6,
+    "amt": 1112400,
+    "amtP": {
+     "IQD": 1112400,
+     "USD": 0
+    },
+    "mat": 680400,
+    "lab": 432000
+   },
+   {
+    "trade": "Electrical Points",
+    "surface": "mep",
+    "desc": "Socket outlet point",
+    "unit": "No.",
+    "q": 200,
+    "amt": 3800000,
+    "amtP": {
+     "IQD": 3800000,
+     "USD": 0
+    },
+    "mat": 2800000,
+    "lab": 1000000
+   },
+   {
+    "trade": "Electrical Points",
+    "surface": "mep",
+    "desc": "Light switch point",
+    "unit": "No.",
+    "q": 64,
+    "amt": 1088000,
+    "amtP": {
+     "IQD": 1088000,
+     "USD": 0
+    },
+    "mat": 768000,
+    "lab": 320000
+   },
+   {
+    "trade": "Electrical Points",
+    "surface": "mep",
+    "desc": "TV / data point",
+    "unit": "No.",
+    "q": 8,
+    "amt": 160000,
+    "amtP": {
+     "IQD": 160000,
+     "USD": 0
+    },
+    "mat": 120000,
+    "lab": 40000
+   },
+   {
+    "trade": "Electrical Points",
+    "surface": "mep",
+    "desc": "AC power point",
+    "unit": "No.",
+    "q": 40,
+    "amt": 1320000,
+    "amtP": {
+     "IQD": 1320000,
+     "USD": 0
+    },
+    "mat": 1000000,
+    "lab": 320000
+   },
+   {
+    "trade": "Electrical Points",
+    "surface": "mep",
+    "desc": "Lighting point",
+    "unit": "No.",
+    "q": 120,
+    "amt": 2520000,
+    "amtP": {
+     "IQD": 2520000,
+     "USD": 0
+    },
+    "mat": 1800000,
+    "lab": 720000
+   },
+   {
+    "trade": "HVAC in Room",
+    "surface": "mep",
+    "desc": "Split AC unit",
+    "unit": "No.",
+    "q": 48,
+    "amt": 34080000,
+    "amtP": {
+     "IQD": 34080000,
+     "USD": 0
+    },
+    "mat": 31200000,
+    "lab": 2880000
+   },
+   {
+    "trade": "HVAC in Room",
+    "surface": "mep",
+    "desc": "Exhaust fan",
+    "unit": "No.",
+    "q": 16,
+    "amt": 640000,
+    "amtP": {
+     "IQD": 640000,
+     "USD": 0
+    },
+    "mat": 480000,
+    "lab": 160000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "Kitchen sink with mixer",
+    "unit": "No.",
+    "q": 8,
+    "amt": 1640000,
+    "amtP": {
+     "IQD": 1640000,
+     "USD": 0
+    },
+    "mat": 1440000,
+    "lab": 200000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "Water supply point (PPR)",
+    "unit": "No.",
+    "q": 40,
+    "amt": 1400000,
+    "amtP": {
+     "IQD": 1400000,
+     "USD": 0
+    },
+    "mat": 800000,
+    "lab": 600000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "Drainage point (PVC-U)",
+    "unit": "No.",
+    "q": 32,
+    "amt": 960000,
+    "amtP": {
+     "IQD": 960000,
+     "USD": 0
+    },
+    "mat": 576000,
+    "lab": 384000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "WC (toilet) complete",
+    "unit": "No.",
+    "q": 8,
+    "amt": 2000000,
+    "amtP": {
+     "IQD": 2000000,
+     "USD": 0
+    },
+    "mat": 1760000,
+    "lab": 240000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "Wash basin with mixer",
+    "unit": "No.",
+    "q": 8,
+    "amt": 1400000,
+    "amtP": {
+     "IQD": 1400000,
+     "USD": 0
+    },
+    "mat": 1200000,
+    "lab": 200000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "Shower set",
+    "unit": "No.",
+    "q": 8,
+    "amt": 1120000,
+    "amtP": {
+     "IQD": 1120000,
+     "USD": 0
+    },
+    "mat": 960000,
+    "lab": 160000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "Floor drain",
+    "unit": "No.",
+    "q": 8,
+    "amt": 136000,
+    "amtP": {
+     "IQD": 136000,
+     "USD": 0
+    },
+    "mat": 96000,
+    "lab": 40000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "Water heater",
+    "unit": "No.",
+    "q": 8,
+    "amt": 2200000,
+    "amtP": {
+     "IQD": 2200000,
+     "USD": 0
+    },
+    "mat": 2000000,
+    "lab": 200000
+   },
+   {
+    "trade": "Kitchen",
+    "surface": "joinery",
+    "desc": "Kitchen base cabinets",
+    "unit": "mL",
+    "q": 25.2,
+    "amt": 9540000,
+    "amtP": {
+     "IQD": 9540000,
+     "USD": 0
+    },
+    "mat": 8820000,
+    "lab": 720000
+   },
+   {
+    "trade": "Kitchen",
+    "surface": "joinery",
+    "desc": "Kitchen wall cabinets",
+    "unit": "mL",
+    "q": 25.2,
+    "amt": 6900000,
+    "amtP": {
+     "IQD": 6900000,
+     "USD": 0
+    },
+    "mat": 6300000,
+    "lab": 600000
+   },
+   {
+    "trade": "Kitchen",
+    "surface": "joinery",
+    "desc": "Kitchen countertop (granite / quartz)",
+    "unit": "mL",
+    "q": 25.2,
+    "amt": 5640000,
+    "amtP": {
+     "IQD": 5640000,
+     "USD": 0
+    },
+    "mat": 5040000,
+    "lab": 600000
+   },
+   {
+    "trade": "Built-ins & Fixtures",
+    "surface": "joinery",
+    "desc": "Built-in wardrobe",
+    "unit": "mL",
+    "q": 67.2,
+    "amt": 21376000,
+    "amtP": {
+     "IQD": 21376000,
+     "USD": 0
+    },
+    "mat": 18816000,
+    "lab": 2560000
+   },
+   {
+    "trade": "Built-ins & Fixtures",
+    "surface": "joinery",
+    "desc": "Mirror",
+    "unit": "m2",
+    "q": 8.4,
+    "amt": 584000,
+    "amtP": {
+     "IQD": 584000,
+     "USD": 0
+    },
+    "mat": 504000,
+    "lab": 80000
+   }
+  ],
+  "directP": {
+   "IQD": 232075010.4,
+   "USD": 0
+  },
+  "tenderP": {
+   "IQD": 273152287.24,
+   "USD": 0
+  },
+  "direct": 232075010.4,
+  "tender": 273152287.24,
+  "currency": "IQD",
+  "curs": [
+   "IQD",
+   "USD"
+  ],
+  "markups": {
+   "contPct": 0,
+   "ohPct": 7,
+   "profitPct": 10
+  }
+ },
+ "s11/0 Ankawa Residence – Block A": {
+  "name": "Ankawa Residence – Block A",
+  "lines": [
+   {
+    "trade": "Blockwork & Brickwork",
+    "surface": "masonry",
+    "desc": "Hollow concrete block wall 10 cm",
+    "unit": "m2",
+    "q": 917.28,
+    "amt": 10898160,
+    "amtP": {
+     "IQD": 10898160,
+     "USD": 0
+    },
+    "mat": 8714160,
+    "lab": 2184000
+   },
+   {
+    "trade": "Floor Tiling",
+    "surface": "floor",
+    "desc": "Porcelain floor tile 120x60 cm",
+    "unit": "m2",
+    "q": 217.8,
+    "amt": 7444800,
+    "amtP": {
+     "IQD": 7444800,
+     "USD": 0
+    },
+    "mat": 5662800,
+    "lab": 1782000
+   },
+   {
+    "trade": "Floor Tiling",
+    "surface": "floor",
+    "desc": "Tile skirting (10 cm)",
+    "unit": "mL",
+    "q": 1043.28,
+    "amt": 7203600,
+    "amtP": {
+     "IQD": 7203600,
+     "USD": 0
+    },
+    "mat": 5216400,
+    "lab": 1987200
+   },
+   {
+    "trade": "Floor Tiling",
+    "surface": "floor",
+    "desc": "Anti-slip ceramic tile (wet areas) — 30x30 cm",
+    "unit": "m2",
+    "q": 158.4,
+    "amt": 3225600,
+    "amtP": {
+     "IQD": 3225600,
+     "USD": 0
+    },
+    "mat": 2217600,
+    "lab": 1008000
+   },
+   {
+    "trade": "Floor Tiling",
+    "surface": "floor",
+    "desc": "Porcelain floor tile 60x60 cm",
+    "unit": "m2",
+    "q": 775.61,
+    "amt": 18988150.4,
+    "amtP": {
+     "IQD": 18988150.4,
+     "USD": 0
+    },
+    "mat": 13961030.4,
+    "lab": 5027120
+   },
+   {
+    "trade": "Floor Waterproofing & Insulation",
+    "surface": "floor",
+    "desc": "Liquid polyurethane waterproofing (with 15 cm upturn) — 2 coats",
+    "unit": "m2",
+    "q": 55.27,
+    "amt": 708008,
+    "amtP": {
+     "IQD": 708008,
+     "USD": 0
+    },
+    "mat": 497448,
+    "lab": 210560
+   },
+   {
+    "trade": "Screeds & Coatings",
+    "surface": "floor",
+    "desc": "Cement-sand screed — 50 mm thick, mix 1:4",
+    "unit": "m2",
+    "q": 43.68,
+    "amt": 428480,
+    "amtP": {
+     "IQD": 428480,
+     "USD": 0
+    },
+    "mat": 262080,
+    "lab": 166400
+   },
+   {
+    "trade": "Plaster & Render",
+    "surface": "wall",
+    "desc": "Cement plaster (internal) — 15 mm thick, mix 1:4",
+    "unit": "m2",
+    "q": 2887.92,
+    "amt": 22622040,
+    "amtP": {
+     "IQD": 22622040,
+     "USD": 0
+    },
+    "mat": 12995640,
+    "lab": 9626400
+   },
+   {
+    "trade": "Plaster & Render",
+    "surface": "wall",
+    "desc": "Skim coat / putty — 2 coats",
+    "unit": "m2",
+    "q": 2577.2,
+    "amt": 8320687.2,
+    "amtP": {
+     "IQD": 8320687.2,
+     "USD": 0
+    },
+    "mat": 4638967.2,
+    "lab": 3681720
+   },
+   {
+    "trade": "Paints & Coatings",
+    "surface": "wall",
+    "desc": "Wall primer / sealer — 1 coat",
+    "unit": "m2",
+    "q": 2887.92,
+    "amt": 3541140,
+    "amtP": {
+     "IQD": 3541140,
+     "USD": 0
+    },
+    "mat": 2165940,
+    "lab": 1375200
+   },
+   {
+    "trade": "Paints & Coatings",
+    "surface": "wall",
+    "desc": "Acrylic emulsion paint — silk — 2 coats",
+    "unit": "m2",
+    "q": 435.04,
+    "amt": 1926588,
+    "amtP": {
+     "IQD": 1926588,
+     "USD": 0
+    },
+    "mat": 1305108,
+    "lab": 621480
+   },
+   {
+    "trade": "Paints & Coatings",
+    "surface": "wall",
+    "desc": "Anti-fungal paint (wet areas) — 2 coats",
+    "unit": "m2",
+    "q": 467.38,
+    "amt": 2303496,
+    "amtP": {
+     "IQD": 2303496,
+     "USD": 0
+    },
+    "mat": 1635816,
+    "lab": 667680
+   },
+   {
+    "trade": "Paints & Coatings",
+    "surface": "wall",
+    "desc": "Acrylic emulsion paint — matt — 2 coats",
+    "unit": "m2",
+    "q": 2142.17,
+    "amt": 8415660,
+    "amtP": {
+     "IQD": 8415660,
+     "USD": 0
+    },
+    "mat": 5355420,
+    "lab": 3060240
+   },
+   {
+    "trade": "Wall Tiling & Cladding",
+    "surface": "wall",
+    "desc": "Kitchen backsplash tile — 30x60 cm",
+    "unit": "m2",
+    "q": 15.84,
+    "amt": 432000,
+    "amtP": {
+     "IQD": 432000,
+     "USD": 0
+    },
+    "mat": 316800,
+    "lab": 115200
+   },
+   {
+    "trade": "Wall Tiling & Cladding",
+    "surface": "wall",
+    "desc": "Ceramic wall tile 30x60 cm — to 2.4 m height",
+    "unit": "m2",
+    "q": 131.74,
+    "amt": 2814360,
+    "amtP": {
+     "IQD": 2814360,
+     "USD": 0
+    },
+    "mat": 1976040,
+    "lab": 838320
+   },
+   {
+    "trade": "Wall Waterproofing & Insulation",
+    "surface": "wall",
+    "desc": "Waterproofing to wet-area walls — 2 coats, to 1.8 m height",
+    "unit": "m2",
+    "q": 89.21,
+    "amt": 879336,
+    "amtP": {
+     "IQD": 879336,
+     "USD": 0
+    },
+    "mat": 624456,
+    "lab": 254880
+   },
+   {
+    "trade": "Ceiling Systems",
+    "surface": "ceiling",
+    "desc": "Concealed-grid gypsum ceiling 12.5 mm — standard",
+    "unit": "m2",
+    "q": 961.97,
+    "amt": 20888448,
+    "amtP": {
+     "IQD": 20888448,
+     "USD": 0
+    },
+    "mat": 15391488,
+    "lab": 5496960
+   },
+   {
+    "trade": "Ceiling Systems",
+    "surface": "ceiling",
+    "desc": "Concealed-grid gypsum ceiling — moisture-resistant",
+    "unit": "m2",
+    "q": 151.2,
+    "amt": 3888000,
+    "amtP": {
+     "IQD": 3888000,
+     "USD": 0
+    },
+    "mat": 3024000,
+    "lab": 864000
+   },
+   {
+    "trade": "Ceiling Finishes",
+    "surface": "ceiling",
+    "desc": "Ceiling emulsion paint (matt) — 2 coats",
+    "unit": "m2",
+    "q": 1113.17,
+    "amt": 2729912,
+    "amtP": {
+     "IQD": 2729912,
+     "USD": 0
+    },
+    "mat": 1669752,
+    "lab": 1060160
+   },
+   {
+    "trade": "Cornices & Details",
+    "surface": "ceiling",
+    "desc": "Gypsum cornice",
+    "unit": "mL",
+    "q": 608.16,
+    "amt": 5096960,
+    "amtP": {
+     "IQD": 5096960,
+     "USD": 0
+    },
+    "mat": 3648960,
+    "lab": 1448000
+   },
+   {
+    "trade": "Ceiling-Mounted Services",
+    "surface": "ceiling",
+    "desc": "LED downlight",
+    "unit": "No.",
+    "q": 56,
+    "amt": 672000,
+    "amtP": {
+     "IQD": 672000,
+     "USD": 0
+    },
+    "mat": 504000,
+    "lab": 168000
+   },
+   {
+    "trade": "Ceiling-Mounted Services",
+    "surface": "ceiling",
+    "desc": "Smoke detector",
+    "unit": "No.",
+    "q": 24,
+    "amt": 720000,
+    "amtP": {
+     "IQD": 720000,
+     "USD": 0
+    },
+    "mat": 600000,
+    "lab": 120000
+   },
+   {
+    "trade": "Doors",
+    "surface": "openings",
+    "desc": "Solid-core wooden door (frame + leaf)",
+    "unit": "No.",
+    "q": 48,
+    "amt": 15360000,
+    "amtP": {
+     "IQD": 15360000,
+     "USD": 0
+    },
+    "mat": 13440000,
+    "lab": 1920000
+   },
+   {
+    "trade": "Doors",
+    "surface": "openings",
+    "desc": "Door ironmongery set",
+    "unit": "set",
+    "q": 56,
+    "amt": 3080000,
+    "amtP": {
+     "IQD": 3080000,
+     "USD": 0
+    },
+    "mat": 2520000,
+    "lab": 560000
+   },
+   {
+    "trade": "Doors",
+    "surface": "openings",
+    "desc": "Door architrave (both sides)",
+    "unit": "mL",
+    "q": 342.72,
+    "amt": 3051840,
+    "amtP": {
+     "IQD": 3051840,
+     "USD": 0
+    },
+    "mat": 2399040,
+    "lab": 652800
+   },
+   {
+    "trade": "Doors",
+    "surface": "openings",
+    "desc": "WPC / PVC door (wet areas)",
+    "unit": "No.",
+    "q": 8,
+    "amt": 1120000,
+    "amtP": {
+     "IQD": 1120000,
+     "USD": 0
+    },
+    "mat": 960000,
+    "lab": 160000
+   },
+   {
+    "trade": "Windows & Glass",
+    "surface": "openings",
+    "desc": "Thermal-break aluminum window, double-glazed 6-12-6 argon",
+    "unit": "m2",
+    "q": 72.58,
+    "amt": 11543040,
+    "amtP": {
+     "IQD": 11543040,
+     "USD": 0
+    },
+    "mat": 10160640,
+    "lab": 1382400
+   },
+   {
+    "trade": "Windows & Glass",
+    "surface": "openings",
+    "desc": "Marble window sill",
+    "unit": "mL",
+    "q": 50.4,
+    "amt": 1500000,
+    "amtP": {
+     "IQD": 1500000,
+     "USD": 0
+    },
+    "mat": 1260000,
+    "lab": 240000
+   },
+   {
+    "trade": "Opening Accessories",
+    "surface": "openings",
+    "desc": "Silicone sealant around frames",
+    "unit": "mL",
+    "q": 453.6,
+    "amt": 1112400,
+    "amtP": {
+     "IQD": 1112400,
+     "USD": 0
+    },
+    "mat": 680400,
+    "lab": 432000
+   },
+   {
+    "trade": "Electrical Points",
+    "surface": "mep",
+    "desc": "Socket outlet point",
+    "unit": "No.",
+    "q": 200,
+    "amt": 3800000,
+    "amtP": {
+     "IQD": 3800000,
+     "USD": 0
+    },
+    "mat": 2800000,
+    "lab": 1000000
+   },
+   {
+    "trade": "Electrical Points",
+    "surface": "mep",
+    "desc": "Light switch point",
+    "unit": "No.",
+    "q": 80,
+    "amt": 1360000,
+    "amtP": {
+     "IQD": 1360000,
+     "USD": 0
+    },
+    "mat": 960000,
+    "lab": 400000
+   },
+   {
+    "trade": "Electrical Points",
+    "surface": "mep",
+    "desc": "TV / data point",
+    "unit": "No.",
+    "q": 8,
+    "amt": 160000,
+    "amtP": {
+     "IQD": 160000,
+     "USD": 0
+    },
+    "mat": 120000,
+    "lab": 40000
+   },
+   {
+    "trade": "Electrical Points",
+    "surface": "mep",
+    "desc": "AC power point",
+    "unit": "No.",
+    "q": 40,
+    "amt": 1320000,
+    "amtP": {
+     "IQD": 1320000,
+     "USD": 0
+    },
+    "mat": 1000000,
+    "lab": 320000
+   },
+   {
+    "trade": "Electrical Points",
+    "surface": "mep",
+    "desc": "Lighting point",
+    "unit": "No.",
+    "q": 176,
+    "amt": 3696000,
+    "amtP": {
+     "IQD": 3696000,
+     "USD": 0
+    },
+    "mat": 2640000,
+    "lab": 1056000
+   },
+   {
+    "trade": "HVAC in Room",
+    "surface": "mep",
+    "desc": "Split AC unit",
+    "unit": "No.",
+    "q": 48,
+    "amt": 34080000,
+    "amtP": {
+     "IQD": 34080000,
+     "USD": 0
+    },
+    "mat": 31200000,
+    "lab": 2880000
+   },
+   {
+    "trade": "HVAC in Room",
+    "surface": "mep",
+    "desc": "Exhaust fan",
+    "unit": "No.",
+    "q": 16,
+    "amt": 640000,
+    "amtP": {
+     "IQD": 640000,
+     "USD": 0
+    },
+    "mat": 480000,
+    "lab": 160000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "Kitchen sink with mixer",
+    "unit": "No.",
+    "q": 8,
+    "amt": 1640000,
+    "amtP": {
+     "IQD": 1640000,
+     "USD": 0
+    },
+    "mat": 1440000,
+    "lab": 200000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "Water supply point (PPR)",
+    "unit": "No.",
+    "q": 40,
+    "amt": 1400000,
+    "amtP": {
+     "IQD": 1400000,
+     "USD": 0
+    },
+    "mat": 800000,
+    "lab": 600000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "Drainage point (PVC-U)",
+    "unit": "No.",
+    "q": 32,
+    "amt": 960000,
+    "amtP": {
+     "IQD": 960000,
+     "USD": 0
+    },
+    "mat": 576000,
+    "lab": 384000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "WC (toilet) complete",
+    "unit": "No.",
+    "q": 8,
+    "amt": 2000000,
+    "amtP": {
+     "IQD": 2000000,
+     "USD": 0
+    },
+    "mat": 1760000,
+    "lab": 240000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "Wash basin with mixer",
+    "unit": "No.",
+    "q": 8,
+    "amt": 1400000,
+    "amtP": {
+     "IQD": 1400000,
+     "USD": 0
+    },
+    "mat": 1200000,
+    "lab": 200000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "Shower set",
+    "unit": "No.",
+    "q": 8,
+    "amt": 1120000,
+    "amtP": {
+     "IQD": 1120000,
+     "USD": 0
+    },
+    "mat": 960000,
+    "lab": 160000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "Floor drain",
+    "unit": "No.",
+    "q": 8,
+    "amt": 136000,
+    "amtP": {
+     "IQD": 136000,
+     "USD": 0
+    },
+    "mat": 96000,
+    "lab": 40000
+   },
+   {
+    "trade": "Plumbing Points & Sanitary",
+    "surface": "mep",
+    "desc": "Water heater",
+    "unit": "No.",
+    "q": 8,
+    "amt": 2200000,
+    "amtP": {
+     "IQD": 2200000,
+     "USD": 0
+    },
+    "mat": 2000000,
+    "lab": 200000
+   },
+   {
+    "trade": "Kitchen",
+    "surface": "joinery",
+    "desc": "Kitchen base cabinets",
+    "unit": "mL",
+    "q": 25.2,
+    "amt": 9540000,
+    "amtP": {
+     "IQD": 9540000,
+     "USD": 0
+    },
+    "mat": 8820000,
+    "lab": 720000
+   },
+   {
+    "trade": "Kitchen",
+    "surface": "joinery",
+    "desc": "Kitchen wall cabinets",
+    "unit": "mL",
+    "q": 25.2,
+    "amt": 6900000,
+    "amtP": {
+     "IQD": 6900000,
+     "USD": 0
+    },
+    "mat": 6300000,
+    "lab": 600000
+   },
+   {
+    "trade": "Kitchen",
+    "surface": "joinery",
+    "desc": "Kitchen countertop (granite / quartz)",
+    "unit": "mL",
+    "q": 25.2,
+    "amt": 5640000,
+    "amtP": {
+     "IQD": 5640000,
+     "USD": 0
+    },
+    "mat": 5040000,
+    "lab": 600000
+   },
+   {
+    "trade": "Built-ins & Fixtures",
+    "surface": "joinery",
+    "desc": "Built-in wardrobe",
+    "unit": "mL",
+    "q": 67.2,
+    "amt": 21376000,
+    "amtP": {
+     "IQD": 21376000,
+     "USD": 0
+    },
+    "mat": 18816000,
+    "lab": 2560000
+   },
+   {
+    "trade": "Built-ins & Fixtures",
+    "surface": "joinery",
+    "desc": "Mirror",
+    "unit": "m2",
+    "q": 8.4,
+    "amt": 584000,
+    "amtP": {
+     "IQD": 584000,
+     "USD": 0
+    },
+    "mat": 504000,
+    "lab": 80000
+   }
+  ],
+  "directP": {
+   "IQD": 270866705.6,
+   "USD": 0
+  },
+  "tenderP": {
+   "IQD": 318810112.49,
+   "USD": 0
+  },
+  "direct": 270866705.6,
+  "tender": 318810112.49,
+  "currency": "IQD",
+  "curs": [
+   "IQD",
+   "USD"
+  ],
+  "markups": {
+   "contPct": 0,
+   "ohPct": 7,
+   "profitPct": 10
+  }
+ },
+ "x1/0 Ankawa Villa 12": {
+  "name": "Ankawa Villa 12",
+  "lines": [],
+  "directP": {
+   "IQD": 0,
+   "USD": 0
+  },
+  "tenderP": {
+   "IQD": 0,
+   "USD": 0
+  },
+  "direct": 0,
+  "tender": 0,
+  "currency": "IQD",
+  "curs": [
+   "IQD",
+   "USD"
+  ],
+  "markups": {
+   "contPct": 0,
+   "ohPct": 0,
+   "profitPct": 0
+  }
+ }
+}

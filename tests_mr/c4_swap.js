@@ -1,0 +1,27 @@
+// OF-7: a swap, a new name or a new unit does not wipe certified work
+//   node tests_mr/c4_swap.js [stored first two old]
+const {assert,eq,job,run,cf,n0}=require('./c_lib.js'); const CERT=/\/certs\//, C1='ohgi2cnahfz29ms5i';
+const noCert=db=>{ for(const k in db) if(CERT.test(k)) delete db[k]; };
+const TILE="items.find(x=>/120/.test(x.item)&&/60/.test(x.item))";
+const MOVED=/The certified % of this work moved with it to the draft certificate\./;
+const said=S=>S.h.p.waitForFunction(()=>[...document.querySelectorAll('.toast')].some(t=>/moved with it to the draft certificate/.test(t.textContent)),null,{timeout:8000}).catch(()=>{ throw new Error('nothing says that the % moved'); });
+const other=S=>S.ev("(()=>{ const a=CAT_BY_ID["+TILE+".itemId]; return CATALOG.find(c=>c.surface===a.surface&&c.unit===a.unit&&c.id!==a.id&&!items.some(x=>x.itemId===c.id)).id; })()");
+run('c4_swap',{
+ // after the first certificate: the lines belong to the contract
+ async stored(on){ const S=await job('s8'); on(S); await S.site(); const from=await S.ev(TILE+'.itemId'), name=await S.ev(TILE+'.item'), to=await other(S); await S.swap(from,to,50000,5000); assert(!(await S.ev('items.some(x=>x.itemId==="'+from+'")')),'the material is swapped');
+  await S.site(); eq(await S.row('Amount payable'),6454683,'IPC 1'); await S.fresh(); eq(await S.row('Amount payable'),0,'IPC 2 without new work'); eq(Number(await S.h.p.locator('table.cert tbody tr',{hasText:name}).locator('[data-chg=certPct]').first().inputValue()),30,'the line keeps its name and 30 %'); eq(await S.h.p.locator('.cert-lost').count(),0,'nothing is lost'); return S; },
+ // before it: the draft follows the bill, also when the certificates were not read yet (K20)
+ async first(on){ const S=await job('s8',{mut:noCert}); on(S); await S.site(); await S.fresh(); const name=await S.ev(TILE+'.item'); await S.pct(name,30); const v0=await S.row('Value of work'); assert(v0>0,'30 % has a value');
+  await S.h.refuseRead(/\/certs$/,'Failed to fetch'); await S.h.as('u_owner'); await S.h.openProject(); await S.h.p.waitForTimeout(1500); await S.h.refuseRead(null);
+  const from=await S.ev(TILE+'.itemId'), to=await other(S), nn=await S.ev('CAT_BY_ID["'+to+'"].name'); await S.swap(from,to,50000,5000); await said(S); await S.site(); eq(Number(await S.h.p.locator('table.cert tbody tr',{hasText:nn}).locator('[data-chg=certPct]').first().inputValue()),30,'the new line has 30 %'); const c=(await S.h.find(CERT))[0]; eq(Object.values(c.pct).filter(x=>x>0),[30],'one % in the record, under the new line'); assert(Object.keys(c.pct).some(k=>k.includes(nn)),'stored');
+  // a new name for one entry, entered in the item's own window
+  await S.ev("(async()=>{ for(const li of items.filter(x=>x.itemId===\""+to+"\")){ await pdoc('lineItems',li.id).update({unit:'pcs'}); li.unit='pcs'; } await refreshTotals(); render(); })()"); await S.h.p.waitForTimeout(500); eq(await S.ev('Object.entries(certs[0].pct).filter(x=>x[1]>0).map(x=>[x[0].split("|").pop(),x[1]])'),[['pcs',30]],'a new unit takes the % with it');
+  // the entry is deleted: the % has no line any more, the draft names the work
+  await S.ev("(async()=>{ for(const li of items.filter(x=>x.itemId===\""+to+"\")) await pdoc('lineItems',li.id).delete(); items=items.filter(x=>x.itemId!==\""+to+"\"); await refreshTotals(); render(); })()"); await S.h.p.waitForTimeout(500); const t=await S.text('.cert-lost'); assert(/This certified work has no line any more: .+ \(30%\)\. Enter its % at the line where the work stands now\./.test(t)&&t.includes(nn),'the sentence: '+t);
+  await S.h.p.click('[data-act=certLost]'); await S.h.p.waitForTimeout(500); eq(await S.h.p.locator('.cert-lost').count(),0,'Done takes it away'); eq(Object.values((await S.h.find(CERT))[0].pct).filter(x=>x>0),[],'and the % with it'); return S; },
+ // two works become one line: the % by amount, to 0.1
+ async two(on){ const S=await job('s8',{mut:noCert}); on(S); await S.site(); await S.fresh(); const r=await S.ev("(async()=>{ const R=aggregateByTrade(boqRows(items)).flatMap(t=>t.lines).filter(e=>e.amtP.IQD>1e5&&e.ids.length===1).slice(0,2).map(e=>({k:lineKey(e),ids:e.ids})), c=certs[0]; const [a,b]=R; const A=items.find(x=>x.id===a.ids[0]), B=items.find(x=>x.id===b.ids[0]); const p={item:'One work',itemId:null,opts:null,category:'Other',unit:'LS'}; c.pct={[a.k]:30}; await pdoc('certs',c.id).update({pct:c.pct}); const w=li=>boqRows([li])[0].amtP; for(const li of [A,B]){ await pdoc('lineItems',li.id).update(p); Object.assign(li,p); } await refreshTotals(); render(); const x=w(A).IQD+w(A).USD*fxRate(), y=w(B).IQD+w(B).USD*fxRate(); return [Object.entries(certs[0].pct).filter(e=>e[1]>0),Math.round(300*x/(x+y))/10]; })()"); eq(r[0],[['Other|One work|LS',r[1]]],'by amount'); return S; },
+ // the old material left the bill on a phone with 3.2.1, before the contract was stored: its line is named on the next draft, once
+ async old(on){ const S=await job('s8',{mut:db=>{ for(const k in db){ if(/\/versions\//.test(k)) delete db[k]; if(/\/lineItems\//.test(k)&&/120/.test(db[k].item)&&/60/.test(db[k].item)) Object.assign(db[k],{item:'Stone slabs',itemId:null,opts:null}); } }}); on(S); await S.site(); eq(await S.row('Amount payable'),6454683,'IPC 1 as issued'); await S.fresh(); const t=await S.text('.cert-lost'); assert(/120/.test(t)&&/\(30%\)/.test(t),'names the work: '+t);
+  await S.pct('Stone slabs',30); await S.issue(); await S.fresh(); eq(await S.h.p.locator('.cert-lost').count(),0,'not again on the certificate after'); return S; },
+});

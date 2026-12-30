@@ -1,0 +1,29 @@
+// OF-3: work taken out of the contract is never billed above the new contract (the owner's choice C, with K4)
+//   node tests_mr/c3_omit.js [omit papers usd phone]
+const {assert,eq,job,run,cf,n0,sp}=require('./c_lib.js'); const CERT=/\/certs\//;
+const REV=257652287, OLD=277652287, HINT=/Work was removed from the contract\. Leave its lines at what was built\. On the last certificate set every line to 100 %: the total stops at the new contract\./;
+const noCert=db=>{ for(const k in db) if(CERT.test(k)) delete db[k]; }, LESS='Less the part above the revised contract';
+// every line of the open draft at v % (110 fields: typed once, stored once)
+const all=(S,v)=>S.ev("(async()=>{ const c=certs.find(x=>x.status==='draft'); c.pct={}; certCalc(c).rows.forEach(r=>c.pct[r.key]="+v+"); await pdoc('certs',c.id).update({pct:c.pct}); render(); })()").then(()=>S.h.p.waitForTimeout(400));
+run('c3_omit',{
+ async omit(on){ const S=await job('s8',{mut:noCert}); on(S); await S.site(); await S.fresh(); eq(await S.h.p.locator('.cert-om').count(),0,'no sentence without an omission'); await S.vo('AC taken out','omit',20000000); eq((await S.strip())[3],REV,'revised contract');
+  assert(HINT.test(await S.text('.cert-om')),'the sentence: '+await S.text('.cert-om')); eq(await S.row('Gross value'),0,'0 % is 0'); eq(await S.row(LESS),null,'no row at the start'); assert(/Still to certify: IQD 257,652,287/.test(await S.text('.cert-left')),'still to certify: '+await S.text('.cert-left'));
+  await all(S,50); eq(await S.row('Gross value'),138826144,'everything 50 %'); eq(await S.row(LESS),null,'no row below the contract');
+  // the removed line stays open: 20,112,160 are still missing, and the page says so
+  await all(S,100); const ac=await S.ev("certPairs(certs[0]).rows.filter(r=>!r.vo).reduce((a,r)=>Math.abs(r.amtP.IQD-40112160)<Math.abs(a.amtP.IQD-40112160)?r:a).desc"); await S.pct(ac.slice(0,30),0); eq(await S.row('Gross value'),237540127,'removed line open'); assert(/Still to certify: IQD 20,112,160/.test(await S.text('.cert-left')),'20,112,160 left: '+await S.text('.cert-left'));
+  await S.pct(ac.slice(0,30),100); eq(await S.row('Value of work'),OLD,'all lines 100 %'); eq(await S.row(LESS),-20000000,'the row'); eq(await S.row('Gross value'),REV,'gross stops at the contract'); assert(/^100(\.0)?%/.test(await S.text('.progress-bar')),'100.0 %: '+await S.text('.progress-bar')); assert(/Still to certify: IQD 0/.test(await S.text('.cert-left')),'nothing left');
+  await S.set(cf('mos'),5000000); eq(await S.row('Gross value'),REV,'with materials left: still the contract'); eq(await S.row(LESS),-25000000,'materials are cut too'); await S.set(cf('mos'),0); await S.issue(); eq(await S.h.p.locator('.cert-om,.cert-left').count(),0,'only on the draft'); eq(await S.row(LESS),-20000000,'the row stays on the issued certificate');
+  // an omission after the end: the next certificate gives it back, and the row says why
+  await S.vo('Fence taken out','omit',7652287); await S.fresh(); eq(await S.row('Gross value'),250000000,'new contract'); eq(await S.row(LESS),-27652287,'the row says why'); eq(await S.row('Amount due'),Math.round(-7652287*0.95),'given back'); return S; },
+ async papers(on){ const S=await job('s8',{mut:noCert}); on(S); await S.site(); await S.vo('AC taken out','omit',20000000); await S.fresh(); await all(S,100); eq(await S.row('Gross value'),REV,'all lines 100 %: gross'); const q=await S.issue(); assert(/IQD 244,769,673/.test(q),'question: '+q);
+  const f=await S.paper('printCert',/html$/); eq(S.cell(f.text,LESS),-20000000,'print'); eq(S.cell(f.text,'Gross value to date'),REV,'gross on paper'); assert(/Work complete: 100(\.0)?%/.test(sp(f.text).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ')),'100 % on paper');
+  const x=await S.paper('exportCert',/xlsx$/); eq(Math.round(S.xrow(x,LESS)),-20000000,'Excel'); eq(Math.round(S.xrow(x,'Gross value to date')),REV,'gross in Excel');
+  const w=await S.wa(); assert(/Less the part above the revised contract: - IQD 20,000,000/.test(w)&&/Gross value to date: IQD 257,652,287/.test(w),'WhatsApp: '+w); 
+  eq(Math.round(await S.ev('retentionHeld().p.IQD')),Math.round(REV*0.05),'retention held'); eq(Math.round(await S.ev('clientData().then(d=>d.certs[0].pct)')),100,'client page'); return S; },
+ // an omission in the other currency than the contract
+ async usd(on){ const S=await job('s8',{mut:db=>{ noCert(db); }}); on(S); await S.site(); await S.fresh(); await S.h.p.click('[data-act=newVO]'); await S.form({Title:'Pumps',Type:'omit',Amount:2000,Currency:'USD',Status:'approved'}); const fx=await S.ev('fxRate()'); await all(S,100); eq(await S.row('Gross value'),Math.round(OLD-2000*fx),'$2,000 less at the stored rate'); await all(S,0); eq(await S.row('Gross value'),0,'at the start 0'); return S; },
+ // a draft with the row and both sentences on a phone, right to left: nothing breaks, nothing hangs over
+ async phone(on){ for(const lang of ['ckb','ar','tr']){ const S=await job('s8',{phone:true,ls:{bios_lang:lang},mut:noCert}); on(S); await S.site(); await S.fresh(); await S.vo2(20000000); await all(S,100); for(const c of ['.cert-om','.cert-left']){ const t=await S.text(c); assert(t.length>20&&!/Work was|Still to/.test(t),lang+' '+c+': '+t); } eq(await S.h.p.locator('.cert-sum',{hasText:LESS}).count(),0,lang+': the row is translated');
+   const over=await S.h.p.evaluate(()=>[...document.querySelectorAll('.cert-sum *,.cert-om,.cert-left')].filter(e=>{ const r=e.getBoundingClientRect(); return r.width&&(r.right>391||r.left<-1); }).length); eq(over,0,lang+': nothing outside the screen'); if(process.env.SHOT){ await S.h.p.locator('.cert-om').scrollIntoViewIfNeeded(); await S.h.p.screenshot({path:process.env.SHOT+'/c3_'+lang+'_1.png'}); await S.h.p.locator('.cert-left').scrollIntoViewIfNeeded(); await S.h.p.screenshot({path:process.env.SHOT+'/c3_'+lang+'_2.png'}); }
+   if(lang!=='tr') await S.h.b.close(); else return S; } },
+});

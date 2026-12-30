@@ -1,0 +1,11 @@
+const {start}=require('./mr_lib.js'); const {setup,PROJ,K,A,FX}=require('./mr_setup.js');
+(async()=>{ for(const phone of [false,true]){ const h=await start({phone}); const p=h.p; const tag=phone?'phone':'desk';
+  try{ await h.restore('s8',null,db=>{ setup(db); db[PROJ+'/pchecks/ochk00000000001']={k:K,mat:'Tile grout (5 kg bag)',unit:'bag',qty:5,reqIds:[A],quotes:[{sup:'Erbil Tiles Co',price:5200,cur:'IQD'},{sup:'Zagros Supply',price:5600,cur:'IQD'}],photo:null,note:'Needed today',status:'waiting',by:'saman.buy',at:Date.now()}; });
+    await h.as('u_buy'); await h.openProject(); await h.tab('control'); await p.click('[data-act=scView][data-v=purchases]'); await p.waitForTimeout(1200);
+    await p.screenshot({path:__dirname+'/shots/t4_buy_'+tag+'.png',fullPage:false});
+    await p.locator('.mr-tb').first().locator('[data-act=mrBuyLine]').click(); await p.waitForTimeout(500); await p.setInputFiles('.modal #mrInvPh',[FX+'a.jpg',FX+'b.jpg']); await p.fill('.modal [data-f="7"]','Erbil Tiles Co'); await p.waitForTimeout(300);
+    await p.screenshot({path:__dirname+'/shots/t4_form_'+tag+'.png',fullPage:false}); await h.closeModals();
+    await p.locator('.mr-tb').first().locator('[data-act=mrAskCheck]').click(); await p.waitForTimeout(500); await p.screenshot({path:__dirname+'/shots/t4_ask_'+tag+'.png'}); await h.closeModals();
+    await h.as('u_cost'); await h.openProject(); await h.tab('control'); await p.click('[data-act=scView][data-v=purchases]'); await p.waitForTimeout(1500);
+    await p.screenshot({path:__dirname+'/shots/t4_cc_'+tag+'.png',fullPage:false});
+  }catch(e){ console.log('ERR',tag,e.message); } await h.b.close(); } console.log('done'); })();

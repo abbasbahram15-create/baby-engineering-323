@@ -1,0 +1,44 @@
+{
+ "shilan.acc": {
+  "name": "Shilan Omar",
+  "job": "accountant",
+  "code": "434182",
+  "link": "https://claude.ai/artifact/LdQ6JzTF1SZ7ACy39EHCrY#t-ezzc42c43qpg8iud29c7"
+ },
+ "dara.eng": {
+  "name": "Dara Rasul",
+  "job": "engMgr",
+  "code": "211532",
+  "link": "https://claude.ai/artifact/LdQ6JzTF1SZ7ACy39EHCrY#t-ezzc42c43qpg8iud29c7"
+ },
+ "saman.buy": {
+  "name": "Saman Jalal",
+  "job": "buyer",
+  "code": "470089",
+  "link": "https://claude.ai/artifact/LdQ6JzTF1SZ7ACy39EHCrY#t-ezzc42c43qpg8iud29c7"
+ },
+ "hemn.site": {
+  "name": "Hemn Kareem",
+  "job": "engineer",
+  "code": "895602",
+  "link": "https://claude.ai/artifact/LdQ6JzTF1SZ7ACy39EHCrY#w-jgqvirqq5u74m5f9xjpi"
+ },
+ "rebin.store": {
+  "name": "Rebin Ali",
+  "job": "storekeeper",
+  "code": "660358",
+  "link": "https://claude.ai/artifact/LdQ6JzTF1SZ7ACy39EHCrY#w-jgqvirqq5u74m5f9xjpi"
+ },
+ "ali.qc": {
+  "name": "Ali Mahmood",
+  "job": "qc",
+  "code": "126484",
+  "link": "https://claude.ai/artifact/LdQ6JzTF1SZ7ACy39EHCrY#w-jgqvirqq5u74m5f9xjpi"
+ },
+ "dilan.hse": {
+  "name": "Dilan Aziz",
+  "job": "safety",
+  "code": "211183",
+  "link": "https://claude.ai/artifact/LdQ6JzTF1SZ7ACy39EHCrY#w-jgqvirqq5u74m5f9xjpi"
+ }
+}

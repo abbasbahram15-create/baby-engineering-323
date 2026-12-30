@@ -1,0 +1,41 @@
+B.A.B.Y Engineering — readable source (PRIVATE: do not share)
+==============================================================
+
+The app published on claude.ai is scrambled so it can't easily be copied.
+This package is the readable master copy. Keep it private and safe:
+any future change to the app must be made here, then rebuilt and scrambled.
+Do not edit the published (scrambled) page: it can't be changed by hand.
+
+What is in here
+---------------
+  shell.html               page layout and all styles
+  app.js, actions.js,
+  features*.js             the app's code
+  i18n.js                  the translation engine
+  dict.txt                 translations: English | Arabic | Kurdish (Sorani)
+  dict_tr.txt              translations: English | Turkish
+  catalog*.js              material catalogue
+  qrlib.js                 QR code library (MIT licence, Kazuhiko Arase)
+  build.py                 joins everything into boq-takeoff.html (readable)
+  scramble.js              makes boq-takeoff.pub.html (scrambled) from it: moves every text into
+                           one encrypted block, then renames and compacts the code
+  package.json             exact versions of the scrambling tools (javascript-obfuscator, acorn)
+  boq-takeoff.html         the readable app as built today
+  app.js.map               private key that turns error positions in the
+                           scrambled app back into readable code (for fixing
+                           errors reported in the admin panel). Never publish it.
+
+How to rebuild (needs Python 3 and Node.js)
+-------------------------------------------
+  1. npm install                       (once; installs the scrambler)
+  2. python3 build.py                  -> boq-takeoff.html  (readable, for testing)
+  3. node scramble.js boq-takeoff.html boq-takeoff.pub.html app.js.map
+                                       -> boq-takeoff.pub.html (this is what gets published)
+  The same source always gives the same scrambled file (fixed seed).
+
+When you ask Claude to change the app in a new conversation, upload this
+package first and say: "this is the readable source of my app; edit it,
+rebuild, scramble, and publish boq-takeoff.pub.html to my app's link".
+
+App link: https://claude.ai/artifact/LdQ6JzTF1SZ7ACy39EHCrY
+© 2026 Bawar Abbas — B.A.B.Y Engineering. All rights reserved.

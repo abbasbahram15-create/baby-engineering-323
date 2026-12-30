@@ -1,0 +1,50 @@
+// Lines 10 and 24: every line of the tender multiplies (net quantity x all-in rate = amount), trades and Rounding end on the app's tender price,
+// and the client's copy shows no cost, overheads, profit or wastage unless the manager asks for it, each time anew.
+const {start,assert,eq,lastFile}=require('./s_lib.js');
+const MEM=/^t\/ezzc42c43qpg8iud29c7\/x\/meta\/members\//, META='t/ezzc42c43qpg8iud29c7/x/meta';
+const n=s=>+s.replace(/,/g,''), money=s=>{ const o={IQD:0,USD:0}; s.replace(/\u00A0/g,' ').split(' + ').forEach(x=>{ const m=x.match(/^(IQD|\$) (-?[\d,.]+)$/); if(!m) throw new Error('not an amount: '+x); o[m[1]==='$'?'USD':'IQD']=n(m[2]); }); return o; };
+(async()=>{ let h, bad=[]; const no=(c,m)=>{ if(!c) bad.push(m); };
+  const open=async(user,o,extra,mut)=>{ h=await start(o||{}); await h.restore('s8',extra,mut); await h.as(user); await h.openProject(); await h.tab('boq'); await h.p.waitForSelector('[data-act=tender]'); };
+  const done=async m=>{ no(!h.errs.length,m+': page errors '+h.errs.join(' | ')); await h.b.close(); if(bad.length) throw new Error(bad.length+' x\n  '+bad.slice(0,14).join('\n  ')); };
+  const win='.modal select[data-f="0"]';
+  // press the button, answer the window when there is one (v: the choice), give back the paper read as tables
+  const paper=async v=>{ const p=h.p, before=(await h.downloads()).length; await p.click('[data-act=tender]');
+    const asked=await p.waitForFunction(([w,b])=>document.querySelector(w)?'ask':JSON.parse(localStorage.getItem('__dl')||'[]').length>b?'file':false,[win,before],{timeout:10000}).then(x=>x.jsonValue());
+    const r={asked:asked==='ask'}; if(r.asked){ r.choice=await p.inputValue(win); r.label=(await p.locator(win+' option:checked').textContent()).trim(); if(v) await p.selectOption(win,v); await p.click('.modal [data-ok]'); }
+    await p.waitForFunction(b=>JSON.parse(localStorage.getItem('__dl')||'[]').length>b,before,{timeout:10000}); const f=await lastFile(h,/Tender/);
+    return Object.assign(r,f,await p.evaluate(t=>{ const d=new DOMParser().parseFromString(t,'text/html'), S=[...d.querySelectorAll('section.pg')], row=r=>[...r.cells].map(c=>c.textContent.trim()), T=e=>({head:[...e.tHead.rows].map(row)[0],body:[...e.tBodies[0].rows].map(r=>({th:r.classList.contains('th'),c:row(r)})),foot:e.tFoot?[...e.tFoot.rows].map(row):[]});
+      const meta={}; S[0].querySelectorAll('.meta tr').forEach(r=>meta[r.cells[0].textContent.trim()]=r.cells[1].textContent.trim()); const t2=S[1].querySelectorAll('table');
+      return {body:d.body.textContent,meta,cover:S[0].lastElementChild.lastElementChild.textContent.trim(),sum:T([...t2].find(t=>t.tHead)),split:[...t2].filter(t=>!t.tHead).slice(-1).map(t=>[...t.rows].map(row))[0]||[],bill:T(S[2].querySelector('table'))}; },f.text)); };
+  // the arithmetic of one paper, per currency
+  const sums=(r,m,tp)=>{ const H=r.bill.head, q=3, rt=4, am=H.length-1; no(H[q]==='Quantity',m+': heading of the quantity is "'+H[q]+'"'); const trades=[]; let off=0, first='';
+    r.bill.body.forEach(x=>{ const a=money(x.c[x.c.length-1]); if(x.th){ trades.push({name:x.c[1],amt:a,sum:{IQD:0,USD:0}}); return; } const T=trades[trades.length-1], R=money(x.c[rt]);
+      for(const c of ['IQD','USD']){ T.sum[c]+=a[c]; if(Math.abs(n(x.c[q])*R[c]-a[c])>(c==='IQD'?0.5:0.005)+1e-6){ off++; first=first||(x.c[0]+' '+x.c[q]+' x '+x.c[rt]+' is not '+x.c[am]); } } });
+    no(!off,m+': '+off+' lines do not multiply, first '+first); const all={IQD:0,USD:0};
+    trades.forEach(T=>{ for(const c of ['IQD','USD']){ all[c]+=T.amt[c]; no(Math.abs(T.sum[c]-T.amt[c])<0.004,m+': heading '+T.name+' '+T.amt[c]+' is not the sum of its lines '+T.sum[c]); } });
+    eq(r.sum.body.map(x=>x.c[1]+' '+x.c[2]).filter(x=>!/^Rounding/.test(x)),r.bill.body.filter(x=>x.th).map(x=>x.c[1]+' '+x.c[2]),m+': the Summary lists the same trades');
+    const last=t=>t.foot[t.foot.length-1].slice(-2), rnd=t=>{ const f=t.foot.find(x=>x[1]==='Rounding'); return f?money(f[f.length-1]):{IQD:0,USD:0}; };
+    eq(rnd(r.sum),rnd(r.bill),m+': the same Rounding on both pages'); const R=rnd(r.bill); eq(last(r.sum),['Tender price',tp],m+': end of the Summary'); eq(last(r.bill),['Tender price',tp],m+': end of the bill'); eq(r.cover,tp,m+': cover');
+    for(const c of ['IQD','USD']) no(Math.abs(all[c]+R[c]-money(tp)[c])<0.004,m+': trades '+all[c]+' + Rounding '+R[c]+' is not '+money(tp)[c]); no(Math.abs(R.IQD)<1000&&Math.abs(R.USD)<10,m+': Rounding '+JSON.stringify(R)); return {trades,R,lines:r.bill.body.filter(x=>!x.th)}; };
+  const LEAK=['Direct cost','Overheads','Profit 10%','232,075,010','16,245,251','24,832,026','Waste %'];
+  try{
+    await open('u_owner'); const card=(await h.p.locator('.card.tender .tg-row b').last().textContent()).trim();
+    const a=await paper(); const S=sums(a,'client copy',card); eq(a.bill.body.filter(x=>!x.th).length,48,'48 lines'); const l1=S.lines[0].c; no(l1[3]==='198.00'&&l1[4].replace(/\u00A0/g,' ')==='IQD 44,255'&&l1[l1.length-1].replace(/\u00A0/g,' ')==='IQD 8,762,490','line 1.1 reads '+l1.join(' | ')); no(n(card.replace(/^\D+/,''))===273152287,'the card says '+card);
+    no(a.asked,'no window asks what the client sees'); if(a.asked) eq([a.choice,a.label],['final','Final price only'],'the choice starts on the final price'); LEAK.forEach(x=>no(!a.body.includes(x),'the client copy shows "'+x+'"')); no(a.bill.head.length===6,'client copy: '+a.bill.head.length+' columns: '+a.bill.head.join(', ')); no(/ - Tender\.html$/.test(a.filename),'file '+a.filename);
+    const date=a.meta['Date:']; no(/[A-Z][a-z]{2} \d/.test(date)&&!/\d+\/\d+\/\d+/.test(date),'the date reads '+date);
+    // the WhatsApp message lists the same trades and ends on the same price, without the cost
+    await h.p.click('[data-act=waBoq]'); await h.p.waitForSelector('.modal #waText'); const wa=(await h.p.inputValue('.modal #waText')).replace(/\u00A0/g,' ').split('\n'); await h.closeModals();
+    no(!wa.some(x=>/Direct cost/.test(x)),'the WhatsApp message shows the direct cost'); no(wa.some(x=>/^Tender price per m²: /.test(x))&&!wa.some(x=>/^Cost/.test(x)),'the WhatsApp message calls the price per square metre a cost'); no(wa.includes('*Tender price:* '+card.replace(/\u00A0/g,' ')),'the WhatsApp message has the tender price'); a.sum.body.concat(a.sum.foot.filter(x=>x[1]==='Rounding').map(c=>({c}))).forEach(x=>{ const s='• '+x.c[1]+': '+x.c[2].replace(/\u00A0/g,' '); no(wa.includes(s),'WhatsApp: "'+s+'" missing'); }); no(!wa.some(x=>/\d+\/\d+\/\d{4}/.test(x)),'WhatsApp: the date is in digits only');
+    if(a.asked){ const b=await paper('split'); eq(b.choice,'final','second time: the choice is back on the final price'); sums(b,'with breakdown',card); no(/ - Tender - with breakdown\.html$/.test(b.filename),'file '+b.filename); const sp=b.split.map(x=>x.join(' ').replace(/\u00A0/g,' '));
+      ['Direct cost (materials + labour) IQD 232,075,010','Overheads 7% IQD 16,245,251','Profit 10% IQD 24,832,026','Tender price IQD 273,152,287'].forEach(x=>no(sp.includes(x),'breakdown: "'+x+'" missing in '+sp.join(' / '))); eq(b.bill.head,['No.','Description','Unit','Quantity','Rate','Waste %','Amount'],'columns with breakdown');
+      eq(b.bill.body.map(x=>x.th?x.c:x.c.filter((_,i)=>i!==5)),a.bill.body.map(x=>x.c),'same quantities, rates and amounts on both papers'); no(b.bill.body.some(x=>!x.th&&x.c[5]==='10%'),'the Waste % column is filled'); const c=await paper(); eq([c.choice,/Direct cost/.test(c.body)],['final',false],'third time: the final price again'); }
+    await done('owner');
+    // people who may not edit the bill are not asked and get the final price only
+    await open('u_acc',null,null,db=>{ for(const k in db) if(MEM.test(k)&&db[k].uid==='u_acc') Object.assign(db[k],{job:'costCtl',perms:['prices','priceCheck','boq','plan','certs','cash','payroll','docs','team']}); }); const c=await paper(); no(!c.asked,'cost control is asked'); LEAK.forEach(x=>no(!c.body.includes(x),'cost control: the paper shows "'+x+'"')); await done('cost control');
+    // a third decimal, a line priced in two currencies, a line without a rate
+    await open('u_owner',null,null,db=>{ const add=(id,x)=>{ db[META+'/lineItems/'+id]=Object.assign({unit:'t',category:'Steel works',surface:'structure',opts:{},basis:'manual',qtyMode:'manual',cur:'IQD',labCur:'IQD',details:'',roomId:null,unitId:null,floorId:null,total:0,createdAt:1795901087999},x); };
+      add('d1x1',{item:'Reinforcing steel',quantity:12.345,unitCost:1000000,labourRate:150000}); add('d1x2',{item:'Steel beams',quantity:3.17,unitCost:812.35,labourRate:175000,cur:'USD',opts:{}}); add('d1x3',{item:'Not priced yet',quantity:2,unitCost:0,labourRate:0}); });
+    const two=(await h.p.locator('.card.tender .tg-row b').last().textContent()).trim(), t=await paper(); const L=sums(t,'two currencies',two).lines, by=s=>L.find(x=>x.c[1]===s).c; eq(by('Reinforcing steel').slice(3).map(x=>x.replace(/\u00A0/g,' ')),['12.345','IQD 1,353,550','IQD 16,709,575'],'a quantity with three decimals'); no(/^IQD [\d,]+ \+ \$ [\d,.]+$/.test(by('Steel beams')[4].replace(/\u00A0/g,' ')),'two rates: '+by('Steel beams')[4]); eq(by('Not priced yet').slice(3).map(x=>x.replace(/\u00A0/g,' ')),['2.00','IQD 0','IQD 0'],'a line without a rate'); await done('two currencies');
+    await open('u_owner',{phone:true},{bios_lang:'ar'}); const ar=await paper('split'); no(/كانون|شباط|آذار|نيسان|أيار|حزيران|تموز|آب|أيلول|تشرين/.test(ar.meta['التاريخ:']||''),'Arabic: the date reads '+JSON.stringify(ar.meta)); no(!/Rounding|What the client|Quantities are/.test(ar.body),'Arabic: English words on the paper'); await done('Arabic');
+    await open('u_owner',{locale:'en-US'},{bios_lang:'ckb'}); const D=new Date(), k=await paper(); no(Object.values(k.meta).includes(D.getDate()+'/'+(D.getMonth()+1)+'/'+D.getFullYear()),'Kurdish: the date reads '+JSON.stringify(k.meta)); await done('Kurdish');
+    console.log('PASS d1_tender');
+  }catch(e){ console.log('FAIL d1_tender: '+e.message+(bad.length&&!e.message.includes(bad[0])?'\n  '+bad.slice(0,14).join('\n  '):'')); if(h) await h.b.close(); process.exit(1); } })();

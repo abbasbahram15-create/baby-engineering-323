@@ -1,0 +1,120 @@
+{
+ "live_2026_12_23": {
+  "assets": {
+   "upload": "interact"
+  },
+  "db": {
+   "rules": [
+    {
+     "path": "projects",
+     "read": "admin",
+     "write": "admin"
+    },
+    {
+     "path": "materials",
+     "read": "admin",
+     "write": "admin"
+    },
+    {
+     "path": "settings",
+     "read": "admin",
+     "write": "admin"
+    },
+    {
+     "path": "u",
+     "read": "admin",
+     "write": "admin"
+    },
+    {
+     "path": "u/{self}",
+     "read": "interact",
+     "write": "interact"
+    },
+    {
+     "path": "adm",
+     "read": "admin",
+     "write": "admin"
+    },
+    {
+     "path": "adm/{self}",
+     "read": "interact",
+     "write": "admin"
+    },
+    {
+     "path": "cfg",
+     "read": "view",
+     "write": "admin"
+    }
+   ]
+  },
+  "downloads": {},
+  "sample": {
+   "images": true
+  },
+  "user": {}
+ },
+ "new_323": {
+  "assets": {
+   "upload": "interact"
+  },
+  "db": {
+   "rules": [
+    {
+     "path": "projects",
+     "read": "admin",
+     "write": "admin"
+    },
+    {
+     "path": "materials",
+     "read": "admin",
+     "write": "admin"
+    },
+    {
+     "path": "settings",
+     "read": "admin",
+     "write": "admin"
+    },
+    {
+     "path": "u",
+     "read": "admin",
+     "write": "admin"
+    },
+    {
+     "path": "u/{self}",
+     "read": "interact",
+     "write": "interact"
+    },
+    {
+     "path": "adm",
+     "read": "admin",
+     "write": "admin"
+    },
+    {
+     "path": "adm/{self}",
+     "read": "interact",
+     "write": "admin"
+    },
+    {
+     "path": "cfg",
+     "read": "view",
+     "write": "admin"
+    },
+    {
+     "path": "t",
+     "read": "interact",
+     "write": "interact"
+    },
+    {
+     "path": "w",
+     "read": "interact",
+     "write": "interact"
+    }
+   ]
+  },
+  "downloads": {},
+  "sample": {
+   "images": true
+  },
+  "user": {}
+ }
+}

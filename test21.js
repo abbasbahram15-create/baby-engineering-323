@@ -1,0 +1,21 @@
+const {chromium}=require('playwright'); const fs=require('fs');
+const mock=fs.readFileSync('test5.js','utf8').match(/const mock=([\s\S]*?);\n\(async/)[1];
+(async()=>{ const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1300,height:900}}); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+ await p.route(/^https?:\/\/(?!127)/,r=>r.abort()); await p.addInitScript(eval(mock)); await p.goto('http://127.0.0.1:8765/page.html'); await p.waitForTimeout(800);
+ await p.fill('#suName','Bawar Ahmed'); await p.fill('#suUser','bawar.eng'); await p.fill('#suAge','29'); await p.check('#suTerms'); await p.click('button[type=submit]'); await p.waitForTimeout(1000);
+ await p.click('[data-act=newProject]'); await p.fill('#npName','Mixed'); await p.click('.modal [data-ok]'); await p.waitForTimeout(600);
+ await p.click('text=+ Room by dimensions'); await p.fill('.modal [data-f="0"]','Store'); await p.fill('.modal [data-f="2"]','5'); await p.fill('.modal [data-f="3"]','2');
+ await p.selectOption('.modal [data-f="9"]','no'); await p.click('.modal [data-ok]'); await p.waitForTimeout(600);
+ p.on('dialog',d=>d.accept());
+ await p.click('.tab:has-text("Team")'); await p.waitForTimeout(900); await p.screenshot({path:'s21_team_empty.png',fullPage:true});
+ await p.click('[data-act=setupTeam]'); await p.waitForTimeout(300); await p.click('.modal [data-ok]'); await p.waitForTimeout(1500);
+ console.log('after setup, add button:', await p.locator('[data-act=addMember]').count());
+ await p.click('[data-act=addMember]'); await p.fill('.modal [data-f="0"]','Ali Hassan'); await p.fill('.modal [data-f="1"]','eng.ali'); await p.click('.modal [data-ok]'); await p.waitForSelector('.code-big'); await p.waitForTimeout(300);
+ await p.keyboard.press('Escape'); await p.waitForTimeout(300); const x=p.locator('.modal [data-x]'); if(await x.count()) await x.first().click(); await p.waitForTimeout(500);
+ console.log('members row:', (await p.locator('table tbody tr').first().textContent()).replace(/\s+/g,' '));
+ await p.screenshot({path:'s21_team.png',fullPage:true});
+ for(const v of ['dark','light','system']){ await p.click('[data-theme-v='+v+']'); await p.waitForTimeout(900); console.log('theme',v,await p.getAttribute('html','data-theme'), await p.getAttribute('#themeSw','data-v')); }
+ await p.click('[data-theme-v=dark]'); await p.waitForTimeout(900); await p.screenshot({path:'s21_dark.png'});
+ await p.selectOption('#langSel','ar'); await p.waitForTimeout(600); await p.screenshot({path:'s21_ar.png',fullPage:true});
+ await p.setViewportSize({width:390,height:800}); await p.waitForTimeout(500); console.log('phone scrollWidth', await p.evaluate(()=>document.documentElement.scrollWidth)); await p.screenshot({path:'s21_phone.png',fullPage:true});
+ console.log('errors',errs); await b.close(); })();

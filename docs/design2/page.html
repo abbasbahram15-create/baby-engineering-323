@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Step 2 design</title>
+<meta name="claude:search" content="A design page for the owner of a construction app: four choices for opening a small bill of quantities app to outside engineers, what is needed from him, the monthly cost and the card, two openings, the owner's payment list and receipt, sketches of the plan and payment screens, and the decisions made for him to check.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#0b1f4b,#e9effd);--soft:light-dark(#465782,#a8b7dc);--line:light-dark(#c3cfe9,#2a3b6c);--band:light-dark(#0b1f4b,#0e2557);--hot:light-dark(#c70d4f,#ff5f95);--tint:light-dark(#eef3fe,#0e1c40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Red Hat Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(32px,4.6vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{font-family:"Red Hat Display","Segoe UI",system-ui,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.2vw,52px);line-height:1.05}h2{font-size:clamp(27px,3vw,38px);line-height:1.1;margin-bottom:.4em}h3{font-size:20px;line-height:1.25;margin-bottom:.35em}
+p{margin:0 0 .8em;max-width:66ch}ul,ol{margin:0;padding:0;list-style:none}.soft{color:var(--soft)}img{max-width:100%;display:block}
+header{background:var(--band);color:#fff}.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:26px clamp(26px,5vw,72px);align-items:end}
+.top p{font-size:18px;color:#dbe4fa;margin:16px 0 0}.top p.l{font-size:16px;color:#c3d1f5}
+.ask{border-left:3px solid #ff5f95;padding-left:20px}.ask h2{font-size:19px;margin:0 0 10px}.ask li{color:#dbe4fa;line-height:1.45;padding-bottom:9px}.ask li:last-child{padding:0}.ask b{color:#fff}
+.dark{background:var(--band);color:#fff}.dark>.in>p{color:#dbe4fa}
+.phs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(272px,1fr);gap:clamp(16px,2.6vw,36px);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}.phs li{scroll-snap-align:start}.phs p{color:#dbe4fa;margin:16px auto 0;max-width:300px;font-size:16px}
+.eg{font-size:14px;color:#c3d1f5;margin:18px 0 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,52px)}
+.t li{padding:0 0 9px 20px;position:relative;line-height:1.45}.t li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--soft)}
+.deep{background:var(--tint)}
+.gate{background:var(--hot);color:light-dark(#fff,#200510);font-weight:700;padding:15px 20px;margin:26px 0;font-size:18px;line-height:1.35}
+.side{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(22px,3.4vw,48px);align-items:start}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:14px;color:var(--soft);font-weight:500;padding:0 16px 8px 0}td{padding:13px 22px 13px 0;border-top:1px solid var(--line);vertical-align:top}
+.stop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(22px,3.4vw,48px);align-items:start;border-top:1px solid var(--line);padding-top:20px;margin-top:20px}.stop b.h{display:block;color:var(--hot);font-size:18px;line-height:1.4;margin-bottom:10px}.stop figure{margin:0}
+.shot{border:1px solid var(--line);margin:0 0 26px}.cap{font-size:14.5px;color:var(--soft);margin:8px 0 0}
+.k b.f{display:block;font:800 clamp(44px,6vw,76px)/1 "Red Hat Display",system-ui,sans-serif;margin-bottom:.12em}
+.st{counter-reset:s var(--from,0)}.st li{counter-increment:s;position:relative;padding:0 0 11px 32px;line-height:1.45}.st li::before{content:counter(s);position:absolute;left:0;top:0;font-weight:700;color:var(--hot);font-variant-numeric:tabular-nums}
+.ch{display:grid;gap:clamp(26px,3.4vw,44px)}.ch>li{border-top:2px solid var(--ink);padding-top:16px}.ch p{margin:0 0 4px;color:var(--soft)}.op{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px;margin-top:12px}.op>div{line-height:1.45;padding:14px 16px;border:1px solid var(--line)}.op>div.y{border:2px solid var(--hot);background:var(--bg)}.op b{display:block;margin-bottom:4px}.op.o2{grid-template-columns:repeat(2,minmax(0,1fr))}.op i{font-style:normal;color:var(--hot);font-weight:700;font-size:14.5px}.op em{font-style:normal;color:var(--soft);display:block;margin-top:5px}
+{{css}}
+@media(max-width:900px){.top,.two,.three,.side,.stop,.op,.op.o2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.phs{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr);gap:30px;overflow:visible}.phs .sc{min-height:0}.phs .bt{margin-top:6px}.phs p{margin-top:12px}.pc thead{display:none}.pc tr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 10px;padding:11px 0;border-top:1px solid #e1e7f0}.pc tr:first-child{border:0}.pc td{border:0;padding:0}.pc td:nth-child(3){grid-column:2;grid-row:2;color:#55647a}.pc td:nth-child(4){grid-column:3;grid-row:1}.pc td:nth-child(5){grid-column:3;grid-row:2;text-align:right;color:#55647a}.pc td:nth-child(6){grid-column:1/-1;margin-top:6px}}
+</style></head><body>
+<header><div class="in top"><div><h1>Step 2: the BOQ app opens</h1>
+<p>I need four answers from you. I ask them in the chat too. My advice: first about ten engineers you invite, free. After at least two good weeks everybody, with payment. It costs about $26 a month.</p>
+<p>Your four answers are not yet the yes. After them I ask one more time: shall I build it? Nothing is built, bought or opened before that.</p>
+<p>If you have little time, read only the four choices and what I need from you.</p></div>
+<div class="ask"><h2>You asked for three things</h2><ul>
+<li><b>An app for PC and Android: yes.</b> People open our page and install the app from there. It needs internet to open. The Windows program and the Android file come when you have tested them. The ten can start before that.</li>
+<li><b>Each engineer has only his own data: yes.</b></li>
+<li><b>You control it, and it updates itself: yes.</b></li></ul></div></div></header>
+
+<section id="choices" class="deep"><div class="in"><h2>Your four choices</h2>
+<ol class="ch" style="margin-top:20px">
+{{choices}}</ol><p class="soft" style="margin:22px 0 0">The rest of this page follows my advice. If you choose differently, I change it.</p></div></section>
+
+<section id="parts"><div class="in"><h2>What I need from you</h2>
+<div class="three" style="margin-top:18px"><div><h3>Now</h3><ol class="st">
+<li>Answer the four questions.</li>
+<li>Open an account at Cloudflare. Our page will live there. I write you every step.</li>
+<li>Buy the web address there. Everything online waits for it. If babyengineering.com is yours, we only connect it.</li>
+<li>Make the GitHub repository baby-boq-only private, if it is still public. Its history shows your private e‑mail address.</li>
+</ol></div>
+<div><h3>Before the ten come in</h3><ol class="st" style="--from:4">
+<li>Pay for the database, if you choose “From the first user”.</li>
+<li>Open a free account at the company that sends our e‑mails. I write you every step.</li>
+<li>Give me a WhatsApp number that customers may see, and a new e‑mail address for the app. Not your private one.</li>
+<li>Choose about ten engineers, best with a tender soon. You send them the link yourself.</li>
+<li>Read ten screens in Kurdish and send me the wrong words. Half an hour.</li>
+</ol></div>
+<div><h3>Before payment opens</h3><ol class="st" style="--from:9">
+<li>Tell me the accounts where you take money, and the name for the receipt.</li>
+<li>Test the two files on a Windows PC and two Android phones, one of them new.</li>
+<li>Talk with a local accountant about receipts and tax.</li>
+<li>Give one person you trust a closed envelope: the emergency codes, the password of the copies, and where the bills are paid. Then the app goes on if you are ill.</li>
+</ol></div></div>
+<p style="margin-top:14px"><b>When can the ten start?</b> I cannot give you a date. The last version took me two days and this is more work. It also depends on how much of your weekly Claude limit is left.</p></div></section>
+
+<section id="cost" class="deep"><div class="in two k"><div><h2>What it costs</h2><b class="f">$26</b><p>a month: $25 for the database and about $1 for the web address. The rest is free at this size. Four Solo customers or two Pro customers a year pay for it. With 100 engineers I estimate $26 to $41 a month, with 1,000 engineers $42 to $64.</p>
+<p class="soft">The $70 in my report was with the company app, a test database and a paid e‑mail sender.</p></div>
+<div><h2>Does your card pay abroad?</h2><p>This is the open point. A news report of February says FIB cards have been blocked for purchases outside Iraq since June 2025. In September some Qi cards had trouble.</p><ol class="st">
+<li>Buy the web address, about $12. If that payment fails, the database will most likely fail too.</li>
+<li>Pay the first $25 to Supabase. That is the real test.</li>
+<li>Then add a second card, and pay some months ahead if Supabase allows it. One unpaid bill stops the app for everybody.</li>
+</ol>
+<p>If your card fails, try a card from another bank. Cloudflare also takes PayPal, Supabase takes only cards. If nothing works, we need the card of a person you trust abroad. Without any card nobody can come in, because the web address and our night copy need one too.</p></div></div></section>
+
+<section id="open"><div class="in"><h2>First ten engineers, then everybody</h2>
+<div class="two" style="margin-top:18px"><div><h3>First: about ten engineers, free</h3><ul class="t">
+<li>You send them a link. Who comes through it needs no approval: he types the code from our e‑mail and he is in. Everybody else waits for your yes.</li>
+<li>The repairs below, and the known faults that could lose somebody's work.</li>
+<li>Change password, a privacy page, and terms made for this app.</li>
+<li>Before they come, the two of us make a trial: sign up, send a tender by WhatsApp, forget the password, bring back a project from the night copy.</li>
+<li>If one of the ten wants to leave, he saves a backup file of each project, and we delete his account by hand.</li>
+</ul></div>
+<div><h3>Then: everybody, with payment</h3><ul class="t">
+<li>Plans, the 30 free days, reminders, the payment page, and receipts in four languages.</li>
+<li>A customer can take out all his work as one file, and delete his account.</li>
+<li>The other faults of the online version from my list.</li>
+<li>The Windows program and the Android file, if you have not tested them earlier.</li>
+</ul></div></div>
+<p class="gate">The second opening comes after two weeks, when at least five of the ten have made a real bill and nobody has lost work.</p>
+<p>In my report the test was: ten engineers use it for two weeks and nobody loses work. It stood before step 3. I changed two things. It stands before payment now, so that the app is tested before anybody pays. And five of the ten are enough, because not everybody has a tender in these weeks. After six weeks we decide with what we have. I ask for your yes before each opening. Step 3 starts after the second one.</p></div></section>
+
+<section id="you" class="deep"><div class="in"><h2>Your page: one button, Money arrived</h2>
+<div class="two"><p>You check your FIB, Qi or ZainCash account. Then one press starts the plan, makes the receipt and tells the customer. If somebody pays cash, you add it yourself and he gets a receipt too. A wrong press can be corrected.</p>
+<p><b>If you are ill or travelling, a new customer can still start.</b> When he sends the slip, his plan runs for 14 days while the payment waits for you. So look at the list at least once in two weeks. A false slip also gets these 14 days, but only once and without a receipt.</p></div>
+<div class="side" style="margin-top:10px">{{pc}}{{receipt}}</div><p class="cap">Sketch. People, numbers and amounts are invented.</p></div></section>
+
+<section id="see" class="dark"><div class="in"><h2>What an engineer sees</h2>
+<p style="margin-bottom:22px">Sketches with invented projects. A finished project he can read, print and export. It is not counted.</p>
+{{phones}}</div></section>
+
+<section id="hour"><div class="in"><h2>I tested the app like a new engineer. Two things stopped me</h2>
+<div class="stop"><div><b class="h">His first bill has 20 correct quantities and IQD 0 everywhere. Only the bell says that prices are missing, and it shows no number.</b><p><b>After the repair:</b> one page with only the items of this bill, and boxes for the price of material and labour. The app asks before a tender with a price of 0 goes out.</p></div>
+<figure><img class="shot" style="margin:0;max-width:380px;width:100%" src="{{zero}}" alt="Materials of a new room: 31 porcelain tiles, floor IQD 0, materials IQD 0"><figcaption class="cap">Part of his first room today, on a phone. The 31 tiles are right, the price is zero. Test copy, invented person.</figcaption></figure></div>
+<div class="stop"><div><b class="h">He waits for your approval, and the page shows no phone number.</b><p><b>After the repair:</b> the ten do not wait. Everybody else gets a WhatsApp button to you.</p>
+<p style="margin-top:22px"><b>I also repair:</b> the first page says what the app does and costs. One form, not two. An example house to look at. His own name and logo on the tender. A button for the PDF on the phone.</p></div>
+<figure><img class="shot" style="margin:0;max-width:250px;width:100%" src="{{wait}}" alt="Phone screen: Your account is waiting for approval, with only the buttons Check again and Sign out"><figcaption class="cap">The waiting page today. Test copy, invented person.</figcaption></figure></div></div></section>
+
+<section id="decided" class="deep"><div class="in"><h2>What I decided. Tell me if you see it differently</h2>
+<div class="three" style="margin-top:18px"><div><h3>People</h3><ul class="t">
+<li>It opens with today's look. The new look comes in step 3.</li>
+<li>You approve everybody. For the ten, your link is your yes.</li>
+<li>Everybody confirms his e‑mail once. Until now this was off. Without it, a typing mistake locks him out of his own work.</li>
+<li>One free trial for each phone number.</li>
+<li>Who deletes his account has 30 days to change his mind. Then his work is deleted. After 30 more days it has gone from the copies too. Two things stay: his payment lines, and a mark that this phone number had its free trial.</li>
+</ul></div>
+<div><h3>Money</h3><ul class="t">
+<li>The 30 free days have everything of Pro. For the first ten they start when payment opens.</li>
+<li>Until step 4 Pro means more projects, not more tools.</li>
+<li>Papers printed on Free carry one line, Made with B.A.B.Y, as you approved. On Solo and Pro they carry only the engineer's own name.</li>
+<li>One more running project costs $2 a month, as you approved. You add it by hand.</li>
+<li>In dinars, until you say otherwise: 155,000 and 295,000 a year, 47,000 and 89,000 for three months.</li>
+<li>A finished project can be opened again. In one week: one on Free, three on Solo, ten on Pro. Without this limit nobody needs the bigger plan.</li>
+<li>Money back within 14 days of the first payment. Later not.</li>
+</ul></div>
+<div><h3>Safety</h3><ul class="t">
+<li>Your page shows no customer's project. For help he sends you a backup file. But the database is in your account, so you could look there, and the privacy page says so.</li>
+<li>You sign in with a code from your phone too, set up on two devices. The same lock goes on Supabase, Cloudflare and your e‑mail.</li>
+<li>Two copies every night, one at Supabase and one at a different company. With the free database there is only the second one. The top line of your page shows it and turns red when it is missing.</li>
+</ul></div></div></div></section>
+
+<section id="rest"><div class="in three"><div><h3>What I repair under the app</h3><ul class="t">
+<li>Every record belongs to a company. One engineer is a company of one, and can take people in later.</li>
+<li>The server counts projects and days. Nobody can cheat in his browser.</li>
+<li>Deleted rooms, floors and projects can come back for 30 days.</li>
+<li>Two devices add something in the same second: the server keeps both.</li>
+</ul></div>
+<div><h3>Not in this step</h3><ul class="t">
+<li>Payment that confirms itself. It needs a contract with FIB or Qi.</li>
+<li>Several people in one company: step 3. Accountant and Buyer: step 4.</li>
+<li>Opening the app without internet. What he types while it is open waits on that device. It is sent when he opens the app again with internet, best the same day. An iPhone can delete waiting work after a week.</li>
+<li>Google Play and the App Store.</li>
+</ul></div>
+<div><h3>Not tested yet</h3><ul class="t">
+<li>Whether your card pays abroad every month.</li>
+<li>Whether Cloudflare and the e‑mail company accept an account from Iraq. I found no rule against it.</li>
+<li>Saving and printing on a real iPhone. Others reported a fault there.</li>
+<li>The second night copy, and bringing one back. The ten wait until both work.</li>
+<li>The two program files on real machines.</li>
+</ul></div></div></section>
+</body></html>

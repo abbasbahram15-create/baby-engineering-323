@@ -1,0 +1,62 @@
+- [adddd2] Import a bill from Excel: say that lines with a quantity become items, lines with neither quantity nor price become trade headings, total lines are left out, and all other lines stand in the list 'Not imported' to be checked and added by hand.
+- [adddd2] Import a bill from Excel: name the new choice 'The prices are in' and the total that is shown before importing.
+- [adddd2] Import from Google Sheets or Excel: skipped rows are now shown with the reason and their text; a row in a currency that the project does not have is skipped.
+- [adddd2] Undo import: workers who already have attendance, advances or wages stay in the list, and undoing an import with workers needs a connection.
+- [a20863] Repeated floors and apartments: if making them breaks off, the total stays right and the button "Finish it" completes it. New places have no tasks until "Create tasks from the bill" is pressed.
+- [a20863] Admin guide: "Records used: about N of 25,000" with the button "Count the records"; red from 80 percent.
+- [a20863] What-if and replacing a material: the app warns when the new material is measured in another way and shows the quantity before and after.
+- [a20863] Versions: the comparison starts with the newest saved version on the left and today's bill on the right.
+- [a20863] Electrical calculator: above 63 A for one flat it asks for an electrical engineer and leaves out the main isolator, the sub-main and the main feeder.
+- [a20863] Calculator on a phone: use its own keys; tap the line twice for the phone's keyboard. m2, m3 and inch fractions are understood.
+- [a20863] Meeting minutes: actions of people who left the team keep their name and status.
+- [a20863] AI check: when no proper answer comes, the app says that the check failed; try again. Stay in the project until the answer is there.
+- [a52e4a] Cash book: 'Other income' counts in the cash balance but not as money from the client, and does not lower 'Still to receive'.
+- [a52e4a] Cash book: with a filter the last row is 'Total of this list' without a balance; filter and month start new with each project.
+- [a52e4a] Money received: 'Certificate payment' needs a certificate; a certificate that is already paid is asked about.
+- [a52e4a] Invoices: 'Correct the price', the mark 'Invoice says ...', the question 'Same invoice, or a second invoice?' and the tick 'A second invoice: both amounts count'.
+- [a52e4a] Purchases: total under the price, the question for an odd or missing price, the mark 'Price missing', the pencil to correct a price.
+- [a52e4a] Unpaid invoices: a supplier payment can be deleted; the Excel sheet has the column 'Takes off the debt'.
+- [a52e4a] Actual costs: only record what is not entered anywhere else (the window now says so).
+- [a52e4a] Planned margin: the tile says '(without approved variations)' when they are left out.
+- [ae3e88] Attendance: the day moves on by itself after midnight; a line shows when another day is being marked; days that have not come are refused.
+- [ae3e88] Store: a count is the new starting point, and a matching count is saved too. Projects counted with an older version should count once more.
+- [ae3e88] Daily reports: rejecting asks for a reason (optional) that the sender reads; "Send again"; the question "Continue the report of ...?" after a reload; photos must be added again.
+- [ae3e88] Site phone: messages above the tabs (late tasks, rejected reports, answers, material decisions, open defects) and the window of open defects with "Mark fixed".
+- [ae3e88] New site link: open phones show "This link was changed. Ask the office for the new one." and unsent entries are listed under "not saved" with Copy.
+- [ae3e88] Material request: finished work gets no suggestion, and what was already used is taken off.
+- [ae3e88] Inspection: at least one check must be pass or fail. Safety check: "All yes". "Ask to buy safety items" opens a list of safety items. Photo buttons offer camera or gallery.
+- [a859bc] Plan chapter: the size of a room between walls is no longer typed on its page; it says 'From the plan. Change the walls to change it.' and has a button to the plan.
+- [a859bc] Plan chapter: joining two rooms: the lines of the second room keep their quantity; check floor, ceiling and wall finishes.
+- [a859bc] Plan chapter: at the first Edit the app can ask 'One door between them, or two?', and says once how much plaster and paint the doors between rooms take off.
+- [a859bc] Plan chapter: a wall or room is not moved when a room would open or overlap; the message names the room.
+- [a859bc] Plan and 3D: the middle mouse button moves the picture; on the phone the page scrolls over the plan while Edit is off and the plan is not zoomed in.
+- [a859bc] New log line: 'Doors between rooms deducted on both sides'.
+- [a35de6] Equipment: every entry keeps the price of its day; a new price asks 'From today' or 'Correct all days'.
+- [a35de6] Wages: the deduction is at most what the worker owes; overtime and deductions stay on the device until he is paid.
+- [a35de6] Certificates: percentages 0 to 100, retention and advance recovery together at most 100 %; the note about a client advance in the cash book.
+- [a35de6] Home: 'as of' day and time replaces 'updated'.
+- [a35de6] Attendance and daily summary: present, half days and absent are counted separately.
+- [a35de6] Store: requests now read To buy, Bought, In store, Ready to collect instead of Waiting.
+- [a35de6] Tender document: the sentence about the rates changes with the percentages; question when overheads and profit are 0 %.
+- [a35de6] Windows for worker, advance, subcontractor, payment and machine log say what is wrong and stay open.
+- [a7f834] Import from Revit: only levels with rooms are ticked at first; tick a roof or an empty level yourself if you want it.
+- [a7f834] Import from Revit: after the import the plan of the first new floor is open; 'Plan & 3D' need not be pressed.
+- [a7f834] Import from Revit: new messages 'The file is not complete. Export or download it again.', 'Nothing was imported.', the question for millimetres or metres, and the question for very large files.
+- [a7f834] Import from Revit: walls count with their own heights in lines 'length from the plan x height'; an older imported project changes when its plan is next edited, and says so.
+- [a7f834] 3D view: the picture stays as it was turned when another floor is chosen; Fit shows everything again.
+- [ab7651] Payments: a certificate the client rejected gets the mark 'Client rejected' with his comment, and a red line stands first in the bell.
+- [ab7651] Documents: uploading a file with the name of an existing drawing asks 'Is this a new version of ...?'; explain Yes and No.
+- [ab7651] Schedule: without a start date there is no finish date; the box is empty and the page says 'Set the start date'.
+- [ab7651] Schedule and Tasks: each page names the other finish date when they differ.
+- [ab7651] Schedule and site mode: with site reports the percent boxes are closed, 'Counted from the site reports'.
+- [ab7651] Schedule: new projects follow the building order; projects from before keep their order.
+- [ab7651] Tasks: both dates are needed; a task without a trade has 'Done %' and the buttons Done and Reopen; a task can be given to everybody on the site, the storekeeper too.
+- [ab7651] RFIs and material approvals: the client page is updated at once when the office answers; a late answer of the client is shown under the office's answer until 'Got it' is pressed.
+- [ab7651] Site diary: the line 'Daily reports from the site' with the button 'Open the reports'.
+- [ab7651] Team: Foreman is a new job with the rights of the site engineer.
+- [a0c01b] Import of the cash book, workers and wages: say that total rows, amounts below 0, unclear dates, currencies and rates are skipped and shown with the reason, and that rows already in the app are left out unless 'Import these too' is ticked.
+- [a0c01b] Import of the cash book: say that dinar and dollar columns side by side are both imported, and that the red line 'Not used' names money columns without a place.
+- [a0c01b] Import: say that an interrupted import stands in the list as, for example, '11 of 30 rows', can be undone, and that importing the same sheet again adds only the missing rows.
+- [a0c01b] Import of a bill from Excel: explain the red lines (rows that do not agree with the amount in the sheet, the two totals) and 'Rows without a price'.
+- [a0c01b] Electrical calculator: say that the main feeder is left out above 63 A on three phases and that an electrical engineer has to choose it.
+- [a0c01b] Calculator: say that 3 1/2 and 1 200 000 can be written, and that two numbers side by side are an error.

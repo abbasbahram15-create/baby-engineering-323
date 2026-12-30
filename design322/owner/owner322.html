@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B.A.B.Y 3.2.2 is online</title>
+<meta name="claude:search" content="A release note for the owner of a construction app after version 3.2.2 went online: speed of the old and the new version as bars, a list for the first day, figures that change by themselves, what works differently, and how it was tested.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#0b1f4b,#e9effd);--soft:light-dark(#465782,#a8b7dc);--line:light-dark(#c3cfe9,#2a3b6c);--band:light-dark(#0b1f4b,#0e2557);--hot:light-dark(#e0115f,#ff5f95);--warn:light-dark(#fff0f5,#2a1230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Red Hat Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(32px,4.6vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{font-family:"Red Hat Display","Segoe UI",system-ui,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.2vw,52px);line-height:1.05;margin-bottom:.45em}h2{font-size:clamp(27px,3vw,38px);line-height:1.1;margin-bottom:.4em}h3{font-size:20px;line-height:1.25;margin-bottom:.4em}
+p{margin:0 0 .8em;max-width:66ch}ul,ol{margin:0;padding:0;list-style:none}.soft{color:var(--soft)}
+header{background:var(--band);color:#fff}header .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(26px,5vw,72px);align-items:center}
+header p{font-size:18px;color:#dbe4fa}figure{margin:0}figcaption{font-weight:700;font-size:18px;margin-bottom:14px}
+.r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;align-items:center;margin-top:12px;font-size:15px;line-height:1.25}.r>b{font-weight:500}
+.b{display:flex;align-items:center;gap:8px;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:3px}
+.b::before{content:"";height:13px;border-radius:0 4px 4px 0;background:#9fb5ec;width:calc((100% - 118px)*var(--v));min-width:3px;flex:none}.b.n::before{background:#ff7aa8}.b.n{font-weight:700}
+.note{font-size:14px;color:#c3d1f5;margin-top:16px}
+.stop{background:var(--warn)}.stop li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.stop li::before{content:"";width:26px;height:26px;border-radius:50%;margin-top:1px;border:4px solid var(--hot);background:linear-gradient(45deg,#0000 43%,var(--hot) 43% 57%,#0000 57%)}
+table{border-collapse:collapse;width:100%}td{padding:13px 16px 13px 0;border-top:1px solid var(--line);vertical-align:top}td:first-child{width:200px;font-weight:700}
+.fig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,36px);margin-top:1.2em}.fig li{border-top:4px solid var(--ink);padding-top:12px}.fig strong{display:block;font:700 clamp(23px,2.3vw,30px)/1.15 "Red Hat Display",sans-serif;margin-bottom:.3em}
+.deep{background:var(--band);color:#fff;--soft:#c3d1f5;--line:#3b5396}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.4vw,52px)}.four li,.t li{padding:0 0 9px 20px;position:relative;line-height:1.45}.four li::before,.t li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.go{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:1.2em;counter-reset:n}.go li{background:light-dark(#eaf0fd,#13244f);padding:16px 16px 18px;line-height:1.4}.go b{display:block;font:700 19px/1.2 "Red Hat Display",sans-serif;margin-bottom:.35em}
+.q li{border-top:1px solid var(--line);padding:14px 0}.q b{font-size:18px}
+@media(max-width:900px){header .in,.two,.four{grid-template-columns:minmax(0,1fr)}.fig,.go{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fig,.go{grid-template-columns:minmax(0,1fr)}td,td:first-child{display:block;width:auto;padding:12px 0 0}td+td{border:0;padding:2px 0 12px}.r{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="in"><div><h1>Version 3.2.2 is online.</h1>
+<p>Since 23 December, at the same link as before. The 48 repairs you chose are in it, and your four answers.</p>
+<p>Please go through the list for the first day once. It is the part that matters most.</p></div>
+<figure><figcaption>Large projects are much faster</figcaption><div id="ch"></div><p class="note">Seconds, measured on the files that are online, on my test computer. Test project: 3,700 lines.</p></figure></div></header>
+
+<section><div class="in"><h2>The first day with 3.2.2</h2>
+<table><tbody>
+<tr><td>Everybody</td><td>Close all other open tabs of the app once. They still run the old version.</td></tr>
+<tr><td>You</td><td>Open “Team” in every project. People who joined long ago through a link may be missing. Add them once.</td></tr>
+<tr><td>You</td><td>Open every link you ever sent (view only, client, site). A link you closed must stay closed. A “view only” link must show the right project. If not, tell me. I repair it by hand.</td></tr>
+<tr><td>Accountant</td><td>Look at old payments to suppliers and subcontractors in the other currency. Their balance can change. If the rate is wrong, press “Change rate”.</td></tr>
+<tr><td>Accountant</td><td>Workers who left can stand in the payroll again until their days and advance are settled. Pay them, or press “Close his account”.</td></tr>
+<tr><td>Engineer</td><td>Did you duplicate an apartment on a floor plan with walls? Look at the wall lines of that bill once.</td></tr>
+<tr><td>Manager</td><td>Was a variation changed after the client approved it? Compare it once with what he approved. The app cannot find these old ones.</td></tr>
+<tr><td>Who changed currencies</td><td>Check supplier payments, invoices and price checks of that project once.</td></tr>
+</tbody></table></div></section>
+
+<section class="deep"><div class="in"><h2>Figures that change by themselves</h2><p class="soft">The new figure is the right one. Tell your people, so nobody is surprised.</p>
+<ul class="fig">
+<li><strong>Progress goes down</strong>In projects with repeated apartments. In my test: 28&nbsp;% before, 16&nbsp;% now. The client sees it too.</li>
+<li><strong>Some bills go up</strong>Where an apartment was duplicated on a plan with walls. Its walls counted 0&nbsp;m before.</li>
+<li><strong>More material</strong>Materials, the store and “What to buy” now count every repeated floor and apartment.</li>
+<li><strong>Less “Still to receive”</strong>Tax and penalties the client keeps are taken off. Payments in the other currency are counted.</li>
+</ul></div></section>
+
+<section><div class="in"><h2>What works differently</h2>
+<div class="four">
+<div><h3>Money and contract</h3><ul>
+<li>The first issued certificate fixes the contract. If work is taken out, certificates stop at the new total (your answer).</li>
+<li>The next certificate takes over advance, penalties, materials on site and tax from the one before.</li>
+<li>“Mark as paid” makes a receipt in the cash book. Part payments work.</li>
+<li>A variation that is changed after approval waits for the client again. Until then the approved one counts.</li>
+<li>A worker who left owing money stays in the list (your answer).</li></ul></div>
+<div><h3>Nothing gets lost</h3><ul>
+<li>What you type is on the phone at once. If the phone closes the page, the app puts it back.</li>
+<li>A change that could not be saved stays in a list with “Try again”. If somebody changed the same thing, the app asks which one counts.</li>
+<li>“Undo” takes back only your own last change.</li>
+<li>“Restore not finished” on a project: remove that project and restore the file again.</li></ul></div>
+<div><h3>Site</h3><ul>
+<li>Concrete: the engineer is asked for every job (your answer).</li>
+<li>A daily report can be corrected for 3 days (your answer).</li>
+<li>Walls: new projects measure on centre lines. Older projects keep their way until the manager changes it. Before that, everybody in the project needs 3.2.2.</li></ul></div>
+<div><h3>Safety</h3><ul>
+<li>A closed link stays closed.</li>
+<li>Nobody can put program code into a daily report any more. I found this myself and know of nobody who used it.</li>
+<li>Cash and wage entries in the activity list are shown only to people with that right. Before, everybody in the project saw them.</li>
+<li>Only the owner and people who may see everything can make a backup.</li>
+<li>A “view only” link still shows costs and profit. The window now says so. For a client, use the Client portal.</li></ul></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="in two">
+<div><h2>What I tested</h2><ul class="t">
+<li>125 test programs use the app in a browser like a person. 122 pass. The other three are old ones that stop at the same place in 3.2.1 too.</li>
+<li>57 of them ran again on the protected file that is online: all pass.</li>
+<li>405 small checks of the calculations and the saving: all pass.</li>
+<li>Work entered without internet in 3.2.1, then opened in 3.2.2: everything arrives.</li>
+<li>The BOQ app has the same repairs. 776 screens in four languages, computer and phone: no fault. It is not online; it waits for step 2.</li></ul></div>
+<div><h2>What I could not test</h2><ul class="t">
+<li>The real claude.ai server with your login. I test on a copy on my computer.</li>
+<li>iPhone (Safari) and Firefox.</li>
+<li>No native speaker has read the new Kurdish, Arabic and Turkish sentences.</li>
+<li>Two people who press the same button in the same second on two phones can still make two receipts.</li>
+<li>Whether other people can save in the app. The platform says: visitors of a public link may look, but not save. Ask one colleague to open the app and make an account. If it stays “view-only”, companies need the online version of steps 2 and 3. Do not make strangers “Editor”: an Editor can read everybody’s data.</li></ul></div>
+</div></section>
+
+<section style="padding-top:0"><div class="in two"><div><h2>What happens now</h2><ul class="t">
+<li>I search 3.2.2 for more bugs, safety holes and slow places, as you asked, and repair what I find. That becomes version 3.2.3. It goes online only when you say so.</li>
+<li>Please let one colleague open the app, make an account and make one project. Tell me: does it work, or does the app say “view-only”?</li>
+<li>If something looks wrong in 3.2.2, tell me what you saw and in which project. I keep 3.2.1 and can put it back at the same link.</li></ul></div>
+<div><h2>Then comes step 2</h2><p>Ground works, and the BOQ app opens for one person. For that I need three things from you:</p><ul class="t">
+<li>GitHub: connect it again (claude.ai, Customize, Connectors, GitHub).</li>
+<li>GitHub: make the repository baby-boq-only private for now, and tick “Keep my email addresses private”. Your address stands in its first entry.</li>
+<li>Supabase, project baby-boq: switch “Confirm email” off (Authentication, Email).</li></ul></div></div></section>
+<script>{const D=[['Open the project',11.8,4.8],['Bill of quantities',12.4,1.3],['Purchase list',11.9,2],['Site control',21.3,2.2],['Progress & payments',18.3,1.2],['Cash book',11.4,1.1]],M=22,w=v=>`--v:${(v/M).toFixed(3)}`;
+document.getElementById('ch').innerHTML=D.map(([n,a,b])=>`<div class="r"><b>${n.replace('&','&amp;')}</b><div><div class="b" style="${w(a)}">3.2.1: ${a.toFixed(1)} s</div><div class="b n" style="${w(b)}">3.2.2: ${b.toFixed(1)} s</div></div></div>`).join('')}</script>
+</body></html>

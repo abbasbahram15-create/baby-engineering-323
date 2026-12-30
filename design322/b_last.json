@@ -1,0 +1,302 @@
+{
+ "repairs": [
+  {
+   "id": "line 1",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Own steps (b_last/line1.js, line1_more.js, line1_web.js), every server call slowed to 400 ms unless stated, typing without a pause, first on 3.2.1, then joined. ROOMS with Tab/Enter: typed 5.35/4.15/3.05; 3.2.1 stored 5.5/4.5/2.8 (all lost, also after reload), joined 5.35/4.15/3.05, floor 22.20, same after reload. Rooms with the mouse plus a type from the list: typed 6.7/3.9/2.95/bedroom; 3.2.1 6.7/4.5/2.8/living and the tap on the bill tab ignored silently; joined all kept, floor 26.13, tap answered 'Still saving - try again in a moment.'. PHONE, touch, Kurdish: typed 4.85/3.65/3.15; 3.2.1 4.85/4.5/2.8, floor 21.83; joined all kept, floor 17.70 (again in Arabic at 150 ms). BILL: contingency 3.5, overheads 8.25, profit 12.75; 3.2.1 kept only 3.5 (factor 1.218195), joined all (1.263237 = by hand). CERTIFICATE: typed 31/42.5/17/8 %, retention 6.5, materials 250,000, penalties 1,500, list USD; 3.2.1 31/15/10/20 with materials and penalties missing (computer and phone), joined all kept. CASH BOOK: list set to money in while an expense is saved; 3.2.1 fell back to All (18 rows), joined keeps it and shows the 2 money-in rows, expense stored once. PAYROLL: overtime 2.5/4/1.5; 3.2.1 emptied the boxes, joined kept them. SITE: three tasks ticked quickly; 3.2.1 done/todo/todo, joined done/done/done. SITE REPORT: a second report typed while the first is sent was kept on both versions (3.2.1 shows no fault there); joined says 'Still saving' until the button works. ONLINE BOQ APP, computer and phone: 7.25/4.6/3.1/kitchen and 4.5/6.25/11.5 %; before 7.25/4/3/bedroom and only 4.5; joined all kept. PAGE CLOSED right after the last box (700 ms): 3.2.1 stays 5.5/4.5/2.8; joined puts back 7.15/4.4/3.25 by itself about 15 s after opening, nothing left on the phone. The schedule's weeks were kept on both versions, so they prove nothing. Boxes on the Purchase list were kept on both without a save running; my version with a price being saved did not work (no price box on that tab), so that one screen is not proved."
+  },
+  {
+   "id": "OF-6",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Own project with every kind of money (445 amounts) and own calculation, b_last/of6.js and of6_more.js. IQD+USD to USD+EUR at 1,425 / 1.17: 3.2.1 381 of 445 wrong (supplier payment 1,200,000 IQD reads $1,200,000; cash book out $2,262,783.24); joined 0 wrong, in $45,961.18, out $12,839.16 = by hand, Home $270,208.45, client page right, versions keep IQD+USD, a version 'Before currency change' saved. To IQD+EUR with IPC 1 issued: 3.2.1 20 wrong (invoice $143.55 became EUR 143.55, not 122.69; money out EUR 1,520.41 instead of 1,462.36); joined 0 wrong, same figures for the accountant in Kurdish on a phone after reload; client page 2,004.85 = 2,345.67/1.17. To IQD+TRY at 1,300: 3.2.1 13 wrong (bill total did not take in the dollars); joined 0 wrong, bill 377,496,229 = by hand. To TRY+GBP, to EUR+GBP with both into the euro, and twice in a row: joined 0 wrong each. (The both-into-euro run first showed 6 differences: my calculation was wrong. A payment on an account in the other currency keeps its own rate so that what was paid stays paid, money_core.js:76-81; corrected and run again.) Issued IPC 1: no existing figure changed. REFUSED: 3.2.1 converted issued IPC 1 (6,454,683 became 4,529.60) and did not stop for VO 1 approved by the client; joined names 'IPC 1 / VO 1, approved by the client is already issued in IQD', button off. UNREADABLE LIST: 'The app could not read: Price checks. Nothing was changed.', nothing written. WAITING EXPENSE: refused until sent, then 446 of 446 right. STOPPED by a closed tab after 37 records: site engineer has no Finish it, accountant sees the red bar and cannot add an expense, owner finished in Turkish: 0 wrong. STOPPED by a server refusal, then no signal: finished by the engineering manager, 0 wrong. I could not reproduce the closed-tab case on 3.2.1 (my wait for 35 written records was not met), so that part is shown on the joined app only."
+  },
+  {
+   "id": "line 3",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Script of the earlier tester (a_saving/line3.js, not mine), run again by me on both pages. Team project opened without signal. 3.2.1: the link disappeared from the list, card 'Project Team, $ 0.00, 0 m², 0 rooms'. Joined: card keeps name, 779 m², 64 rooms and 'No connection'; window 'cannot be opened without a connection. It is still in your list', only OK; one tap after the signal is back opens it; a project really gone still offers Remove."
+  },
+  {
+   "id": "line 5",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_saving/line5.js, run again on both. A change refused after an offline spell: 3.2.1 'no permission' for a wrong reason, no badge; full phone: the change lost. Joined: '1 not saved' badge also after reload, list with the text (Suite 7), Try again / Copy / Remove, also in Kurdish on a phone and in the site app; full phone keeps 3.85 after closing."
+  },
+  {
+   "id": "line 6",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's scripts line6.js (both), line6_item.js and line6_item_web.js (joined). Length 9 refused by the server: 3.2.1 box stays 9 while 4.5 is stored, and the item window closes without a word. Joined: box back to 4.5, 'Not saved. You do not have permission… The screen now shows what is saved.', also Arabic on a phone; item price refused: message, 14,000 stays, total unchanged."
+  },
+  {
+   "id": "line 8",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script line8.js, both. A backup restored as a copy and renamed: 3.2.1 the client's page of the original showed 'MY TRIAL 47'. Joined: client page stays 'Ankawa Residence – Block A', the copy gets its own link; a copy made by 3.2.1 loses the shared link with an explanation (Turkish) and 'Update now' in the original puts the page right."
+  },
+  {
+   "id": "line 10",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_money/line10.js, both. Tender paper: 3.2.1 50 of 51 lines do not multiply (217.8 x 43,192 = 9,407,218 but 9,187,395 printed). Joined: 0 of 51, with a line 'Rounding IQD -39 + $ -0.19' above the tender price 311,351,973 + $4,197.98."
+  },
+  {
+   "id": "line 11",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script line11.js, both. Excel bill: 3.2.1 a row 'GRAND TOTAL' 252,297,105.15 (which is the direct cost). Joined: rows 'Direct cost' 252,297,105.15 / 3,401.74 and 'Tender price' 311,351,973.18 / 4,197.98; one apartment alone 232,075,010 to 286,396,518."
+  },
+  {
+   "id": "line 12",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's scripts line12.js (both) and line12v.js (joined). Days marked after a week was paid: 3.2.1 row stays '60,000 Paid', nothing about 1.5 days. Joined: 'Not paid yet: 1 day · IQD 30,000', button 'Pay the difference', Pay all lists each difference (120,000 for 5 workers)."
+  },
+  {
+   "id": "line 13",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script line13.js, both. Repeated floors, one report: 3.2.1 'Over budget IQD 587,953' and an alert. Joined: work done '—', over/under '— Not shown while floors or apartments are repeated', the one real place keeps 503,675, no alert, same after reload. The script then ends with FAIL on the joined page and the script is outdated: it expects one report to count once after 'Expand repeats' (3,106,325); since then a copy deliberately keeps what the site did (found_by_testers.md no. 5, the question says 'Reports sent so far count for every copy'): 6 x 503,674.5 = 3,022,047, less 3,610,000 = 587,953, as shown."
+  },
+  {
+   "id": "line 16",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_site/line16.js, both. 3.2.1: Guest toilet and Master bathroom become bedroom, Building entrance dining, Coffee corner office. Joined: bathroom, bathroom, corridor, other; Master bedroom bedroom, Mutfak kitchen, each with 'Room type detected: …'."
+  },
+  {
+   "id": "line 17",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_site/line17.js, both. Phone set to Iraqi Arabic, app in English: 3.2.1 wrong for Home 80,587,799, the tree, plaster 340.69 m² and the Excel bill. Joined: Home 80,587,799, one way of writing in the tree, 340.69, Excel in Latin digits; also Turkish phone with Turkish app."
+  },
+  {
+   "id": "line 18",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_site/line18.js, both. Engineer's report list: 3.2.1 shows money in English, Kurdish and Turkish. Joined: 'Concrete: 3 × 2 day(s)', no money in the three languages; the owner still sees IQD 210,000 and $ 125.00."
+  },
+  {
+   "id": "line 20",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_site/line20.js, both. Company total in one currency: 3.2.1 owner 272,425.92, accountant 273,465.72, right 273,298.76; cash book off by a dinar. Joined: both 273,298.76 with 'Rates used: 1 USD = 1,287 IQD · 1 USD = 1,400 IQD'; 56,454,683 - 12,219,751 = 44,234,932 on screen, in the rows and in Excel."
+  },
+  {
+   "id": "line 22",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_certs/line22.js, both. Price per m²: 3.2.1 'COST / M² 339,387 + $154.14' beside 411,074 elsewhere. Joined: 'TENDER PRICE / M² 411,074 + $186.70, direct 339,387 + $154.14' (by hand the same); WhatsApp, Excel, project card and Home name their price; also Arabic, Kurdish, Turkish on a phone."
+  },
+  {
+   "id": "line 23",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's scripts line23.js (both), line23v.js (joined). $1,850 invoice paid with 2,451,250 IQD at 1,325: 3.2.1 invoice stays unpaid and overdue, the dinars stand beside it as paid in advance. Joined: nothing owed, '2,451,250 IQD = $1,850.00 @ 1,325'; at 1,400 99.11 owed, at 1,250 111 in advance; $1,000 at 1,330 on a dinar invoice leaves 1,670,000."
+  },
+  {
+   "id": "line 24",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script line24.js, both. Tender paper: 3.2.1 shows the client direct cost, overheads, profit, contingency and waste. Joined: asks, begins on 'Final price only', no leak; the breakdown only when chosen; after reload it begins on final price again; accountant in Turkish on a phone gets the clean paper."
+  },
+  {
+   "id": "line 25",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script line25.js, both. 3.2.1 tile 'PROFIT SO FAR (CASH)'. Joined 'CASH BALANCE 4,868,250 + $1,200.00, received - spent, including client advances' (by hand the same), same name and figure on Home, also Arabic, Kurdish, Turkish on a phone."
+  },
+  {
+   "id": "line 26",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_site/line26.js, both. 3.2.1 header 'On plan -3%' above a row 'Late', elsewhere 'Behind plan'. Joined header '1 trade late' with one late row, 'Late' at the start, 'Ahead of plan' when both are done; only one word for late."
+  },
+  {
+   "id": "line 30",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_site/line30.js, both. 3.2.1 the buyer sees contract value, received, spent and balance on Home. Joined he sees only average progress and needs attention, also after opening the tower and going back; the owner keeps all seven tiles; a person with rights in one of two projects reads 'from 1 of 2 projects'."
+  },
+  {
+   "id": "line 31",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_certs/line31.js, both. 3.2.1 accountant, accounting manager and cost control see neither Paid, nor the day, nor Print. Joined: 'Paid Dec 3, 2026' or 'Waiting for payment', Print / PDF and Excel work, no button to change anything."
+  },
+  {
+   "id": "line 35",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_plans/line35.js, both; tpl_*.js and vary.js on the joined app. After Edit and one wall moved 0.5 m, 3.2.1 gives Salon, Kitchen and Bathroom each 40.4769 m² (right 24.5 / 9.36 / 5.76). Joined 24.5 / 9.36 / 5.76 / 16 on the plan, in 3D and after reload."
+  },
+  {
+   "id": "line 38",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script line38.js, both. A wall dragged 0.6 m out: 3.2.1 changes the neighbours (Shop A 13.87 instead of 12.6, Shop C 9.25 instead of 8.4) and leaves 2 slanted walls. Joined 12.6 / 12.24 / 8.4, then 12.6 / 8.84 / 8.4 and back 12.6 / 10.2 / 8.4, no slanted wall."
+  },
+  {
+   "id": "line 39",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script line39.js, both. Wall cut at 2.3 m: 3.2.1 cuts through a door, one window falls off, 3 holes instead of 4, Salon 42.59 instead of 41.15 m². Joined: cut through the door refused with a reason, all four places kept, 41.15, 4 holes, 43.95 after the wall is moved."
+  },
+  {
+   "id": "line 40",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script line40.js, both. Yard walls that close no room: 3.2.1 bill 18.8 m (right 25.1) and 0 m after a house wall is deleted (right 22.7). Joined 25.1, 27.1, after reload 27.1, 22.7, Undo 27.1, and the line says how many metres close no room; inside faces 18.8 with 'is not counted'."
+  },
+  {
+   "id": "line 43",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's scripts line43.js (both), line43_where.js (joined). New project: 3.2.1 26.6 / 23 / 3.6 m (inside faces), right on centre lines 27.8 / 24 / 3.8. Joined 27.8 / 24 / 3.8, said at Edit, asked before a switch, 26.6 on inside faces."
+  },
+  {
+   "id": "line 46",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script line46.js, both. Door in a wall that bounds no room: 3.2.1 0 in the bill, joined 1. Sample house import: 3.2.1 22 doors and 20 windows, joined 24 and 23 as in the file, on the plan and after reload; an import made with 3.2.1 is completed at Edit and the window names the 5 added."
+  },
+  {
+   "id": "line 54",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_site/line54.js, both. Schedule chart: 3.2.1 names 34 px wide, rows up to 352 px high, phone 28 px and 374 px, month names over each other in Arabic. Joined names 330 px (phone 200 px), rows at most 97 px, no overlap, no sideways scroll."
+  },
+  {
+   "id": "line 57",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's scripts line57.js (both), line57_things.js and probe57.js (joined), real touch on 390 x 844. One slide of a finger: 3.2.1 saves a moved room and a moved wall. Joined: nothing saved, only the picture moves; after a tap the chosen wall slides 0.6 m (14.4 and 14.04, together 28.44)."
+  },
+  {
+   "id": "line 70",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_site/line70.js, both. Kurdish app on an English phone: 3.2.1 'Dec 2, 2026', 'Nov 28 – Dec 4', 'Apr 9, 2027'. Joined 2/12/2026, 28/11 – 4/12/2026, 12/26, client page 9/4/2027, also on Arabic and Turkish phones."
+  },
+  {
+   "id": "OF-1",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_certs/OF-1.js, both. After an issued IPC 1 the bill is changed: 3.2.1 contract moves to 13,582,018 + $6,974.10 and IPC 1 to 26.1 %. Joined contract stays 14,387,597 + $6,534.56, IPC 1 3,535,564 + $1,206.38 and 22.2 %, with a sentence naming the difference -805,578 + $439.54; print, Excel, WhatsApp and cash book the same. whole.js ends with FAIL on the joined page only for 'still to receive' (11,690,809 + $8,314.38 instead of 11,590,809 + $8,384.56): the script is older than commit 119778b; the 100,000 IQD overpaid now settles $70.18 of the same certificate, as the certificate itself shows."
+  },
+  {
+   "id": "OF-2",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script OF-2.js, both. The next certificate: 3.2.1 forgets advance, recovery, penalties, tax and materials (IPC 2 without new work asks 1,058,891 and -$305.91). Joined takes the terms over; IPC 2 = 0, IPC 3 1,047,709 + $556.83, IPC 4 -296,682 and -$586.30, IPC 5 296,682 + $586.30, all as calculated by hand."
+  },
+  {
+   "id": "OF-3",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script OF-3.js, both. Work removed by a variation, all lines at 100 %: 3.2.1 certifies 14,387,597 (112.6 %). Joined stops at 11,737,597 + $6,534.56, 100 %, with the row 'less the part above' -2,650,000; print, Excel, WhatsApp, client page and cash book the same."
+  },
+  {
+   "id": "OF-4",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script OF-4.js, both. 1,000,000 IQD received on a certificate of 1,858,715 + $1,115.90: 3.2.1 says paid. Joined 'Part paid', still owed 858,715 + $1,115.90; after $1,500 more at 1,440 still owed 305,611 (by hand the same); print, Excel, WhatsApp, bell and Home agree."
+  },
+  {
+   "id": "OF-5",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script OF-5.js, both. Receipt of a certificate deleted: 3.2.1 money received stays 4,159,648 and the certificate stays Paid. Joined asks with the amount that will be owed, received 0, certificate waits again, also after reload, on Home and in Arabic."
+  },
+  {
+   "id": "OF-7",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script OF-7.js, both. Material changed or item renamed after a certificate: 3.2.1 the line falls to 0 % and IPC 2 becomes -1,926,199. Joined keeps 50 %, IPC 2 without new work 0, with 80 % 1,155,719 = by hand; draft keeps 45 % and 35 % after reload."
+  },
+  {
+   "id": "OF-8",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's scripts OF-8.js (both), OF-8v.js (joined). Approved VO 1 changed from 4,500,000 to 7,250,000: 3.2.1 stays Approved and the contract moves to 280,402,287 without the client. Joined contract stays 277,652,287 until the client, who sees 'Changed. Before: 4,500,000', approves; then 280,402,287."
+  },
+  {
+   "id": "OF-9",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's scripts OF-9.js (both), OF-9v.js (joined). $1,234 at 1,327.5 to a dinar subcontractor: 3.2.1 balance stays 3,840,000. Joined it comes off (at a changed rate of 1,300 due 2,235,800 = 3,840,000 - 1,604,200); dinars to a dollar subcontractor: 2,640,000 takes off $2,000, paid in full 0; statement and WhatsApp agree."
+  },
+  {
+   "id": "OF-10",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's scripts OF-10.js (both), OF-10v.js (joined). Worker who left with 126,000 unpaid: 3.2.1 gone from payroll, paper, WhatsApp and Pay all. Joined 'Left the site', in Pay all with 126,000, paid and stored as 176,000 - 50,000, not in the next week."
+  },
+  {
+   "id": "OF-11",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script OF-11.js, both. Advance of $70 at 1,340 to a dinar worker: 3.2.1 remembers 70 IQD. Joined 93,800 comes off his week: 135,000 - 93,800 = 41,200 paid, cash book + 41,200, nothing left after reload."
+  },
+  {
+   "id": "SI-1",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_site/SI-1.js, both. Concrete request: 3.2.1 ticks ready-mix 37.08 m³ and cement for the same concrete. Joined asks how much and which way first; 20 m³ mixed on site = 160 bags, ready-mix 20 stored once; the second time (Kurdish, reloaded) offers 17.08 = 37.08 - 20."
+  },
+  {
+   "id": "SI-4",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's scripts SI-4.js (both), SI-4_note.js and SI-4_expand.js (joined). Whole building's concrete done, right 11.60 %: 3.2.1 26 / 19 / 26 / 0 / 26 on five screens; joined 12 everywhere, and 22 (21.84) in step 2. Expand repeats leaves 12 and 22. SI-4_expand ends with exit 1 only because the frozen money_core.js does not yet list the new field cp in the test guard (no money); wt/j already has it."
+  },
+  {
+   "id": "SI-6",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_site/SI-6.js, both. Report dated a year ahead: 3.2.1 accepts it and the form then stays at 35 %. Joined 'This date has not come yet. Choose today or an earlier day.', window keeps the 35; today's 70 counts; Correct and Withdraw are there."
+  },
+  {
+   "id": "SI-7",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_money/SI-7.js, both. VO refused at 8,400,000, corrected to 5,900,000: 3.2.1 the client has no buttons ('You rejected'). Joined he reads the old amount and can Approve / Reject; after approval the contract is 283,552,287."
+  },
+  {
+   "id": "NC-1",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script a_saving/NC-1.js on the pages before and after (online app and full app). An ordinary PDF plan: before 15 pieces of program code built from it, now 0, the plan still opens (1697 x 2400); eval, foreign scripts and foreign addresses are refused on the online page."
+  },
+  {
+   "id": "NC-2",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's script NC-2.js, online app before and after. Work without signal while the sign-in runs out: before the change is thrown away. Now it waits ('Majlis 12', 'Office 9'), the window says the work is kept, and after signing in it is on the server."
+  },
+  {
+   "id": "NC-3",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's scripts NC-3.js (before and after), NC-3_full.js (joined). Two tabs closed with waiting changes: before 'Store 32' lost and 'OLD 5' written over 'NEW 6'. Now Hall 31, Store 32 and Bath 33 all arrive and NEW 6 stays; full app 3.31 / 4.13 / 4.72 with right areas; the list left by 3.2.1 is sent at the update."
+  },
+  {
+   "id": "NC-4",
+   "faultSeenOn321": true,
+   "goneNow": "yes",
+   "how": "Earlier tester's scripts NC-4.js (before and after), C2-1.js (joined). Sign out in one tab: before the other tab still shows the project. Now it is closed with 'You are signed out', only 'Open again', nothing written under the next person, also on a phone in Arabic; Azad's waiting change is sent under his name only after he signs in again."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "item": "OF-6 (window 'Change this project's currencies')",
+   "where": "wt/jf/boq/features21.js:192 and the function paint() at 199 ff. (also in wt/j)",
+   "problem": "When the window opens with the project's present pair, the line 'Counting…' never ends, so it looks as if the app were still working or stuck. The same in 3.2.1.",
+   "evidence": "In my OF-6 runs that opened the window and waited, #ccCount still read 'Counting…' until another currency was chosen (log line 'the window still says Counting', both versions). In the code paint() returns for pr.join()===oldCurs.join() before the line #ccCount is written. Not found in RULINGS, OWNER, FOUND or MINORS.",
+   "fix": "In paint(), empty #ccCount (or show the count) before the two early returns, i.e. when the same pair or two equal currencies are chosen and the reading is finished."
+  }
+ ]
+}

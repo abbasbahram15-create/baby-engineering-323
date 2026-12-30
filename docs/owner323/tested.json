@@ -1,0 +1,12 @@
+[
+ "724 small checks of the calculations and of the saving: all right.",
+ "147 test programs use the app like people do: office, site phone, buyer, store, accountant, client. All of them pass.",
+ "66 of them ran again on the exact file that is online now.",
+ "17 older programs ran too. 14 pass. 3 look for buttons that went away in version 3.0 and stop there, as they did in 3.2.1 and 3.2.2.",
+ "408 screens were opened in four languages, on a computer and on a phone. No text is cut off and none is left in English.",
+ "578 screens of 13 saved test projects stood side by side with 3.2.2: 429 are the same to the last figure. In the others, every difference belongs to a repair.",
+ "54 printed papers and Excel files stood side by side too: 43 are the same, the other 11 differ because of repairs.",
+ "The change from 3.2.2 to 3.2.3 while people have the app open: nothing that was saved is lost.",
+ "The office, the site phone and the client page also ran in the browser engine of the iPhone.",
+ "<b>Not tested:</b> a real iPhone, Firefox, and the real server with other people. The new Arabic, Kurdish and Turkish sentences were not read by a native speaker."
+]

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B.A.B.Y 3.2.3 is online</title>
+<meta name="claude:search" content="A release note for the owner of a construction app: what a search for faults, safety holes and slow places found in version 3.2.2, what version 3.2.3 repairs, speed of both versions as bars, what to do once, what stays open and how it was tested.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#0b1f4b,#e9effd);--soft:light-dark(#465782,#a8b7dc);--line:light-dark(#c3cfe9,#2a3b6c);--band:light-dark(#0b1f4b,#0e2557);--hot:light-dark(#c70d4f,#ff5f95);--tint:light-dark(#eef3fe,#0e1c40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Red Hat Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(32px,4.6vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{font-family:"Red Hat Display","Segoe UI",system-ui,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.2vw,52px);line-height:1.05;margin-bottom:.45em}h2{font-size:clamp(27px,3vw,38px);line-height:1.1;margin-bottom:.4em}h3{font-size:20px;line-height:1.25;margin-bottom:.4em}
+p{margin:0 0 .8em;max-width:66ch}ul,ol{margin:0;padding:0;list-style:none}.soft{color:var(--soft)}
+header{background:var(--band);color:#fff}header .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(26px,5vw,72px);align-items:center}
+header p{font-size:18px;color:#dbe4fa}figure{margin:0}figcaption{font-weight:700;font-size:18px;margin-bottom:6px}
+.key{display:flex;gap:20px;font-size:14px;color:#dbe4fa;margin-bottom:4px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:#9fb5ec;margin-right:7px;vertical-align:-1px}.key .n::before{background:#ff7aa8}
+.r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;align-items:center;margin-top:11px;font-size:15px;line-height:1.25}.r>b{font-weight:500}
+.b{display:flex;align-items:center;gap:8px;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:2px}
+.b::before{content:"";height:12px;border-radius:0 4px 4px 0;background:#9fb5ec;width:calc((100% - 66px)*var(--v));min-width:3px;flex:none}.b.n::before{background:#ff7aa8}.b.n{font-weight:700}
+.note{font-size:14px;color:#c3d1f5;margin-top:16px}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:14px;color:var(--soft);font-weight:500;padding:0 16px 8px 0}td{padding:13px 16px 13px 0;border-top:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700}
+.was td:first-child{width:25%}.was td:nth-child(2){width:39%}.once td:first-child{width:200px}
+.deep{background:var(--tint)}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.4vw,52px)}.four li,.t li{padding:0 0 9px 20px;position:relative;line-height:1.45}.four li::before,.t li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+@media(max-width:900px){header .in,.two,.four{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.was thead{display:none}td,td:first-child,.was td:nth-child(2),.was td:first-child,.once td:first-child{display:block;width:auto;padding:12px 0 0}td+td{border:0;padding:3px 0 0}td:last-child{padding-bottom:13px}.was td:nth-child(2)::before{content:"In 3.2.2: ";color:var(--soft)}.was td:nth-child(3)::before{content:"Now: ";color:var(--soft)}.r{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="in"><div><h1>Version 3.2.3 is online.</h1>
+<p>It is at the same link as before.</p>
+<p>I searched the version before it (3.2.2) for faults, safety holes and slow places, and then tested my own repairs again with fresh testers. More than 150 faults are repaired.</p></div>
+<figure><figcaption>Faster on a slow phone</figcaption><div class="key"><span>3.2.2, before</span><span class="n">3.2.3, new</span></div><div id="ch"></div><p class="note">Seconds from your tap until the page is there. Measured on the two finished files, on my computer slowed down to a cheap phone. Test project: 63 rooms, 1,240 lines.</p></figure></div></header>
+
+<section><div class="in"><h2>What could go wrong in 3.2.2</h2>
+<p class="soft">I made each of these happen in a test. All of them are repaired in 3.2.3. I have not checked your own projects for them.</p>
+<table class="was"><thead><tr><th>Where</th><th>In 3.2.2</th><th>In 3.2.3</th></tr></thead><tbody>
+<tr><td>Excel and pasted sheets</td><td>An amount written 1.500.000 came in as 1.5, and “250,000 د.ع” as 0.25. Dollar prices were taken as dinars. A list with the titles “Date, Expense, Amount” came in as money received. Lines it could not read were left out without a word. A bill with the titles “Material, Unit, Qty, Price” was read one column too far. A bill imported twice stood in the project twice. In Kurdish, Arabic and Turkish a second sheet called “Expenses” or “Workers” stayed empty.</td><td>It reads all these forms and asks which currency the prices are in. Every line it did not take is listed. Rows that are already there are left out unless you want them.</td></tr>
+<tr><td>Typing numbers</td><td>12,5 became 125. Arabic digits emptied the box and wiped the figure that was saved there.</td><td>Both are read. A number it cannot read turns red and is not saved.</td></tr>
+<tr><td>Purchases</td><td>A wrong price could not be corrected once the goods had arrived. An uploaded invoice did not open when you tapped it.</td><td>The accountant or the manager corrects it. Invoices open. The app also asks when an invoice shows another amount.</td></tr>
+<tr><td>Weak internet</td><td>What could not be read counted as “nothing there”. The money you owe suppliers showed IQD 0, or 1,200,000 instead of 647,500. “Create tasks from the bill” made every task a second time, and importing your old sheet again booked every row twice. The phones on site could lose their tasks and people. Your saved prices, your letterhead and your list of watched prices could be written over. Two questions from the site could get the same number. The daily summary said “No daily report”.</td><td>The page says what it could not read and asks for it again by itself. Until it is there, nothing is written over and no half copy goes to the phones.</td></tr>
+<tr><td>Store</td><td>One delivery confirmed on two phones counted twice. After a stock count, material handed out was no longer taken off, and a report that came in late could lower the count.</td><td>It counts once, and the store stays right after a count.</td></tr>
+<tr><td>Wages and machines</td><td>Attendance on a phone left open overnight went to the day before. A payroll printed from an office page that stood open showed old days. A new machine price changed the cost of all past days. If you closed the page right after “Pay”, nothing was booked and nothing was said.</td><td>Marks go to the right day. The payroll is read fresh before it is printed or sent. Every past day keeps its price. On a computer the browser asks before a page closes that is still saving.</td></tr>
+<tr><td>Who sees what</td><td>The Excel button of a buyer gave him the whole priced bill, with your profit. The bell showed certificate amounts to people who may not open certificates.</td><td>Files, alerts and summaries show each person only what he may open.</td></tr>
+<tr><td>Certificates</td><td>On a weak line, a percentage typed into a draft certificate was lost if you closed the page right after it. An older project showed today’s bill as the contract sum until its saved versions had loaded.</td><td>What you type is kept on the device at once and sent later. The contract sum appears when it is known, never before.</td></tr>
+<tr><td>Two people, or two computers</td><td>An amount typed while somebody else changed the currencies of the project was saved in the wrong one: 50,000 dinars became 50,000 dollars. The same happened when you chose a currency beside an amount that somebody else had just typed. If the connection broke at the last step of such a change, the page showed the old figures under the new currency. What one person had just changed, a price or a wage, could go back to the old figure when somebody else saved another one on a page that had stood open for hours, or without a signal.</td><td>An amount goes in only while the currencies are the same; otherwise the app asks you to enter it again. A project is shown whole or not at all. Only what you changed is saved. If you both change the same entry, the app says so.</td></tr>
+<tr><td>Reports and variations</td><td>An emptied percent box was sent as 0 % and wiped the progress. A variation typed with a minus was added to the contract.</td><td>An empty box changes nothing. A minus is refused, and the app says how to enter work taken out.</td></tr>
+<tr><td>Plans with walls</td><td>Typing a room into an apartment drawn with walls could lock the project: it did not open any more. Two joined rooms were billed twice.</td><td>The project opens. Joined rooms are billed once.</td></tr>
+<tr><td>Plans from Revit</td><td>Round rooms were measured too small. The open side between a kitchen and a living room was plastered and painted in the bill.</td><td>Curves are measured as curves. An open side is not counted.</td></tr>
+<tr><td>Copying floors</td><td>If the connection broke during “Expand repeats”, or somebody opened the project while a floor was being copied, the bill was too low.</td><td>A copy is there completely or not at all. Opening a project never moves its rooms.</td></tr>
+<tr><td>Client link</td><td>A client from outside, whom you had not invited to the app, could not open his link: the app told him to sign in, although he was signed in. And a client whose link you had turned off could still press “Approve” on his open page, but nobody got his answer.</td><td>His page opens. If he cannot answer on it, it asks him to tell you by phone. A link you turned off says so.</td></tr>
+<tr><td>People you remove</td><td>Somebody you removed from the team kept the site app as long as his page stayed open, and his reports counted. A suspended account came back in with one tap on the name of the app, or when you wrote a note about it.</td><td>He is out after one or two minutes. A suspended account stays outside.</td></tr>
+<tr><td>Two projects</td><td>If you pasted the invite link of another project while a form stood open, your entry was saved in the other project without a word. The red buttons in the Share window then changed the links of the other project too.</td><td>The link waits and opens when you close the window. Your entry stays in its own project.</td></tr>
+<tr><td>Another language</td><td>When you chose another language, many sentences on the open page stayed in the old one.</td><td>The whole page changes at once.</td></tr>
+<tr><td>Safety</td><td>Somebody in your team could hide program code in a record. It ran with your rights when you opened the project.</td><td>Text, links and files from other people never run as a program.</td></tr>
+<tr><td>Storage</td><td>The app’s own activity list took half of the space that all users share.</td><td>It takes one record for each person and day.</td></tr>
+</tbody></table></div></section>
+
+<section class="deep"><div class="in"><h2>Do this once, now</h2>
+<table class="once"><tbody>
+<tr><td>Everybody</td><td>Close the app and open it again. A phone that was asleep or a second tab may still run the old version.</td></tr>
+<tr><td>Who imported sheets</td><td>Look at imported cash entries and bills once: expenses that stand there as money received, amounts below 100 dinars, prices in dollars, item names like “1.1”, a unit where the quantity should be, a bill or rows that stand there twice. The app cannot find the old mistakes itself.</td></tr>
+<tr><td>Who used “Expand repeats”</td><td>Count the apartments once. If it stopped halfway in the past, some are missing.</td></tr>
+<tr><td>Manager</td><td>Check the start date of each project. The app could write the day on which you added the first person of the site.</td></tr>
+<tr><td>Manager</td><td>Look at your variation orders once. One typed with a minus was stored as an addition.</td></tr>
+<tr><td>Manager</td><td>Look at the tasks and at your saved prices once. With weak internet, tasks could be made twice, and a new price could wipe out the other prices of the same material.</td></tr>
+<tr><td>Site engineer</td><td>Look at the percent of the trades once. An emptied box was sent as 0 %.</td></tr>
+<tr><td>Accountant</td><td>“Other income” no longer counts as money from the client. If you booked client money there, book it as a client payment.</td></tr>
+<tr><td>Accountant</td><td>The balance of a client, a machine or the store can change once, because double entries are no longer counted. The new figure is the right one.</td></tr>
+<tr><td>Engineer</td><td>In a project from Revit the wall quantities can change once, at the next change of the plan: walls now count with their own height. Import floors with round rooms again: they were measured too small.</td></tr>
+</tbody></table></div></section>
+
+<section><div class="in"><h2>What you will notice</h2>
+<div class="four">
+<div><h3>Smoother</h3><ul><li>A page keeps its place and what you type when something changes.</li>
+<li>What another person changes appears on your page by itself.</li>
+<li>Forms stay open, say what is missing and keep what you typed.</li>
+<li>Copying a floor with 178 lines takes 8 seconds instead of 29 on a slow line, deleting it 15 instead of 57.</li></ul></div>
+<div><h3>Safer</h3><ul><li>Program code from other people never runs, not on screen and not in printed papers.</li>
+<li>A damaged record no longer stops a page.</li>
+<li>One slip cannot fill the storage: “Expand repeats” first says how many apartments it will make and stops above 10,000 records, and one import takes at most 5,000 rows.</li>
+<li>Every deletion of money asks first, with the name and the amount, and stands in the activity list.</li>
+<li>Deductions from wages are never more than what the worker owes.</li></ul></div>
+<div><h3>Money</h3><ul><li>A supplier payment can be deleted.</li>
+<li>The app asks about an odd price, a missing price and an odd exchange rate.</li>
+<li>The price of a machine changes “From today” or for “All days”; you choose.</li>
+<li>The cash book shows the total of the list you filtered.</li></ul></div>
+<div><h3>Site phone</h3><ul><li>Your messages stand above every page: late tasks, answers, open defects, a rejected report with the reason.</li>
+<li>A rejected report can be corrected and sent again.</li>
+<li>A half-typed report is still there when the phone reloads the page.</li>
+<li>The phone warns when its date is wrong.</li></ul></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="in two">
+<div><h2>What stays open</h2><ul class="t">
+<li><b>Can other people save?</b> Nobody has tried yet. The rules of claude.ai say: people who do not belong to your own Claude organisation can only look, unless you make them Editors. An Editor can also change the app itself and read everything, so never do that for customers. Please let one colleague open the app. If he reads “Your access is view-only”, customers need our own server before anything else. The BOQ app of step 2 already has one.</li>
+<li><b>Links to your team.</b> Whoever has the office link of a project and an account can read and change everything in it. Give it only to people you trust. People on site get the site link. Real protection needs our own server: steps 2 and 3.</li>
+<li><b>The six-digit site code and the button “Suspend account”</b> keep out normal people, not somebody who knows computers. Same answer.</li>
+<li><b>Space for all users together:</b> 25,000 records. One room of a bill takes about 20, so this is enough for about 50 villas or 15 to 20 buildings, all customers counted together. Our own server takes this limit away: steps 2 and 3.</li>
+<li><b>An engineer</b> cannot mark his own task as done on the phone. That belongs to step 5, the site.</li>
+<li>Two people who change the same line in the same second: the app asks, but not in every place.</li>
+</ul></div>
+<div><h2>How it was tested</h2><ul class="t">
+<li>724 small checks of the calculations and of the saving: all right.</li>
+<li>147 test programs use the app like people do: office, site phone, buyer, store, accountant, client. All of them pass.</li>
+<li>66 of them ran again on the exact file that is online now.</li>
+<li>17 older programs ran too. 14 pass. 3 look for buttons that went away in version 3.0 and stop there, as they did in 3.2.1 and 3.2.2.</li>
+<li>408 screens were opened in four languages, on a computer and on a phone. No text is cut off and none is left in English.</li>
+<li>578 screens of 13 saved test projects stood side by side with 3.2.2: 429 are the same to the last figure. In the others, every difference belongs to a repair.</li>
+<li>54 printed papers and Excel files stood side by side too: 43 are the same, the other 11 differ because of repairs.</li>
+<li>The change from 3.2.2 to 3.2.3 while people have the app open: nothing that was saved is lost.</li>
+<li>The office, the site phone and the client page also ran in the browser engine of the iPhone.</li>
+<li><b>Not tested:</b> a real iPhone, Firefox, and the real server with other people. The new Arabic, Kurdish and Turkish sentences were not read by a native speaker.</li>
+</ul></div>
+</div></section>
+
+<section style="padding-top:0"><div class="in two"><div><h2>What happens now</h2><ul class="t">
+<li>The app, the new guides and the extra lock are at the same link as before.</li>
+<li>If something looks wrong, tell me what you saw and in which project. I keep 3.2.2 and can put it back.</li>
+<li>Please let one colleague open the app, make an account and make one project. Does it work, or does he read “Your access is view-only”?</li>
+</ul></div>
+<div><h2>Then comes step 2</h2><p>Ground works, and the BOQ app opens for one person. I show you the design first. I need three things from you:</p><ul class="t">
+<li>GitHub: connect it again at claude.ai/connect-github.</li>
+<li>GitHub: make the repository baby-boq-only private for now, and tick “Keep my email addresses private”. Your address stands in its first entry.</li>
+<li>Supabase, project baby-boq: switch “Confirm email” off (Authentication, Email).</li></ul></div></div></section>
+<script>{const D=[["Open the project", 1.18, 0.71], ["Bill of quantities", 1.0, 0.27], ["Purchase list", 0.66, 0.22], ["Site control", 1.96, 0.92], ["Progress &amp; payments", 0.84, 0.33], ["Cash book", 0.71, 0.23], ["Building &amp; rooms", 0.63, 0.22]],M=1.96,w=v=>`--v:${(v/M).toFixed(3)}`;
+document.getElementById('ch').innerHTML=D.map(([n,a,b])=>`<div class="r"><b>${n}</b><div><div class="b" style="${w(a)}">${a.toFixed(1)} s</div><div class="b n" style="${w(b)}">${b.toFixed(1)} s</div></div></div>`).join('')}</script>
+</body></html>

@@ -1,0 +1,32 @@
+Changed lines of the design that are YOURS (rooms). Each entry: line number, size in characters, the section it stands in, and how it begins.
+Read the full text with: sed -n '<line>p' on the design file. The text this replaced is in fourth/changes.diff (find the hunk whose header has "+<line>").
+
+--- ### Mine (each can be overturned when he reads this)
+  108  (1640 chars)  9. **Room types** (line 16): a room is **marked** "Check type" when its stored type is the one the 3.2 rule gave for its name and the new rule reads t
+  177  (580 chars)  27. **The room-name rule** (line 16), as it stands after the second and third checks. The second check tried 215 further names on the rule of decision
+  179  (314 chars)  (a) **Fold** the name and the word lists the same way before matching, so that a name typed in capitals, without the Turkish letters, on a Kurdish or 
+  181  (622 chars)  (b) **Joining words.** The part before the first joining word is tried first, so "Master bedroom with bathroom" is a bedroom. After a "with" word (wit
+  183  (141 chars)  (c) **Pair rows** come first: a store word with a staircase word or a kitchen word = store; a balcony word with a kitchen word = balcony.
+  185  (260 chars)  (d) **The general living words** (salon, saloon, hall, family, صالة, صالون, هول / هۆڵ, ساڵۆن) are tried after the dining words and give no type when t
+  187  (323 chars)  (e) **Word edges.** Latin words must begin a word of the name. Arabic and Kurdish words are read anywhere in the name, except those the table marks "m
+  189  (139 chars)  (f) **Words added or taken out** are marked in section 11; ردهة (in Iraq also a hospital ward) and دەروازە (a gate) are no longer read.
+  191  (762 chars)  **Results.** The table: 262 rows, all right under each of the three answers to question 5. The second check's 215 names: 213 right (the rule of decisi
+  193  (609 chars)  28. **Maid's room and guest room** (line 16). "Maid" moves from Store to Bedroom, with خادمة and کارەکەر (my call: it is a small bedroom; the 3.2 rule
+  195  (690 chars)  **What this does to rooms that exist** (third check). The 3.2 rule types every "Guest room" as a bedroom and every "Maid room" as a store (`catalog.js
+--- ## 9. Old projects and stored data
+  357  (172 chars)  | Room | `typeOk: true` | The person looked at a "Check type" mark and kept the type; cleared when the room's name or type changes (decision 9). Older
+  379  (504 chars)  | Room types | 16 | No figure. A room shows "Check type" when its stored type is the one the 3.2 rule gave and the new rule reads its name differently
+--- #### Line 16 — "Detect from name" gives rooms the wrong type
+ 1378  (251 chars)  **The owner's answer (13 December 2026).** Question 5: a plain "Guest room" is the room where guests sit, a Living room in every language (decision 28
+ 1380  (1474 chars)  **Designer's correction (after the check).** (1) Decisions 26 to 28 and section 11 replace the test order and the word lists given below: the name is 
+ 1382  (1380 chars)  **Designer's correction (third check).** (1) The rule is version 3 (decision 27; section 11). The fold also reads ھ as ه, ؤ as و and two و as one; "wi
+--- ## 11. New text
+ 1741  (343 chars)  **Room-name rule for "Detect from name"** (line 16; decisions 26 to 28; the word lists wait for the owner's reading). The reference is `design321/fina
+ 1743  (516 chars)  1. **Fold** the name and every listed word the same way: small letters, with İ, I and ı as i; ş, ç, ğ, ü, ö as s, c, g, u, o; ي, ى and ێ as ی; ك as ک;
+ 1744  (190 chars)  2. **Turkish "-li / -lu"** ("with …"): a word that ends so, and whose stem is itself a listed room word, is dropped before reading, so "Banyolu yatak 
+ 1745  (855 chars)  3. **Joining word.** The first one in the name decides. "With" words: with, w/, ile, مع, لەگەڵ, بە. "And" words: and, ve, و. Signs: +, &, /, a comma, 
+ 1746  (148 chars)  4. **Pair rows**, tried before the rows: a store word with a staircase word or a kitchen word = store; a balcony word with a kitchen word = balcony.
+ 1747  (647 chars)  5. **The rows below, from the top; the first hit wins**; no hit = Other. Words in Latin letters must begin a word of the name. Arabic and Kurdish word
+ 1762  (346 chars)  | Guest room: a living room in every language (the owner's answer to question 5); tried last | guest, misafir | ضيوف، **ضيف**، **خطار** | میوان | Trie
+ 1779  (345 chars)  12. Room types: "Detect from name" now reads Arabic, Kurdish and Turkish room names. A room that got its type from the old reading, or was left as "Ot
+ 1793  (42 chars)  - "Change type" · "Keep type" (decision 9)

@@ -1,0 +1,141 @@
+{
+ "buyHome": {
+  "co": [
+   "CONTRACT VALUE IQD 277,652,287",
+   "AVERAGE PROGRESS 2%",
+   "MONEY RECEIVED IQD 56,454,683",
+   "MONEY SPENT IQD 12,234,688",
+   "CASH BALANCE IQD 44,219,996",
+   "UNPAID CERTIFICATES 0",
+   "NEEDS ATTENTION 4"
+  ],
+  "tblHead": [
+   "PROJECT",
+   "PROGRESS",
+   "CONTRACT",
+   "RECEIVED",
+   "SPENT",
+   "BALANCE",
+   "UNPAID",
+   "ALERTS"
+  ],
+  "row": [
+   "Ankawa Residence – Block A Mr. Karwan Aziz · Ankawa, Erbil · Team",
+   "2%",
+   "277,652,287 IQD",
+   "56,454,683 IQD",
+   "12,234,688 IQD",
+   "44,219,996 IQD",
+   "—",
+   "4 updated Dec 3, 2026"
+  ],
+  "btns": [
+   "📋 Daily summary",
+   "🏦 Guarantees"
+  ],
+  "card": "IQD 273,152,287"
+ },
+ "buyDaily": "1 projects · 1 without a daily report\n\nAnkawa Residence – Block A\n🏗\nNo daily report\n✅\n1 open defects\n🔔\nAlerts: 0 urgent · 4 to check\n⏰\nLate material requests: 1",
+ "buyGuar": "No guarantees recorded yet. Add them in each project under Progress & payments.",
+ "buyProj": {
+  "kpis": [
+   "TENDER PRICE IQD 273,152,287 direct IQD 232,075,010",
+   "BUILT AREA 779 m² 64 rooms",
+   "COST / M² IQD 297,929",
+   "LABOUR · WASTE IQD 48,341,360 waste IQD 6,358,610"
+  ],
+  "tabs": [
+   "Purchase list",
+   "Site control",
+   "Material requests",
+   "Team",
+   "Schedule & status",
+   "Site diary",
+   "Documents"
+  ]
+ },
+ "sched": {
+  "hero": "2% done Project work status Planned by today: 8% · Behind plan -6% Finish: Apr 17, 2027",
+  "heroChip": "chip warn",
+  "rowCols": "34px 1144px 0px 0px",
+  "headCols": "330px 892px",
+  "rowH": 227.578125,
+  "nameW": 34,
+  "rows": [
+   "Floor Tiling | Behind | 12",
+   "Floor Waterproofing & Insulation | In progress | 0",
+   "Screeds & Coatings | Not started | 0",
+   "Plaster & Render | Not started | 0",
+   "Paints & Coatings | In progress | 5",
+   "Wall Tiling & Cladding | Not started | 0",
+   "Wall Waterproofing & Insulation | Not started | 0",
+   "Ceiling Systems | Not started | 0",
+   "Ceiling Finishes | Not started | 0",
+   "Cornices & Details | Not started | 0",
+   "Ceiling-Mounted Services | Not started | 0",
+   "Doors | Not started | 0",
+   "Windows & Glass | Not started | 0",
+   "Opening Accessories | Not started | 0",
+   "Electrical Points | Not started | 0",
+   "HVAC in Room | Not started | 0",
+   "Plumbing Points & Sanitary | Not started | 0",
+   "Kitchen | Not started | 0",
+   "Built-ins & Fixtures | Not started | 0"
+  ],
+  "months": [
+   "Nov 26@375-412",
+   "Dec 26@394-431",
+   "Jan 27@592-627",
+   "Feb 27@789-824",
+   "Mar 27@968-1004",
+   "Apr 27@1165-1200"
+  ]
+ },
+ "cash": [
+  "TENDER PRICE IQD 273,152,287 direct IQD 232,075,010",
+  "BUILT AREA 779 m² 64 rooms",
+  "COST / M² IQD 297,929",
+  "LABOUR · WASTE IQD 48,341,360 waste IQD 6,358,610"
+ ],
+ "engTabs": [
+  "today:Today",
+  "store:Store",
+  "mreq:Requests",
+  "att:Attendance",
+  "docs:Drawings",
+  "rfi:RFIs & approvals",
+  "progress:Progress",
+  "tasks:Tasks",
+  "mine:My reports",
+  "team:My team",
+  "plan3d:Plan & 3D"
+ ],
+ "engWorkers": [
+  "Workers Floor Tiling: 4 × 1 day(s) $ 0.00 Plaster & Render: 3 × 1 day(s) $ 0.00"
+ ],
+ "intl": {
+  "sup": [
+   "ar-IQ",
+   "tr-TR",
+   "en-US",
+   "en-GB"
+  ],
+  "ckb": "Dec 3, 2026",
+  "ar": "3 كانون الأول 2026",
+  "def": "en-US"
+ },
+ "intlArDevice": {
+  "def": "ar-IQ",
+  "ckb": "٣ كانون الأول ٢٠٢٦",
+  "ckbWk": "السبت، ٢٨",
+  "en": "٣ كانون الأول ٢٠٢٦",
+  "n": "١٬٢٣٤٬٥٦٧٫٥",
+  "nEn": "1,234,567.5"
+ },
+ "intlTrDevice": {
+  "ckb": "3 Ara 2026",
+  "n": "1.234.567,5",
+  "nEn": "1,234,567.5",
+  "d": "Dec 3, 2026"
+ }
+}

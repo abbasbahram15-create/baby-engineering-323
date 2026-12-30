@@ -1,0 +1,171 @@
+B.A.B.Y 3.2.1 design
+
+## Version 3.2.1: what will be fixed
+
+B.A.B.Y Engineering · design for your approval · 13 December 2026 · nothing has been built or published; the app you use is still 3.2
+
+What this is. The first of the three releases you chose: the dangerous faults from the review list, fixed in today's look. The numbers on the left are the line numbers of the complete list you have. I told you "about 20 faults". After four readers went through the code for each one, 30 fit: 15 small and 15 medium. 25 are real cures. 5 are stop-gaps, marked below: they make the fault harmless or visible now, and the real cure comes with the new engine in 3.3.
+The written design was then checked by two more independent readers. They found 17 mistakes and gaps in it, and all are corrected. Every fix has a test that must first fail on today's 3.2 and then pass. After that the whole app is tested again, in four languages, on the readable and the protected copy. Nothing is published until you say "publish".
+
+## Part A · Nothing lost, nothing unsafe 6 fixes
+
+ | Today | After 3.2.1 | 
+
+32 | A comment typed in the client link can run as code on your office screens. | The comment is shown as plain text and can run nothing. The same weakness in ten other places is closed with it. | 
+
+8 | A restored backup copy stays tied to the original's client link; turning the link off in the copy deletes the original's client page. | A restored copy starts with no client link, as the restore window promises. A copy restored earlier loses the borrowed link, with a message, when the original is in your own list; the original keeps it. | 
+
+3 | With a weak signal a team project looks deleted and the app offers to remove it. | The project stays in your list with its name and last figures and a "No connection" mark. Only when the server clearly answers that your access was taken away does the app say so and offer to remove it. | 
+
+6 | When the server refuses a change it stays on the screen as if saved, under a raw English error. | The screen goes back to what is really saved, and the message says why in your language: no permission, too large, or no connection. | 
+
+5 | Entries the server refuses after a spell with no signal are thrown away. A full phone loses the waiting list. | Stop-gapRefused entries are kept in a "Not saved" list (try again, copy, remove), and the screen goes back to what is really saved. On a full phone the app frees space to keep your unsent work, and says so. Not yet: the proper waiting list comes with the 3.3 engine. | 
+
+1 | A size typed, or a button tapped, while the app is saving is silently ignored. | Stop-gapWhat you type is kept and saved next. A tap during a save gets a visible "Still saving" and a "Saving…" sign, instead of silence. Not yet: saving itself becomes fast in 3.3; until then a tap during a save must be repeated. | 
+
+## Part B · Papers and money 9 fixes
+
+ | Today | After 3.2.1 | 
+
+31 | The accountant cannot see that a certificate is paid, or print it. | The accountant sees "Paid" with its date and can print the certificate. | 
+
+25 | The cash book calls the cash balance "Profit so far". | It is called "Cash balance", the same name as on Home. | 
+
+22 | "Cost / m²" and "Contract value" mean different things on different screens. | Every per-m² figure says which price it divides, and Home says its Contract value is tender prices plus approved variations. | 
+
+10 | On the tender paper 28 of the demo's 48 lines do not multiply: quantity × rate is not the amount. | Every line multiplies: measured quantity × one all-in rate = amount. Not yet: a line on a payment certificate can still differ from the same tender line by a few dinars, at most a few hundred (the totals agree). One rate for every paper is 3.3. | 
+
+24 | The tender paper always shows the client your direct cost, overheads, profit and wastage. | A small window asks what the client sees. It starts on "Final price only" every time. Dates on papers are written with the month as a word. The WhatsApp bill message no longer carries your direct cost. | 
+
+11 | The Excel bill calls the direct cost GRAND TOTAL and never shows the tender price. | It is marked as an internal cost bill, names the direct cost, and ends on the tender price. | 
+
+23 | A dollar invoice paid in dinars is filed under dinars; the dollar invoice stays unpaid. | You enter the dinars paid and the rate agreed. The window shows "Settles $ 1,000.00" before saving, and the invoice is settled. | 
+
+12 | Days added to the attendance after a week was paid never show as unpaid (the demo: IQD 120,000). | The week shows "Not paid yet: 0.5 days · IQD 15,000" and a "Pay the difference" button. | 
+
+13 | Over / under budget is wrong while floors or apartments are repeated (the demo shows a false "Under budget"). | Stop-gapWhile repeats exist the figure is not shown, with the reason, and no "Over budget" alert is raised. "Expand repeats" brings both back, but that step cannot be undone except from a backup. Not yet: true figures need site reports that say which copy they cover (3.3). | 
+
+## Part C · Roles, numbers, dates and words 8 fixes
+
+ | Today | After 3.2.1 | 
+
+54 | The schedule chart is crushed: names 34 px wide, rows 228 px tall. | Names are readable and the bars sit under their months. | 
+
+17 | Numbers follow the phone's language: one person reads 273,152,287 and another 273.152.287. | One way in every language and on every phone: 273,152,287 and 194.7. With Arabic numerals on: ٢٧٣٬١٥٢٬٢٨٧. | 
+
+70 | Kurdish dates come out in the phone's language (English, Arabic or Turkish). | Kurdish dates are written in Kurdish on every phone: 3ی کانوونی یەکەمی 2026. | 
+
+20 | Owner and accountant read different company totals; cash-book figures differ by a dinar between screens. | Everyone reads the same total (each project at its own rate), and the cash figures agree to the dinar everywhere. | 
+
+30 | Home shows the company's money to people whose permissions do not include it (a buyer sees all seven tiles). | Stop-gapHome shows each money tile only to people whose permissions include it. A buyer sees progress and alerts, not the company's money. The price on a project card is shown only to people with the prices permission. Not yet: the phone still downloads those figures until 3.3; someone with technical skill could still read them. | 
+
+18 | The site engineer's report list shows wage money as "$ 0.00". | Workers and days, with no money after them. | 
+
+26 | The schedule header can say "On plan" above a trade that is late; five different words mean late. | The header follows its rows ("1 trade late"), and late work is called "Late" everywhere. | 
+
+16 | "Detect from name" gives Guest WC, Master bathroom and Building entrance the wrong room type, and knows no Arabic, Kurdish or Turkish names. | It knows them, and says which type it chose. Rooms typed wrongly before get a "Check type" mark; nothing priced is changed by itself. | 
+
+## Part D · Plan and Revit 7 fixes
+
+ | Today | After 3.2.1 | 
+
+35 | Turning a 3.1 plan into walls can merge rooms and change their sizes, and so the bill. | Every room keeps its size. If that is not possible nothing is changed and a message names the rooms. | 
+
+38 | Moving a wall can slant the wall next to it or open the next room. | The walls and rooms beside it stay straight and closed. | 
+
+39 | Doors and windows fall off their walls after a split, a move or picking up a room, and leave the bill. | They stay on their walls and in the bill. A wall cannot be cut through a door. | 
+
+46 | After a Revit import, doors and windows in walls that bound no room are missing from the bill (the sample house: 2 doors and 3 windows). | They are counted in their rooms, and the result says if any are still not in the bill. In a project imported with 3.2 they are added, with a message, when the plan is opened in Edit. | 
+
+43 | Wall lengths taken from the plan are measured between inside faces, shorter than the walls really are. | Your decision: new projects measure on centre lines; old projects keep today's rule until the manager switches them; the bill line says which rule. Not yet: in a new project a plan that was never opened in Edit is still measured between inside faces, and its bill line says so. Pressing Edit switches it, with a message showing both lengths. | 
+
+40 | A wall that closes no room (a garden wall) counts 0 m. | Counted in centre-line projects. In old projects the bill line says how many metres are not counted. | 
+
+57 | On a phone, one slide of a finger moves a room or a wall. | Stop-gapTap to choose, then drag to move. One slide no longer moves something you have not chosen. Not yet: two-finger zoom and bigger touch targets come with the 3.3 plan screen. | 
+
+## What you will notice in the projects you already have
+
+The rule I built this on: no figure in an existing project changes by itself. A figure changes only where the old one was the fault, and then you are told. On screen, the bill of quantities of a project nobody edits keeps exactly the same quantities, rates, amounts and total as today; a check on the demo project proves this after every part of the work. These are all the places where something you already have will look different:
+
+- Numbers and dates are written one way for everyone. No amount changes.
+- Tender paper: the lines are printed as net quantity × all-in rate. In the demo, line 1.1 reads 217.80 × 41,195 = 8,762,530 today and will read 198.00 × 44,255 = 8,762,490. The tender price itself does not change. There is one more click before the download, and the breakdown is off unless you turn it on.
+- Excel bill: the row "GRAND TOTAL" is renamed "Direct cost (materials + labour)" and new rows run down to "Tender price", so rows move. No amount changes.
+- WhatsApp bill message: it no longer includes the direct cost line.
+- Project header: the per-m² figure becomes "Tender price / m²" (the demo: 350,663, with "direct 297,929" under it). Today it shows 297,929 as "Cost / m²".
+- Cash book: totals add the rounded rows, so a total can move by less than one dinar (the demo: 44,219,996 becomes 44,219,995).
+- Company total in one currency: the accountant's figure becomes the same as yours.
+- Suppliers: a payment already made in dinars against a dollar invoice now settles that invoice at the rate saved with it.
+- Payroll: past paid weeks whose attendance was changed afterwards show "Not paid yet". Nothing is paid by itself.
+- Over / under budget and its alert disappear while floors or apartments are repeated.
+- Schedule header: a project 5 to 15 points behind plan, with no late trade, changes from amber "Behind plan" to green "On plan". The rule for "late" stays more than 15 points.
+- Home: people without the permission stop seeing the money tiles.
+- Plans that 3.2 damaged (rooms merged, doors or windows lost): put right when the plan is opened in Edit, with a message naming what changed. Undo works until the walls are next changed. See question 3.
+- Wall lengths: none changes in an existing project unless the manager switches it. The "From plan" line now names its rule.
+
+## Choices I made for you tell me if any is wrong
+
+- Who may show the client the breakdown: the people who may edit the bill (owner, project manager, engineering manager). It is asked for every document and is never remembered.
+- The Excel bill stays an internal paper, clearly marked. A client version comes in 3.3.
+- The WhatsApp bill message loses its direct cost line, because that message can go to a client.
+- One way of writing numbers in all four languages (273,152,287), Turkish included.
+- Home never shows a person more money than the projects themselves show them. A tile with nothing to show is not drawn.
+- "Late" keeps today's rule: more than 15 points behind plan.
+- Room types: wrongly typed rooms are only marked. The app never changes a priced room by itself.
+- A full phone: the app deletes its offline reading copies, with a message, to keep unsent entries.
+- A team project you can no longer open: the app offers to remove it only when the server clearly says your access was taken away. In every other case it says "No connection" and keeps the project.
+- New projects, plans never opened in Edit: they stay on inside faces and say so, until Edit is pressed (see line 43). I did not let the app convert them silently, because the bill would then rest on a conversion nobody has looked at.
+- Guides: a short "What changed in 3.2.1" sheet in English, Arabic and Kurdish, and corrections where a guide names a button that no longer exists. All guide pictures are retaken in 3.3, when the look changes anyway.
+
+## What is not in 3.2.1
+
+The new look (Model Space) and the styles; the engine work (fast saving, two people in one project, data split by permission); the Revit import rework; the other 75 lines of the list. These are 3.3 and 3.4. Your Revit file is not needed for 3.2.1; I will remind you when the 3.3 Revit work is designed. One small fault found while reading also waits for 3.3: an imported wage payment dated on a Saturday shows that whole week as paid.
+What I cannot prove on my test copy, because it depends on the real server: how the server answers when a team invite link has been reset (line 3), and whether the published page already blocks one kind of attack (line 32). Both fixes are chosen to be safe either way.
+
+## Four questions for you
+
+- All 30 in 3.2.1, or a smaller first batch?
+- All 30 together Recommended. One round of testing and one publish. It is the largest piece of work, so it reaches you later than a smaller batch would.
+- Everything except the plan first (parts A, B and C: 23 fixes), then the 7 plan fixes as 3.2.2. Until then the plan can still merge rooms and drop doors and windows; two rounds of testing and publishing.
+- Only the small ones first, the medium ones as 3.2.2. The biggest dangers are medium (typed sizes dropped, entries thrown away, the tender showing profit, plan damage), so they would come second.
+
+- Tender paper. Once every line multiplies, the lines add up a few dinars away from the tender price (the demo: 273,152,331 against 273,152,287).
+- One small "Rounding" row Recommended. The paper ends on exactly the tender price the app, Home and the certificates show. The client sees an unusual small row (about −44 dinars in the demo).
+- No Rounding row; the paper ends on the sum of its own lines. One project then has two tender prices: 273,152,331 on the paper, 273,152,287 in the app and on certificates.
+- Keep today's amounts and print a rounded rate with the note "rates are rounded". On a calculator most lines are still a few dinars off, so the fault is only made smaller.
+
+- Plans and copies that 3.2 already damaged.
+- Repair with a message Recommended. When the plan is opened in Edit, rooms get their own space and true sizes back and lost doors and windows return. That project's bill changes at that moment, to the right numbers, without asking first. Undo works until the walls are next changed.
+- Mark and ask: the app only marks the plan and shows a "Repair" button. Wrong sizes stay in the bill until someone presses it; more to build and translate.
+- Leave them: only new damage is stopped. Wrong sizes already saved stay until someone redraws or retypes them.
+
+- Kurdish month and day names: are these spelled as you want them? (The other way is numbers only for Kurdish dates, 3/12/2026.)
+کانوونی دووەم، شوبات، ئازار، نیسان، ئایار، حوزەیران، تەممووز، ئاب، ئەیلوول، تشرینی یەکەم، تشرینی دووەم، کانوونی یەکەم
+یەکشەممە، دووشەممە، سێشەممە، چوارشەممە، پێنجشەممە، هەینی، شەممە
+
+## Room names to read when you have a moment not urgent, for line 16
+
+"Detect from name" will look for these words inside a room's name to choose its type. A wrong or missing word means a room gets the wrong type without anyone noticing, so please tell me any word that is wrong, or one your people use that is missing. A word that only means "hall" (صالة, هۆڵ, salon) gives a living room, unless the name also has a dining word: صالة طعام is a dining room. (The English and Turkish words are in the full document.)
+Type | Arabic | Kurdish | 
+
+Bathroom / WC | حمام، حمّام، مرحاض، تواليت، دورة مياه، مغاسل | حەمام، گەرماو، تەوالێت، ئاودەست | 
+
+Kitchen | مطبخ | چێشتخانە، مەتبەخ، موتبەخ | 
+
+Staircase | درج، سلم، سلّم | پەیژە، پلیکانە، قادرمە | 
+
+Balcony | شرفة، بلكون، بالكون، تراس | باڵکۆن، بەلەکۆن، هەیوان | 
+
+Corridor / lobby | ممر، مدخل، ردهة، لوبي | ڕاڕەو، راڕەو، دەروازە، هۆڵی چوونەژوور | 
+
+Store / laundry | مخزن، غسيل | كوگا، کۆگا، عەمبار، جلشۆر | 
+
+Living room | صالة، معيشة، استقبال، جلوس، مجلس، ديوان | هۆڵ، ژووری دانیشتن، دیوەخان، میوانخانە | 
+
+Dining room | طعام، سفرة | نانخواردن، ژووری نان | 
+
+Office | مكتب، دراسة، مكتبة | نووسینگە، ئۆفیس، ژووری کار | 
+
+Bedroom | غرفة نوم، نوم، غرفة الضيوف | ژووری نوستن، نوستن، ژووری خەو، خەوتن | 
+
+The full design, with the cause, the exact fix, the proving test and the risk of each of the 30, is a separate technical document (about 1,650 lines). Ask and I will send it.
+

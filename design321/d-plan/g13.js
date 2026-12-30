@@ -1,0 +1,10 @@
+const W=require('../../boq/walls_core.js'); const fs=require('fs'); const f2=v=>Math.round(v*100)/100;
+function centre(walls,rooms){ const kinds=W.wcKinds(walls,rooms), t={outside:0,inside:0,party:0,all:0}; const lines=new Set(walls.filter(w=>w.c).map(w=>w.id));
+  const g=W.wcGraph(walls), faces=W.wcFaces(walls), side=new Map(); faces.forEach((f,fi)=>f.edges.forEach(e=>side.set(e.wall+"|"+e.s0.toFixed(6)+"|"+e.s1.toFixed(6)+"|"+e.side,fi)));
+  g.edges.forEach(e=>{ if(lines.has(e.wall)) return; const a=side.has(e.wall+"|"+e.s0.toFixed(6)+"|"+e.s1.toFixed(6)+"|1"), b=side.has(e.wall+"|"+e.s0.toFixed(6)+"|"+e.s1.toFixed(6)+"|-1"); const k=a&&b?'inside':'outside'; t[k]+=e.s1-e.s0; t.all+=e.s1-e.s0; });
+  walls.filter(w=>w.nb&&!w.c).forEach(w=>{ const L=Math.hypot(w.b[0]-w.a[0],w.b[1]-w.a[1]); t.inside+=L; t.all+=L; }); return t; }
+function walk(o,out,depth){ if(!o||typeof o!=='object'||depth>8) return; if(o.plan&&Array.isArray(o.plan.wl)) out.push(o); for(const k in o){ const v=o[k]; if(typeof v==='string'&&v.length>50&&v.includes('"wl"')){ try{ walk(JSON.parse(v),out,depth+1);}catch(e){} } else if(v&&typeof v==='object') walk(v,out,depth+1); } }
+for(const f of fs.readdirSync('../../guide/state').filter(x=>x.endsWith('.json'))){ let d; try{ d=JSON.parse(fs.readFileSync('../../guide/state/'+f,'utf8')); }catch(e){ continue; } const out=[]; walk(d,out,0); if(!out.length) continue;
+  const seen=new Set(); out.forEach(o=>{ const key=JSON.stringify(o.plan.wl).length+':'+(o.name||''); if(seen.has(key)) return; seen.add(key); const ws=o.plan.wl; const c=W.wcTotals(ws,W.wcKinds(ws,[])), ce=centre(ws,[]);
+    console.log(f,'|',o.name||'?','| walls',ws.filter(w=>!w.c).length,'| inside faces: all',f2(c.all),'(out',f2(c.outside),'in',f2(c.inside)+')','| centre lines: all',f2(ce.all),'(out',f2(ce.outside),'in',f2(ce.inside)+')','| +'+f2(ce.all-c.all)+' m = +'+f2((ce.all/c.all-1)*100)+'%'); }); }
+const box=[['s',[0,0],[6,0]],['e',[6,0],[6,4]],['n',[6,4],[0,4]],['w',[0,4],[0,0]]].map(([id,a,b])=>({id,a,b,t:0.2})); console.log('6x4 box: clear',W.wcTotals(box,W.wcKinds(box,[])).all,'centre',centre(box,[]).all);

@@ -1,0 +1,156 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>B.A.B.Y Engineering Guides</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Layout: one blueprint-blue band, then two document cards side by side that stack on phones */
+:root {
+  --bg: #EDF0F3; --surface: #FFFFFF; --ink: #14202C; --muted: #5A6878; --line: #D3DAE2;
+  --accent: #0B5CAD; --accent-ink: #FFFFFF; --mark: #E8590C; --ok: #1F7A4D;
+  --f-display: "Space Grotesk", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E141A; --surface: #161F28; --ink: #E4EBF2; --muted: #93A2B1; --line: #2A3846;
+  --accent: #5EA3EE; --accent-ink: #08121C; --mark: #F08A4B; --ok: #4CC38A; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E141A; --surface: #161F28; --ink: #E4EBF2; --muted: #93A2B1; --line: #2A3846;
+  --accent: #5EA3EE; --accent-ink: #08121C; --mark: #F08A4B; --ok: #4CC38A; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.55; }
+.band { background: #0B5CAD; color: #fff; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 2.4rem);
+  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px); background-size: 28px 28px; }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.band .wrap { padding-block: 0 2.2rem; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #F2A900; }
+h1 { font-family: var(--f-display); font-size: clamp(28px, 6vw, 44px); line-height: 1.05; margin: .35rem 0 .6rem; text-wrap: balance; }
+.band p { margin: 0; max-width: 60ch; color: #DCE8F6; }
+main.wrap { padding-block: 1.8rem 2.5rem; display: grid; gap: 1.2rem; }
+.docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.2rem; }
+.doc[dir=rtl] { font-family: "Noto Sans Arabic", var(--f-body); }
+.doc[dir=rtl] h2 { font-family: "Noto Sans Arabic", var(--f-display); }
+.doc[dir=rtl] .tag { letter-spacing: 0; text-transform: none; }
+.doc[dir=rtl] ul { padding-left: 0; padding-right: 1.1rem; }
+.doc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.doc img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
+.body { padding: 1.1rem 1.2rem 1.3rem; display: grid; gap: .7rem; align-content: start; }
+.tag { justify-self: start; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: .2rem .6rem; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.tag.private { color: var(--mark); border-color: var(--mark); }
+h2 { font-family: var(--f-display); font-size: 22px; margin: 0; }
+.meta { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+ul { margin: 0; padding-left: 1.1rem; color: var(--ink); } li { margin: .15rem 0; }
+button { font: 600 15px var(--f-body); background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 9px; padding: .8rem 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .5rem; margin-top: .3rem; }
+button.second { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+button:hover { filter: brightness(1.08); } button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+button[disabled] { opacity: .6; cursor: progress; }
+.status { min-height: 1.3em; font-size: 13px; color: var(--muted); }
+.status.ok { color: var(--ok); }
+.note { color: var(--muted); font-size: 13px; }
+.open-app { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.2rem; background: #fff; color: #0B5CAD; font: 600 15px var(--f-body); text-decoration: none; padding: .75rem 1.1rem; border-radius: 9px; }
+.open-app:hover { background: #F2F6FB; } .open-app:focus-visible { outline: 3px solid #F2A900; outline-offset: 2px; }
+.open-app svg { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: no-preference) { button { transition: filter .15s; } }
+</style>
+
+<header class="band"><div class="wrap">
+  <div class="eyebrow">Version 3.2.2 · December 2026 · English · <bdi lang="ar">العربية</bdi> · <bdi lang="ckb">کوردی</bdi></div>
+  <h1>B.A.B.Y Engineering guides</h1>
+  <p>The step-by-step user guide in English, Arabic and Kurdish (Sorani), for the construction takeoff, site and accounts app. Download a PDF to read it, print it or send it on WhatsApp.</p>
+  <a class="open-app" href="https://claude.ai/artifact/LdQ6JzTF1SZ7ACy39EHCrY" target="_blank" rel="noopener">Open the app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</div></header>
+
+<main class="wrap">
+  <div class="docs">
+    <article class="doc">
+      <img src="user.jpg" alt="Cost and progress screen of the example project">
+      <div class="body">
+        <span class="tag">For your whole team</span>
+        <h2>User guide · English</h2>
+        <div class="meta">81 pages · PDF · 15.1 MB</div>
+        <ul>
+          <li><b>New in 3.2.2:</b> repairs only, no new screens: work without signal is kept and sent in order, the first payment certificate fixes the contract, part payments, debts paid in the other currency, workers who left, concrete chosen for each job</li>
+          <li><b>New in 3.2:</b> the plan is walls, like in Revit: move a wall and the rooms on both sides follow, draw walls, doors and windows on walls, 3D from the walls, and Import from Revit (IFC)</li>
+          <li><b>New in 3.1:</b> Plan and 3D: arrange the rooms like in Revit, halls from the space between rooms, each wall counted once, the building in 3D</li>
+          <li><b>New in 3.0:</b> materials from request to payment: the engineer's request, approval, buying, the store, invoices and paying suppliers</li>
+          <li>What the app covers and who sees what</li>
+          <li>Step by step for each job: project manager, accountant, buyer, engineers, storekeeper, quality, safety, client</li>
+          <li>Weak internet, privacy, questions and contract words</li>
+        </ul>
+        <button id="dl-user" data-file="BABY-Engineering-User-Guide.pdf">Download user guide</button>
+        <div class="status" id="st-user" role="status"></div>
+        <button class="second" id="dl-user-new" data-file="BABY-Engineering-What-Changed-3.2.2.pdf">What changed in 3.2.2 (2 pages)</button>
+        <div class="status" id="st-user-new" role="status"></div>
+      </div>
+    </article>
+
+    <article class="doc" dir="rtl" lang="ar">
+      <img src="ar.jpg" alt="شاشة الكلف والتقدم في المشروع المثال، باللغة العربية">
+      <div class="body">
+        <span class="tag">لكل فريق العمل</span>
+        <h2>دليل المستخدم · العربية</h2>
+        <div class="meta">80 صفحة · PDF · 14.9 MB</div>
+        <ul>
+          <li><b>جديد في 3.2.2:</b> إصلاحات فقط بلا شاشات جديدة: العمل دون إشارة يُحفظ ويُرسل بالترتيب، وشهادة الدفع الأولى تثبّت العقد، والدفعات الجزئية، والديون المدفوعة بالعملة الأخرى، والعمال الذين تركوا العمل، والخرسانة تُختار لكل عمل</li>
+          <li><b>جديد في 3.2:</b> المخطط مكوَّن من جدران كما في Revit: حرِّك جداراً فتتغير الغرف على جانبيه، ارسم الجدران، الأبواب والنوافذ على الجدران، العرض ثلاثي الأبعاد من الجدران، والاستيراد من Revit (IFC)</li>
+          <li><b>جديد في 3.1:</b> المخطط والعرض ثلاثي الأبعاد: رتّب الغرف كما في Revit، وصالات من المساحة بين الغرف، وكل جدار يُحسب مرة واحدة، والبناية بثلاثة أبعاد</li>
+          <li><b>جديد في 3.0:</b> المواد من الطلب إلى الدفع: طلب المهندس، الموافقة، الشراء، المخزن، الفواتير والدفع للموردين</li>
+          <li>ما يغطيه التطبيق ومن يرى ماذا</li>
+          <li>خطوة بخطوة لكل وظيفة: مدير المشروع، المحاسب، المشتريات، المهندسون، أمين المخزن، الجودة، السلامة، العميل</li>
+          <li>الإنترنت الضعيف، الخصوصية، الأسئلة ومصطلحات العقود</li>
+        </ul>
+        <button id="dl-ar" data-file="BABY-Engineering-User-Guide-Arabic.pdf">تنزيل الدليل بالعربية</button>
+        <div class="status" id="st-ar" role="status"></div>
+        <button class="second" id="dl-ar-new" data-file="BABY-Engineering-What-Changed-3.2.2-Arabic.pdf">ما الذي تغيّر في 3.2.2 (صفحتان)</button>
+        <div class="status" id="st-ar-new" role="status"></div>
+      </div>
+    </article>
+    <article class="doc" dir="rtl" lang="ckb">
+      <img src="ckb.jpg" alt="شاشەی تێچوو و پێشکەوتنی پرۆژە نموونەکە، بە کوردی">
+      <div class="body">
+        <span class="tag">بۆ هەموو تیمەکەت</span>
+        <h2>ڕێبەری بەکارهێنەر · کوردی</h2>
+        <div class="meta">81 پەڕە · PDF · 15.4 MB</div>
+        <ul>
+          <li><b>نوێ لە 3.2.2:</b> تەنها چاککردنەوە، بێ شاشەی نوێ: کاری بەبێ هێڵ دەپارێزرێت و بە ڕیزبەندی دەنێردرێت، یەکەم بڕوانامەی پارەدان گرێبەستەکە جێگیر دەکات، پارەدانی بەشی، قەرزی دراو بە دراوی تر، ئەو کرێکارانەی ڕۆیشتوون، و هەڵبژاردنی کۆنکریت بۆ هەر کارێک</li>
+          <li><b>نوێ لە 3.2:</b> نەخشەکە لە دیوار دروست دەبێت وەک Revit: دیوارێک بجوولێنە و ژوورەکانی هەردوو لا دەگۆڕێن، دیوار بکێشە، دەرگا و پەنجەرە لەسەر دیوارەکان، سێ ڕەهەندی لە دیوارەکانەوە، و هێنان لە Revit (IFC)</li>
+          <li><b>نوێ لە 3.1:</b> نەخشە و سێ ڕەهەندی: ژوورەکان وەک Revit ڕێک بخە، هۆڵ لە بۆشایی نێوان ژوورەکان، هەر دیوارێک یەک جار هەژمار دەکرێت، باڵەخانەکە بە سێ ڕەهەند</li>
+          <li><b>نوێ لە 3.0:</b> کەرەستە لە داواکارییەوە تا پارەدان: داواکاری ئەندازیار، پەسەندکردن، کڕین، کۆگا، فاتوورەکان و پارەدان بە دابینکەران</li>
+          <li>ئەپەکە چی دەگرێتەوە و کێ چی دەبینێت</li>
+          <li>هەنگاو بە هەنگاو بۆ هەر کارێک: بەڕێوەبەری پرۆژە، ژمێریار، کڕیار، ئەندازیاران، کۆگاوان، جۆری، سەلامەتی، کڕیار</li>
+          <li>ئینتەرنێتی لاواز، تایبەتمەندی، پرسیار و وشەکانی گرێبەست</li>
+        </ul>
+        <button id="dl-ckb" data-file="BABY-Engineering-User-Guide-Kurdish.pdf">داگرتنی ڕێبەر بە کوردی</button>
+        <div class="status" id="st-ckb" role="status"></div>
+        <button class="second" id="dl-ckb-new" data-file="BABY-Engineering-What-Changed-3.2.2-Kurdish.pdf">چی گۆڕا لە 3.2.2 (2 لاپەڕە)</button>
+        <div class="status" id="st-ckb-new" role="status"></div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<script>
+(async function () {
+  const btns = [["dl-user", "st-user"], ["dl-ar", "st-ar"], ["dl-ckb", "st-ckb"], ["dl-user-new", "st-user-new"], ["dl-ar-new", "st-ar-new"], ["dl-ckb-new", "st-ckb-new"]];
+  let dl = null;
+  try { dl = await (window.claude && window.claude.use ? window.claude.use("downloads") : null); } catch (e) { dl = null; }
+  for (const [b, s] of btns) {
+    const btn = document.getElementById(b), st = document.getElementById(s);
+    const lg = btn.closest("article").lang || "en";
+    const ML = { en: ["Downloads are not available in this view. Open this page in claude.ai.", "Preparing the file…", "Saved.", "Download cancelled.", "Another download is open. Try again in a moment.", "The download did not work. Try again."],
+      ar: ["التنزيل غير متاح هنا. افتح هذه الصفحة في claude.ai.", "جارٍ تجهيز الملف…", "تم الحفظ.", "أُلغي التنزيل.", "هناك تنزيل آخر مفتوح. حاول بعد لحظة.", "لم ينجح التنزيل. حاول مرة أخرى."],
+      ckb: ["داگرتن لێرە بەردەست نییە. ئەم پەڕەیە لە claude.ai بکەرەوە.", "فایلەکە ئامادە دەکرێت…", "پاشەکەوت کرا.", "داگرتن هەڵوەشێنرایەوە.", "داگرتنێکی تر کراوەیە. دوای کەمێک هەوڵ بدەرەوە.", "داگرتن سەرکەوتوو نەبوو. دووبارە هەوڵ بدەرەوە."] }; const M = ML[lg] || ML.en;
+    if (!dl) { btn.disabled = true; st.textContent = M[0]; continue; }
+    btn.addEventListener("click", async () => {
+      const name = btn.dataset.file; btn.disabled = true; st.className = "status"; st.textContent = M[1];
+      try {
+        const r = await fetch(name); if (!r.ok) throw { message: "The file could not be loaded." };
+        const data = await r.blob();
+        await dl.save({ filename: name, data });
+        st.className = "status ok"; st.textContent = M[2];
+      } catch (e) {
+        st.textContent = e && e.code === "declined" ? M[3] : e && e.code === "rate_limited" ? M[4] : M[5];
+      } finally { btn.disabled = false; }
+    });
+  }
+})();
+</script>
+</body></html>

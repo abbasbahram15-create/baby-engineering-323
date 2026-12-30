@@ -1,0 +1,17 @@
+const {chromium}=require('playwright'); const fs=require('fs');
+let mock=fs.readFileSync('test5.js','utf8').match(/const mock=([\s\S]*?);\n\(async/)[1];
+mock=eval(mock).replace("name==='downloads'?","name==='assets'?{upload:async b=>({id:'a'+Math.random().toString(36).slice(2,8),url:'data:image/gif;base64,R0lGODlhAQABAAAAACw=',sizeBytes:b.size})}:name==='sample'?{limits:async()=>({}),json:async()=>({score:62,summary:'Bathroom has no waterproofing.',issues:[{severity:'high',where:'Bath',problem:'No waterproofing',fix:'Add liquid waterproofing'},{severity:'low',where:'Project',problem:'No contingency',fix:'Add 5%'}]})}:name==='downloads'?");
+(async()=>{ const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1300,height:900}}); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+ await p.route(/^https?:\/\/(?!127)/,r=>{ if(/xlsx/.test(r.request().url())) return r.fulfill({path:'xlsx.full.min.js',contentType:'text/javascript'}); r.abort(); });
+ await p.addInitScript(mock); await p.goto('http://127.0.0.1:8765/page.html'); await p.waitForTimeout(800);
+ await p.fill('#suName','Bawar Ahmed'); await p.fill('#suUser','bawar.eng'); await p.fill('#suAge','29'); await p.check('#suTerms'); await p.click('button[type=submit]'); await p.waitForTimeout(1000);
+ await p.click('[data-act=newProject]'); await p.fill('#npName','Import'); await p.click('.modal [data-ok]'); await p.waitForTimeout(700);
+ await p.click('.tab:has-text("Bill of quantities")'); await p.waitForTimeout(300);
+ await p.setInputFiles('input[data-chg=xlsImport]','client.xlsx'); await p.waitForTimeout(600);
+ console.log('preview:', (await p.textContent('#xsPrev')).replace(/\s+/g,' ').slice(0,200));
+ await p.click('.modal [data-ok]'); await p.waitForTimeout(1200);
+ console.log('bill:', (await p.locator('table.bill tbody tr').allTextContents()).map(t=>t.replace(/\s+/g,' ')).join(' | '));
+ await p.click('.tab:has-text("Schedule")'); await p.waitForTimeout(500); const pc=p.locator('input[data-chg=sched][data-k=pct]').first(); await pc.fill('50'); await pc.press('Tab'); await p.waitForTimeout(400);
+ console.log('status:', (await p.textContent('.status-hero .ring b')));
+ await p.screenshot({path:'s9_sched.png',fullPage:true});
+ console.log('errors',errs); await b.close(); })();

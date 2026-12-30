@@ -1,0 +1,134 @@
+A simple joined waw | table living: rows 142, failed 0
+A simple joined waw | table bedroom: rows 142, failed 0
+A simple joined waw | table split: rows 142, failed 0
+A simple joined waw | second check (living): ok 208 of 215 :: Bathroom lobby -> bathroom (want corridor) ; WC lobby -> bathroom (want corridor) ; Guest parking -> living (want other) ; Cook's room -> kitchen (want other) ; Su deposu -> store (want other) ; ردهة المرضى -> corridor (want other) ; هۆڵی وەرزش -> living (want other)
+A | probes (designed -> this variant; guest answer living):
+    غرفة نوم وحمام                bathroom -> bedroom   *
+    هول ومطبخ                     kitchen  -> living   *
+    هۆڵی وەرزش                    other    -> living   *
+    صالة وطنية                    living   -> living
+    قاعة وهول                     other    -> other
+    هول وسطي                      living   -> living
+    غرفة وسطى                     other    -> other
+    مخزن وقود                     store    -> store
+    هۆڵی وانە                     living   -> living
+A2 careful joined waw | table living: rows 142, failed 0
+A2 careful joined waw | table bedroom: rows 142, failed 0
+A2 careful joined waw | table split: rows 142, failed 0
+A2 careful joined waw | second check (living): ok 209 of 215 :: Bathroom lobby -> bathroom (want corridor) ; WC lobby -> bathroom (want corridor) ; Guest parking -> living (want other) ; Cook's room -> kitchen (want other) ; Su deposu -> store (want other) ; ردهة المرضى -> corridor (want other)
+A2 | probes (designed -> this variant; guest answer living):
+    غرفة نوم وحمام                bathroom -> bedroom   *
+    غرفة نوم وحمام داخلي          bathroom -> bedroom   *
+    هول ومطبخ                     kitchen  -> living   *
+    صالة ومطبخ                    kitchen  -> living   *
+    مكتب ومخزن                    store    -> office   *
+    غرفة نوم وبلكونة              balcony  -> bedroom   *
+    هول وممر                      corridor -> living   *
+    طعام ومعيشة                   living   -> dining   *
+    هۆڵ وچێشتخانە                 kitchen  -> living   *
+    هۆڵی وەرزش                    other    -> other
+    هول وسطي                      living   -> living
+    مخزن وقود                     store    -> store
+    مطبخ ومخزن                    store    -> kitchen   *
+    حمام ومرافق                   bathroom -> bathroom
+    غرفة والحمام                  bathroom -> bathroom
+B whole-word slm | table living: rows 142, failed 0
+B whole-word slm | table bedroom: rows 142, failed 0
+B whole-word slm | table split: rows 142, failed 0
+B whole-word slm | second check (living): ok 209 of 215 :: Bathroom lobby -> bathroom (want corridor) ; WC lobby -> bathroom (want corridor) ; Guest parking -> living (want other) ; Cook's room -> kitchen (want other) ; Su deposu -> store (want other) ; ردهة المرضى -> corridor (want other)
+B | probes (designed -> this variant; guest answer living):
+    شقة سلمان                     stair    -> other   *
+    غرفة سلمى                     stair    -> other   *
+    محل ابو سلمان                 stair    -> other   *
+    غرفة مسلم                     stair    -> other   *
+    السلم                         stair    -> stair
+    سلم 2                         stair    -> stair
+    سلم٢                          stair    -> stair
+    بيت السلم                     stair    -> stair
+    سلم الطوارئ                   stair    -> stair
+    مخزن تحت السلم                store    -> store
+    السلالم                       stair    -> stair
+    سلالم                         stair    -> stair
+    الدرج                         stair    -> stair
+    درج الطوارئ                   stair    -> stair
+    مدرج                          stair    -> other   *
+    الادراج                       other    -> stair   *
+    بيت الدرج                     stair    -> stair
+C whole-word nwm | table living: rows 142, failed 0
+C whole-word nwm | table bedroom: rows 142, failed 0
+C whole-word nwm | table split: rows 142, failed 0
+C whole-word nwm | second check (living): ok 209 of 215 :: Bathroom lobby -> bathroom (want corridor) ; WC lobby -> bathroom (want corridor) ; Guest parking -> living (want other) ; Cook's room -> kitchen (want other) ; Su deposu -> store (want other) ; ردهة المرضى -> corridor (want other)
+C | probes (designed -> this variant; guest answer living):
+    نۆمی دووەم                    bedroom  -> other   *
+    پارکینگی نۆمی یەکەم           bedroom  -> other   *
+    ژووری مۆلیدە نۆمی ژێرزەمین    bedroom  -> other   *
+    غرفة نوم                      bedroom  -> bedroom
+    غرفة النوم                    bedroom  -> bedroom
+    غرف النوم                     bedroom  -> bedroom
+    غرفة نوم2                     bedroom  -> bedroom
+    غرفة نوم رئيسية               bedroom  -> bedroom
+    غرفة نوم (1)                  bedroom  -> bedroom
+    غرفة للنوم                    bedroom  -> other   *
+    جناح النوم                    bedroom  -> bedroom
+    غرفةنوم                       bedroom  -> other   *
+D children words with a room word | table living: rows 142, failed 0
+D children words with a room word | table bedroom: rows 142, failed 0
+D children words with a room word | table split: rows 142, failed 0
+D children words with a room word | second check (living): ok 209 of 215 :: Bathroom lobby -> bathroom (want corridor) ; WC lobby -> bathroom (want corridor) ; Guest parking -> living (want other) ; Cook's room -> kitchen (want other) ; Su deposu -> store (want other) ; ردهة المرضى -> corridor (want other)
+D | probes (designed -> this variant; guest answer living):
+    عيادة الاطفال                 bedroom  -> other   *
+    رياض الاطفال                  bedroom  -> other   *
+    روضة الاطفال                  bedroom  -> other   *
+    العاب الاطفال                 bedroom  -> other   *
+    مسبح الاطفال                  bedroom  -> other   *
+    غرفة الاطفال                  bedroom  -> bedroom
+    غرفة أطفال 2                  bedroom  -> bedroom
+    غرف الاطفال                   bedroom  -> bedroom
+    اطفال                         bedroom  -> bedroom
+    الاطفال 1                     bedroom  -> bedroom
+    غرفة نوم اطفال                bedroom  -> bedroom
+    پزیشکی منداڵان                bedroom  -> other   *
+    باخچەی منداڵان                bedroom  -> other   *
+    یاریگای منداڵان               bedroom  -> other   *
+    ژووری منداڵان                 bedroom  -> bedroom
+    ژووری منداڵ ٢                 bedroom  -> bedroom
+    منداڵان                       bedroom  -> bedroom
+    Kids play area                bedroom  -> other   *
+    Kidney dialysis               bedroom  -> other   *
+    Kids room                     bedroom  -> bedroom
+    Kids                          bedroom  -> bedroom
+    Kids 2                        bedroom  -> bedroom
+    Kid's room                    bedroom  -> bedroom
+    Children's room               bedroom  -> bedroom
+    Childrens room                bedroom  -> bedroom
+    Child room                    bedroom  -> bedroom
+    Baby room                     bedroom  -> bedroom
+    Baby changing room            bedroom  -> other   *
+    Kids pool                     bedroom  -> other   *
+    Childcare                     bedroom  -> other   *
+    Children's play area          bedroom  -> other   *
+    Nursery class                 bedroom  -> bedroom
+    Kids bedroom                  bedroom  -> bedroom
+    Master control room           bedroom  -> bedroom
+E all together | table living: rows 142, failed 0
+E all together | table bedroom: rows 142, failed 0
+E all together | table split: rows 142, failed 0
+E all together | second check (living): ok 209 of 215 :: Bathroom lobby -> bathroom (want corridor) ; WC lobby -> bathroom (want corridor) ; Guest parking -> living (want other) ; Cook's room -> kitchen (want other) ; Su deposu -> store (want other) ; ردهة المرضى -> corridor (want other)
+designed rule | my 215 new names: right 113, wrong type 26, no type 76
+first trial | my 215 new names: right 140, wrong type 11, no type 64
+E all together | my 215 new names: right 144, wrong type 7, no type 64 :: still wrong: صالون حلاقة -> living ; پۆلی خوێندن -> office ; ساڵۆنی ئارایشت -> living ; Güzellik salonu -> living ; Antrenman salonu -> living ; Beauty salon -> living ; Retail store -> store
+E | probes (designed -> this variant; guest answer living):
+    ژووری نوستن لە گەڵ حەمام      bathroom -> bedroom   *
+    Bedroom w bath                bathroom -> bedroom   *
+    Bedroom w/ bath               bedroom  -> bedroom
+    ژووری مناڵان                  other    -> bedroom   *
+    غرفة نوم وحمام                bathroom -> bedroom   *
+    Room with bathroom            bathroom -> other   *
+    شقة سلمان                     stair    -> other   *
+    عيادة الاطفال                 bedroom  -> other   *
+    نۆمی دووەم                    bedroom  -> other   *
+    غرفة المشرفة                  balcony  -> other   *
+    صالة الصلاة                   living   -> other   *
+    هول                           living   -> living
+    Kitchen                       kitchen  -> kitchen
+    حمام                          bathroom -> bathroom

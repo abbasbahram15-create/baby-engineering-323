@@ -1,0 +1,201 @@
+== join: Arabic و written joined to the next word
+  غرفة نوم وحمام                 -> bathroom                   <- bathroom:حمام(?! ?سباح), bedroom:نوم
+  هول ومطبخ                      -> kitchen                    <- kitchen:مطبخ, hall:^هول
+  صالة ومطبخ                     -> kitchen                    <- kitchen:مطبخ, hall:صالة
+  مطبخ وهول                      -> kitchen                    <- kitchen:مطبخ
+  استقبال وطعام                  -> living                     <- living:استقبال, dining:طعام
+  طعام ومعيشة                    -> living                     <- living:معيشة, dining:طعام
+  غرفة نوم وبلكونة               -> balcony                    <- balcony:بلكون, bedroom:نوم
+  مكتب ومخزن                     -> store                      <- store:مخزن, office:مكتب
+  هول وممر                       -> corridor                   <- corridor:ممر(?!ض), hall:^هول
+  مطبخ ومخزن                     -> store                      <- kitchen:مطبخ, store:مخزن
+  حمام وغرفة نوم                 -> bathroom                   <- bathroom:حمام(?! ?سباح), bedroom:نوم
+== join: Arabic و with spaces
+  غرفة نوم و حمام                -> bedroom                    <- bathroom:حمام(?! ?سباح), bedroom:نوم
+  هول و مطبخ                     -> living                     <- kitchen:مطبخ, hall:^هول
+  طعام و معيشة                   -> dining                     <- living:معيشة, dining:طعام
+  مكتب و مخزن                    -> office                     <- store:مخزن, office:مكتب
+== join: first part has no known word
+  غرفة مع حمام                   -> bathroom                   <- bathroom:حمام(?! ?سباح)
+  غرفة 2 مع حمام                 -> bathroom                   <- bathroom:حمام(?! ?سباح)
+  محل مع حمام                    -> bathroom                   <- bathroom:حمام(?! ?سباح)
+  محل مع مخزن                    -> store                      <- store:مخزن
+  شقة مع مطبخ                    -> kitchen                    <- kitchen:مطبخ
+  غرفة مع بلكونة                 -> balcony                    <- balcony:بلكون
+  Room with bathroom             -> bathroom                   <- bathroom:bath
+  Room 3 + WC                    -> bathroom                   <- bathroom:wc
+  Shop with WC                   -> bathroom                   <- bathroom:wc
+  Shop with store                -> store                      <- store:stor(?!e?y)
+  Suite with kitchenette         -> kitchen                    <- kitchen:kit
+  Unit A with balcony            -> balcony                    <- balcony:balc
+  ژوور لەگەڵ حەمام               -> bathroom                   <- bathroom:حەمام
+  دوکان لەگەڵ کۆگا               -> store                      <- store:کۆگا
+  Oda + banyo                    -> bathroom                   <- bathroom:banyo
+  Dükkan ve depo                 -> store                      <- store:depo
+  Block A / Bathroom             -> bathroom                   <- bathroom:bath
+  Flat 2 / Kitchen               -> kitchen                    <- kitchen:kit
+== join: other ways to join
+  غرفة نوم بحمام                 -> bathroom                   <- bathroom:حمام(?! ?سباح), bedroom:نوم
+  غرفة نوم - حمام                -> bathroom                   <- bathroom:حمام(?! ?سباح), bedroom:نوم
+  غرفة نوم، حمام                 -> bathroom                   <- bathroom:حمام(?! ?سباح), bedroom:نوم
+  غرفة نوم (حمام داخلي)          -> bathroom                   <- bathroom:حمام(?! ?سباح), bedroom:نوم
+  هول - مطبخ                     -> kitchen                    <- kitchen:مطبخ, hall:^هول
+  ژووری نوستن لە گەڵ حەمام       -> bathroom                   <- bathroom:حەمام, bedroom:نوستن
+  ژووری نوستن له‌گه‌ڵ حەمام      -> bedroom                    <- bathroom:حەمام, bedroom:نوستن
+  ژووری نوستن لەگەل حەمام        -> bedroom                    <- bathroom:حەمام, bedroom:نوستن
+  ژووری نوستن بە حەمامەوە        -> bathroom                   <- bathroom:حەمام, bedroom:نوستن
+  هۆڵ وچێشتخانە                  -> kitchen                    <- kitchen:چێشتخانە, hall:^هول
+  Banyolu yatak odası            -> bathroom                   <- bathroom:banyo, bedroom:yatak
+  Ebeveyn banyolu yatak odası    -> bathroom                   <- bathroom:banyo, bedroom:yatak
+  Balkonlu oda                   -> balcony                    <- balcony:balkon
+  Mutfaklı salon                 -> kitchen                    <- kitchen:mutfak, hall:salon
+  Salon-Mutfak                   -> kitchen                    <- kitchen:mutfak, hall:salon
+  SALON - MUTFAK                 -> kitchen                    <- kitchen:mutfak, hall:salon
+  Yatak odası (banyolu)          -> bathroom                   <- bathroom:banyo, bedroom:yatak
+  Bedroom-Bathroom               -> bathroom                   <- bathroom:bath, bedroom:bed
+  Bed, bath                      -> bathroom                   <- bathroom:bath, bedroom:bed
+  Dining-Kitchen                 -> kitchen                    <- kitchen:kit, dining:dining
+  Living, kitchen                -> kitchen                    <- kitchen:kit, living:liv
+  Bedroom w bath                 -> bathroom                   <- bathroom:bath, bedroom:bed
+  Bedroom w/ bath                -> bedroom                    <- bathroom:bath, bedroom:bed
+== join: listed words and signs
+  ژووری نوستن و حەمام            -> bedroom                    <- bathroom:حەمام, bedroom:نوستن
+  هۆڵ و مەتبەخ                   -> living                     <- kitchen:مەتبەخ, hall:^هول
+  ژووری نوستن + حەمام            -> bedroom                    <- bathroom:حەمام, bedroom:نوستن
+  Yatak odası ve banyo           -> bedroom                    <- bathroom:banyo, bedroom:yatak
+  Yatak odası ile banyo          -> bedroom                    <- bathroom:banyo, bedroom:yatak
+  Salon ve mutfak                -> living                     <- kitchen:mutfak, hall:salon
+  Banyo ile WC                   -> bathroom                   <- bathroom:wc, bathroom:banyo
+  Office with toilet             -> office                     <- bathroom:toilet, office:office
+  Bedroom AND bathroom           -> bedroom                    <- bathroom:bath, bedroom:bed
+  Bed&Bath                       -> bedroom                    <- bathroom:bath, bedroom:bed
+  Store and office               -> store                      <- store:stor(?!e?y), office:office
+  Hall and stairs                -> living                     <- stair:stair, hall:hall\b
+  Kitchen and store              -> kitchen                    <- kitchen:kit, store:stor(?!e?y)
+  Store and kitchen              -> store                      <- kitchen:kit, store:stor(?!e?y)
+  Kitchen with balcony           -> kitchen                    <- kitchen:kit, balcony:balc
+  W/C                            -> other                      <- (no word)
+  A/C room                       -> other                      <- (no word)
+  M&E room                       -> other                      <- (no word)
+  1/2 Bath                       -> bathroom                   <- bathroom:bath
+  Bedroom en-suite               -> bedroom                    <- bedroom:bed
+== paper: examples
+  Master bathroom                -> bathroom                   <- bathroom:bath, bedroom:master
+  Master bedroom with bathroom   -> bedroom                    <- bathroom:bath, bedroom:bed, bedroom:master
+  صالة طعام                      -> dining                     <- dining:طعام, hall:صالة
+  Kitchen                        -> kitchen                    <- kitchen:kit
+  Kitchenette                    -> kitchen                    <- kitchen:kit
+  Kit                            -> kitchen                    <- kitchen:kit
+== paper: hall with meeting / prayer / sport
+  Meeting hall                   -> other                      <- hall:hall\b, STOP:meeting
+  Prayer hall                    -> other                      <- hall:hall\b, STOP:prayer
+  Sports hall                    -> other                      <- hall:hall\b, STOP:sport, STOP:spor
+  صالة اجتماعات                  -> other                      <- hall:صالة, STOP:اجتماع
+  صالة الصلاة                    -> living                     <- hall:صالة
+  صالة رياضية                    -> other                      <- hall:صالة, STOP:رياض
+  هۆڵی کۆبوونەوە                 -> other                      <- hall:^هول, STOP:کۆبوونەوە
+  هۆڵی نوێژ                      -> other                      <- hall:^هول, STOP:نوێژ
+  هۆڵی وەرزش                     -> other                      <- hall:^هول, STOP:وەرزش
+  Toplantı salonu                -> other                      <- hall:salon, STOP:toplantı
+  Namaz salonu                   -> living                     <- hall:salon
+  İbadet salonu                  -> living                     <- hall:salon
+  Spor salonu                    -> other                      <- hall:salon, STOP:spor
+== paper: look-alike letters
+  معيشة                          -> living                     <- living:معيشة
+  معىشة                          -> living                     <- living:معيشة
+  معێشة                          -> living                     <- living:معيشة
+  معیشة                          -> living                     <- living:معيشة
+  چێشتخانە                       -> kitchen                    <- kitchen:چێشتخانە
+  چيشتخانە                       -> kitchen                    <- kitchen:چێشتخانە
+  چىشتخانە                       -> kitchen                    <- kitchen:چێشتخانە
+  مكتب                           -> office                     <- office:مكتب
+  مکتب                           -> office                     <- office:مكتب
+  كۆگا                           -> store                      <- store:کۆگا
+  صالة                           -> living                     <- hall:صالة
+  صالە                           -> living                     <- hall:صالة
+  صاله                           -> living                     <- hall:صالة
+  حەمام                          -> bathroom                   <- bathroom:حەمام
+  حةمام                          -> bathroom                   <- bathroom:حەمام
+  حهمام                          -> bathroom                   <- bathroom:حەمام
+  غرفة أطفال                     -> bedroom                    <- bedroom:أطفال
+  غرفة إطفال                     -> bedroom                    <- bedroom:أطفال
+  غرفة آطفال                     -> bedroom                    <- bedroom:أطفال
+  غرفة اطفال                     -> bedroom                    <- bedroom:أطفال
+  کۆگا                           -> store                      <- store:کۆگا
+  کوگا                           -> store                      <- store:کۆگا
+  هۆڵ                            -> living                     <- hall:^هول
+  هۆل                            -> living                     <- hall:^هول
+  ڕاڕەو                          -> corridor                   <- corridor:ڕاڕەو
+  رارەو                          -> corridor                   <- corridor:ڕاڕەو
+== paper: letters that are NOT treated the same
+  ھۆڵ                            -> other                      <- (no word)
+  ھەیوان                         -> other                      <- (no word)
+  ژووری نووستن                   -> other                      <- (no word)
+  نوسینگە                        -> other                      <- (no word)
+  هۆڵی کۆبونەوە                  -> living                     <- hall:^هول
+  حه مام                         -> other                      <- (no word)
+  ته والێت                       -> other                      <- (no word)
+  هه یوان                        -> other                      <- (no word)
+  ده ستشۆر                       -> other                      <- (no word)
+  صالة موتمرات                   -> living                     <- hall:صالة
+  گەرماو                         -> bathroom                   <- bathroom:گەرماو
+  گرماو                          -> other                      <- (no word)
+== paper: small rules
+  حمام سباحة                     -> other                      <- (no word)
+  حمام سباحه                     -> other                      <- (no word)
+  حمام السباحة                   -> bathroom                   <- bathroom:حمام(?! ?سباح)
+  حمامات السباحة                 -> bathroom                   <- bathroom:حمام(?! ?سباح)
+  ممرض                           -> other                      <- (no word)
+  غرفة الممرضين                  -> other                      <- (no word)
+  ممر                            -> corridor                   <- corridor:ممر(?!ض)
+  ژووری کارەبا                   -> other                      <- (no word)
+  ژووری کارەکەر                  -> bedroom                    <- bedroom:کارەکەر
+  ژووری کار                      -> office                     <- office:ژوو?ری کار(?!ە)
+  هەولێر                         -> other                      <- (no word)
+  هۆڵی هەولێر                    -> living                     <- hall:^هول
+  نانخواردن                      -> dining                     <- dining:خواردن
+  چوونە ژوور                     -> corridor                   <- corridor:چوونە ?ژوور
+  چوونەژوور                      -> corridor                   <- corridor:چوونە ?ژوور
+  Duş                            -> bathroom                   <- bathroom:duş\b
+  Duşakabin                      -> other                      <- (no word)
+  Hol                            -> corridor                   <- corridor:hol(?:ü)?\b
+  Holding                        -> other                      <- (no word)
+  Hall                           -> living                     <- hall:hall\b
+  Hallmark room                  -> other                      <- (no word)
+  WIC                            -> store                      <- store:wic\b
+  Wicket                         -> other                      <- (no word)
+  Work                           -> office                     <- office:work(?:room|space)?\b
+  Workshop                       -> other                      <- (no word)
+  Working area                   -> other                      <- (no word)
+  Works                          -> other                      <- (no word)
+  Storey                         -> other                      <- (no word)
+  Story                          -> other                      <- (no word)
+  Stores                         -> store                      <- store:stor(?!e?y)
+  Store 2                        -> store                      <- store:stor(?!e?y)
+== paper: six rare names
+  Bathroom lobby                 -> bathroom                   <- bathroom:bath, corridor:lobby
+  WC lobby                       -> bathroom                   <- bathroom:wc, corridor:lobby
+  Guest parking                  -> living/bedroom/bedroom     <- guest:guest
+  Cook's room                    -> kitchen                    <- kitchen:cook
+  Su deposu                      -> store                      <- store:depo
+  ردهة المرضى                    -> corridor                   <- corridor:ردهة
+== paper: guest
+  Guest WC                       -> bathroom                   <- bathroom:wc, guest:guest
+  Guest bedroom                  -> bedroom                    <- bedroom:bed, guest:guest
+  misafir odası                  -> living                     <- living:misafir odası, guest:misafir
+  Misafir odası                  -> living                     <- living:misafir odası, guest:misafir
+  MİSAFİR ODASI                  -> living                     <- living:misafir odası, guest:misafir
+  Misafir Odasi                  -> living                     <- living:misafir odası, guest:misafir
+  Misafir odalari                -> living/bedroom/living      <- guest:misafir
+  Guest room                     -> living/bedroom/bedroom     <- guest:guest
+  غرفة ضيوف                      -> living/bedroom/living      <- guest:ضيوف
+  ژووری میوان                    -> living/bedroom/living      <- guest:میوان
+  غرفة ضيوف A                    -> living/bedroom/bedroom     <- guest:ضيوف
+  ژووری میوان B2                 -> living/bedroom/bedroom     <- guest:میوان
+  Guest                          -> living/bedroom/bedroom     <- guest:guest
+== stop words with a hall word
+  stop words not stopped: 0
+== paper table against roomwords.json: differences 0
+paper join words (line 104): with, and, +, &, /, مع, و, لەگەڵ
+rule join words: with, and, ve, ile, مع, و, لەگەڵ and + & /
+paper mentions pair rows: false

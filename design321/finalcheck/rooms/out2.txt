@@ -1,0 +1,241 @@
+== bathroom-ar
+  مراحيض                       -> other                      <- (no word)
+  مراحيض الطلاب                -> other                      <- (no word)
+  المجموعة الصحية              -> other                      <- (no word)
+  مجاميع صحية                  -> other                      <- (no word)
+  الوحدة الصحية                -> other                      <- (no word)
+  مرافق شرقية                  -> other                      <- (no word)
+  مرافق غربي                   -> other                      <- (no word)
+  دوش                          -> other                      <- (no word)
+  تواليتات                     -> bathroom                   <- bathroom:تواليت
+  التواليت                     -> bathroom                   <- bathroom:تواليت
+  المرحاض                      -> bathroom                   <- bathroom:مرحاض
+  مغاسل الوضوء                 -> bathroom                   <- bathroom:مغاسل
+  محل الوضوء                   -> other                      <- (no word)
+  ميضأة                        -> other                      <- (no word)
+  حمام تركي                    -> bathroom                   <- bathroom:حمام(?! ?سباح)
+== bathroom-ku
+  تواڵێت                       -> bathroom                   <- bathroom:تواليت
+  تەواڵێت                      -> bathroom                   <- bathroom:تەوالێت
+  توالێت                       -> bathroom                   <- bathroom:تواليت
+  ئاودەستخانە                  -> bathroom                   <- bathroom:ئاودەست
+  دەستشۆرخانە                  -> bathroom                   <- bathroom:دەستشۆر
+  مەرافق                       -> other                      <- (no word)
+  حەمامات                      -> bathroom                   <- bathroom:حەمام
+  گەرماوی ژنان                 -> bathroom                   <- bathroom:گەرماو
+  سەرشۆر                       -> other                      <- (no word)
+== kitchen
+  مطابخ                        -> other                      <- (no word)
+  المطبخ الرئيسي               -> kitchen                    <- kitchen:مطبخ
+  مەدبەخ                       -> other                      <- (no word)
+  متبخ                         -> other                      <- (no word)
+  Ofis mutfağı                 -> office                     <- office:ofis
+  Çay mutfağı                  -> other                      <- (no word)
+  Mutfak 2                     -> kitchen                    <- kitchen:mutfak
+== stair
+  ادراج                        -> other                      <- (no word)
+  الادراج                      -> other                      <- (no word)
+  درج خارجي                    -> stair                      <- stair:درج
+  دەرەجە                       -> other                      <- (no word)
+  پێپلکە                       -> other                      <- (no word)
+  نەردیوان                     -> living                     <- living:ديوان
+  Merdivenler                  -> stair                      <- stair:merdiven
+  Yangın merdiveni             -> stair                      <- stair:merdiven
+== balcony
+  تيراس                        -> other                      <- (no word)
+  التراس                       -> balcony                    <- balcony:تراس
+  شرفات                        -> other                      <- (no word)
+  فرندة                        -> other                      <- (no word)
+  برندة                        -> other                      <- (no word)
+  تێراس                        -> other                      <- (no word)
+  بالکۆنەکان                   -> balcony                    <- balcony:بالكون, balcony:باڵکۆن
+  Balkonlar                    -> balcony                    <- balcony:balkon
+== corridor
+  ردهة                         -> corridor                   <- corridor:ردهة
+  ردهة الفندق                  -> corridor                   <- corridor:ردهة
+  ردهة الطوارئ                 -> corridor                   <- corridor:ردهة
+  ردهة النساء                  -> corridor                   <- corridor:ردهة
+  ردهة الولادة                 -> corridor                   <- corridor:ردهة
+  ردهة الاطفال                 -> corridor                   <- corridor:ردهة, bedroom:أطفال
+  ممرات                        -> corridor                   <- corridor:ممر(?!ض)
+  البهو                        -> other                      <- (no word)
+  دهليز                        -> other                      <- (no word)
+  مجاز                         -> other                      <- (no word)
+  دەروازەی سەرەکی              -> corridor                   <- corridor:دەروازە
+  دەرگای سەرەکی                -> other                      <- (no word)
+  Sahanlık                     -> other                      <- (no word)
+  Hol                          -> corridor                   <- corridor:hol(?:ü)?\b
+== store
+  مستودع                       -> other                      <- (no word)
+  كيلر                         -> other                      <- (no word)
+  خزين                         -> other                      <- (no word)
+  غرفة الخزين                  -> other                      <- (no word)
+  گەنجینە                      -> other                      <- (no word)
+  Sandık odası                 -> other                      <- (no word)
+  غرفة الغسالة                 -> other                      <- (no word)
+  غرفة الغسالات                -> other                      <- (no word)
+== living
+  كعدة عربية                   -> other                      <- (no word)
+  غرفة العائلة                 -> other                      <- (no word)
+  صالة عائلية                  -> living                     <- hall:صالة
+  غرفة الخطار                  -> other                      <- (no word)
+  دانیشتن                      -> other                      <- (no word)
+  دیوەخانە                     -> living                     <- living:دیوەخان
+  دیواخان                      -> other                      <- (no word)
+  الديوان                      -> living                     <- living:ديوان
+  TV odası                     -> other                      <- (no word)
+  Yaşam odası                  -> other                      <- (no word)
+== dining
+  غرفة الاكل                   -> other                      <- (no word)
+  مائدة                        -> other                      <- (no word)
+  خواردنگە                     -> dining                     <- dining:خواردن
+  Yemekhane                    -> dining                     <- dining:yemek
+== hall
+  قاعة                         -> other                      <- (no word)
+  هۆڵەکە                       -> living                     <- hall:^هول
+  هوڵ                          -> living                     <- hall:^هول
+  Salon 2                      -> living                     <- hall:salon
+== office
+  مكاتب                        -> other                      <- (no word)
+  المكاتب الادارية             -> other                      <- (no word)
+  سكرتارية                     -> other                      <- (no word)
+  فەرمانگە                     -> other                      <- (no word)
+  ئۆفیسەکان                    -> office                     <- office:ئۆفیس
+  Ofisler                      -> office                     <- office:ofis
+  Bürolar                      -> office                     <- office:büro
+== bedroom
+  غرف النوم                    -> bedroom                    <- bedroom:نوم
+  غرفة الخدامة                 -> other                      <- (no word)
+  غرفة الشغالة                 -> other                      <- (no word)
+  غرفة العرسان                 -> other                      <- (no word)
+  ژووری خه‌و                   -> bedroom                    <- bedroom:ژوو?ری خەو
+  ژووری کوڕان                  -> other                      <- (no word)
+  خەوتنگە                      -> bedroom                    <- bedroom:خەوتن
+  Yatakhane                    -> bedroom                    <- bedroom:yatak
+== guest
+  غرفة الضيف                   -> other                      <- (no word)
+  غرفة الخطار 2                -> other                      <- (no word)
+  میوانان                      -> living/bedroom/living      <- guest:میوان
+  Konuk odası                  -> other                      <- (no word)
+  Misafirhane                  -> living/bedroom/living      <- guest:misafir
+  Misafir                      -> living/bedroom/living      <- guest:misafir
+  Misafir oda                  -> living/bedroom/living      <- guest:misafir
+  Misafir odaları              -> living/bedroom/living      <- guest:misafir
+== stop
+  صالة موتمرات                 -> living                     <- hall:صالة
+  صالة المؤتمرات               -> other                      <- hall:صالة, STOP:مؤتمر
+  صالة احتفالات                -> living                     <- hall:صالة
+  صالة اعراس                   -> living                     <- hall:صالة
+  صالة افراح                   -> other                      <- hall:صالة, STOP:أفراح
+  صالة الطوارئ                 -> living                     <- hall:صالة
+  صالة الولادة                 -> living                     <- hall:صالة
+  صالة العاب                   -> living                     <- hall:صالة
+  صالة بلياردو                 -> living                     <- hall:صالة
+  صالة لياقة                   -> living                     <- hall:صالة
+  صالة حديد                    -> living                     <- hall:صالة
+  صالة انتظار                  -> living                     <- hall:صالة
+  صالة متعددة الاغراض          -> living                     <- hall:صالة
+  صالة الامتحانات              -> living                     <- hall:صالة
+  هول الصلاة                   -> living                     <- hall:^هول
+  هۆڵی شایی                    -> living                     <- hall:^هول
+  هۆڵی یاری                    -> living                     <- hall:^هول
+  هۆڵی چاوەڕوانی               -> living                     <- hall:^هول
+  هۆڵی پێشانگە                 -> living                     <- hall:^هول
+  هۆڵی سیمینار                 -> living                     <- hall:^هول
+  Fitness salonu               -> living                     <- hall:salon
+  Nikah salonu                 -> living                     <- hall:salon
+  Oyun salonu                  -> living                     <- hall:salon
+  Bekleme salonu               -> living                     <- hall:salon
+  Sinema salonu                -> living                     <- hall:salon
+  Fitness hall                 -> living                     <- hall:hall\b
+  Games hall                   -> living                     <- hall:hall\b
+  Function hall                -> living                     <- hall:hall\b
+  Party hall                   -> living                     <- hall:hall\b
+  Waiting hall                 -> living                     <- hall:hall\b
+  Mosque hall                  -> living                     <- hall:hall\b
+== fragments-ar
+  مدرج                         -> stair                      <- stair:درج
+  قاعة المدرج                  -> stair                      <- stair:درج
+  مدرجات الملعب                -> stair                      <- stair:درج
+  غرفة مسلم                    -> stair                      <- stair:سلم
+  شقة سلمان                    -> stair                      <- stair:سلم
+  محل ابو سلمان                -> stair                      <- stair:سلم
+  غرفة سلمى                    -> stair                      <- stair:سلم
+  استلام البضائع               -> other                      <- (no word)
+  غرفة التسليم                 -> other                      <- (no word)
+  غرفة المشرفة                 -> balcony                    <- balcony:شرفة
+  مكتب المشرفة                 -> balcony                    <- balcony:شرفة, office:مكتب
+  المشرفة التربوية             -> balcony                    <- balcony:شرفة
+  غرفة الحراس                  -> other                      <- (no word)
+  مدخل الكراج                  -> corridor                   <- corridor:مدخل
+  وحدة غسيل الكلى              -> store                      <- store:غسيل
+  غسيل السيارات                -> store                      <- store:غسيل
+  استقبال المرضى               -> living                     <- living:استقبال
+  قاعة المجلس                  -> living                     <- living:مجلس
+  ديوان الوقف                  -> living                     <- living:ديوان
+  تحضير الطعام                 -> dining                     <- dining:طعام
+  اعداد الطعام                 -> dining                     <- dining:طعام
+  قاعة الدراسة                 -> office                     <- office:دراسة
+  رياض الاطفال                 -> bedroom                    <- bedroom:أطفال, STOP:رياض
+  روضة الاطفال                 -> bedroom                    <- bedroom:أطفال
+  العاب الاطفال                -> bedroom                    <- bedroom:أطفال
+  مسبح الاطفال                 -> bedroom                    <- bedroom:أطفال
+  حضانة الاطفال                -> bedroom                    <- bedroom:أطفال
+  موقف الضيوف                  -> living/bedroom/living      <- guest:ضيوف
+  مصعد الضيوف                  -> living/bedroom/living      <- guest:ضيوف
+== fragments-ku
+  موسڵمان                      -> stair                      <- stair:سلم
+  خوێندنگە                     -> office                     <- office:خوێندن
+  حەوشەی خوێندنگە              -> office                     <- office:خوێندن
+  هۆڵی خوێندن                  -> living                     <- hall:^هول, office:خوێندن
+  باخچەی منداڵان               -> bedroom                    <- bedroom:منداڵ
+  یاریگای منداڵان              -> bedroom                    <- bedroom:منداڵ
+  کلینیکی منداڵان              -> bedroom                    <- bedroom:منداڵ
+  تانکی ئاوی خواردنەوە         -> dining                     <- dining:خواردن
+  ئامادەکردنی خواردن           -> dining                     <- dining:خواردن
+  ژووری کارگوزاری              -> office                     <- office:ژوو?ری کار(?!ە)
+  ژووری کارمەندان              -> office                     <- office:ژوو?ری کار(?!ە)
+  پارکینگی نۆمی یەکەم          -> bedroom                    <- bedroom:نوم
+  ژووری مۆلیدە نۆمی ژێرزەمین   -> bedroom                    <- bedroom:نوم
+  نهۆمی یەکەم                  -> other                      <- (no word)
+  بەشی پێشوازی                 -> living                     <- living:پێشوازی
+  ژووری ئەنجومەن               -> other                      <- (no word)
+  ژووری کارگە                  -> office                     <- office:ژوو?ری کار(?!ە)
+== fragments-latin
+  Kitap odası                  -> kitchen                    <- kitchen:kit
+  Antrepo                      -> corridor                   <- corridor:antre
+  Antrenör odası               -> corridor                   <- corridor:antre
+  Yakıt deposu                 -> store                      <- store:depo
+  Master control room          -> bedroom                    <- bedroom:master
+  Headmaster office            -> office                     <- office:office
+  Children's play area         -> bedroom                    <- bedroom:child
+  Childcare                    -> bedroom                    <- bedroom:child
+  Baby changing room           -> bedroom                    <- bedroom:baby
+  Livestock shed               -> living                     <- living:liv
+  Storm water tank             -> store                      <- store:stor(?!e?y)
+  Storefront                   -> store                      <- store:stor(?!e?y)
+  Convenience store            -> store                      <- store:stor(?!e?y)
+  Family bedroom               -> living                     <- hall:family, bedroom:bed
+  Family section               -> living                     <- hall:family
+  Study hall                   -> living                     <- hall:hall\b, office:study
+  Work shop                    -> office                     <- office:work(?:room|space)?\b
+  Post office                  -> office                     <- office:office
+  Box office                   -> office                     <- office:office
+  Entresol                     -> corridor                   <- corridor:entr
+  Terrace kitchen              -> balcony                    <- kitchen:kit, balcony:terrace
+  Teras mutfağı                -> balcony                    <- balcony:teras
+  Kids pool                    -> bedroom                    <- bedroom:kid
+  Nursery class                -> bedroom                    <- bedroom:nursery
+  Guest lift                   -> living/bedroom/bedroom     <- guest:guest
+  Reception                    -> living                     <- living:recep
+  Resepsiyon                   -> other                      <- (no word)
+  Danışma                      -> other                      <- (no word)
+  Deposit room                 -> store                      <- store:depo
+  Officers club                -> office                     <- office:office
+  Kitchen garden               -> kitchen                    <- kitchen:kit
+  Cookery classroom            -> kitchen                    <- kitchen:cook
+  Rest room                    -> other                      <- (no word)
+  Hallways                     -> corridor                   <- corridor:hallway
+  Halls                        -> other                      <- (no word)
+  Works office                 -> office                     <- office:office
+  Duşlar                       -> other                      <- (no word)

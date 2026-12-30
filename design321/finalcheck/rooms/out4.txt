@@ -1,0 +1,42 @@
+old rows in order: bedroom, living, dining, kitchen, bathroom, corridor, balcony, stair, store, office
+215 new names: right today 61 , right with the new rule 113
+right today, not right with the new rule: 17
+   صالة الصلاة: today other -> new living (expected other)
+   صالة العمليات: today other -> new living (expected other)
+   عيادة الاطفال: today other -> new bedroom (expected other)
+   صالون حلاقة: today other -> new living (expected other)
+   مجلس الادارة: today other -> new living (expected other)
+   پۆلی خوێندن: today other -> new office (expected other)
+   هۆڵی تاقیکردنەوە: today other -> new living (expected other)
+   هۆڵی بۆنەکان: today other -> new living (expected other)
+   هۆڵی کۆبونەوە: today other -> new living (expected other)
+   هۆڵی نەشتەرگەری: today other -> new living (expected other)
+   پزیشکی منداڵان: today other -> new bedroom (expected other)
+   ساڵۆنی ئارایشت: today other -> new living (expected other)
+   نۆمی دووەم: today other -> new bedroom (expected other)
+   هۆڵی لەشجوانی: today other -> new living (expected other)
+   Workstations: today office -> new other (expected office)
+   Kids play area: today other -> new bedroom (expected other)
+   Kidney dialysis: today other -> new bedroom (expected other)
+two-word names: today -> new (expected)
+   غرفة نوم وحمام             bedroom   -> bathroom  (bedroom)  WORSE  [stored room typed bedroom by today's rule would get the Check type mark -> bathroom]
+   غرفة نوم - حمام            bedroom   -> bathroom  (bedroom)  WORSE  [stored room typed bedroom by today's rule would get the Check type mark -> bathroom]
+   غرفة نوم، حمام             bedroom   -> bathroom  (bedroom)  WORSE  [stored room typed bedroom by today's rule would get the Check type mark -> bathroom]
+   غرفة نوم (حمام داخلي)      bedroom   -> bathroom  (bedroom)  WORSE  [stored room typed bedroom by today's rule would get the Check type mark -> bathroom]
+   غرفة نوم بحمام             bedroom   -> bathroom  (bedroom)  WORSE  [stored room typed bedroom by today's rule would get the Check type mark -> bathroom]
+   غرفة نوم مع حمام           bedroom   -> bedroom   (bedroom)
+   Bedroom-Bathroom           bedroom   -> bathroom  (bedroom)  WORSE  [stored room typed bedroom by today's rule would get the Check type mark -> bathroom]
+   Bed, bath                  bedroom   -> bathroom  (bedroom)  WORSE  [stored room typed bedroom by today's rule would get the Check type mark -> bathroom]
+   Bedroom w bath             bedroom   -> bathroom  (bedroom)  WORSE  [stored room typed bedroom by today's rule would get the Check type mark -> bathroom]
+   Bedroom with bathroom      bedroom   -> bedroom   (bedroom)
+   Family bedroom             bedroom   -> living    (bedroom)  WORSE  [stored room typed bedroom by today's rule would get the Check type mark -> living]
+   Terrace kitchen            kitchen   -> balcony   (kitchen)  WORSE  [stored room typed kitchen by today's rule would get the Check type mark -> balcony]
+   Room with bathroom         bathroom  -> bathroom  (other)
+   Shop with WC               bathroom  -> bathroom  (other)
+   Shop with store            store     -> store     (other)
+   غرفة مع حمام               bathroom  -> bathroom  (other)
+   محل مع حمام                bathroom  -> bathroom  (other)
+   Kids play area             other     -> bedroom   (other)  WORSE  [stored room typed other by today's rule would get the Check type mark -> bedroom]
+   Kidney dialysis            other     -> bedroom   (other)  WORSE  [stored room typed other by today's rule would get the Check type mark -> bedroom]
+   Retail store               store     -> store     (other)
+   Study hall                 living    -> living    (other)

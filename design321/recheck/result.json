@@ -1,0 +1,678 @@
+{
+ "owner": {
+  "problems": [
+   {
+    "kind": "overclaim",
+    "severity": "high",
+    "where": "Part A, line 1: \"What you type is kept and saved next.\" (and nothing about it under \"Choices I made for you\")",
+    "evidence": "Design decision 5 (line 84): \"If keeping the typed box alive proves unreliable in the first trial, the fallback is the visible lock alone.\" Section 12 step 2 (line 1581): \"if it does not hold, fall back to the visible lock\". Reader's note (line 1618): this part is \"designed from the code, not tried\". Cost of the lock (line 502): \"every field entry is followed by a 0.5-4 s wait ... the person must tap again; entering three sizes becomes six taps and two waits\". The summary promises the first way without the condition.",
+    "fix": "Add to the row and to the Choices list: \"This part is designed but not yet tried. If the first trial fails you get the simpler way instead: the screen is locked and shows 'Saving…' until the save ends. Nothing is lost, but on a weak signal every number is followed by a wait of up to 4 seconds and the next box must be tapped again. I will tell you which of the two you get.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "question",
+    "severity": "high",
+    "where": "Question 3, options \"Mark and ask\" and \"Leave them\"",
+    "evidence": "Decision 14, last sentence (line 93): if he chooses mark-and-ask or leave-them, \"the net for (c) stays, because line 46's rule cannot be held back from later saves\". Section 9 (line 246): \"for projects imported from Revit, also at any later save of that plan\". So with either of these two options the bill of a Revit-imported project still changes by itself; the options say the opposite (\"Wrong sizes stay in the bill until someone presses it\", \"only new damage is stopped\").",
+    "fix": "Add to both options: \"One part cannot be held back: in a project imported from Revit with 3.2, the doors and windows that were left out are added to the bill at the next save of that plan, with a message.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "overclaim",
+    "severity": "medium",
+    "where": "Part A, line 1, \"Not yet: saving itself becomes fast in 3.3; until then a tap during a save must be repeated.\"",
+    "evidence": "Line 525 (Waits for 3.3): \"Taps and plan gestures during a save are refused, not remembered. A value waiting behind a running save is lost if the page is closed or reloaded in those seconds. Text typed in a box is not kept when the person changes project, tab or selection by another route.\"",
+    "fix": "\"Not yet: saving itself becomes fast in 3.3. Until then a tap, or a move on the plan, made during a save must be repeated. A typed value that is still waiting is lost if the page is closed or reloaded, or if you go to another project or tab, in those seconds.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "overclaim",
+    "severity": "medium",
+    "where": "Part A, line 5 (stop-gap): \"On a full phone the app frees space to keep your unsent work, and says so. Not yet: the proper waiting list comes with the 3.3 engine.\"",
+    "evidence": "Line 447: \"if the queue still cannot be stored it shows a lasting red message and the badge says 'not kept on this phone'\"; new text line 468: \"Your last changes are kept only while this page stays open.\" Line 474: \"'Try again' replays an old whole-field update on top of whatever the record is now\". The list is kept on the device only (line 225, babyQx).",
+    "fix": "\"On a full phone the app frees space to keep your unsent work, and says so. If the phone is still full, it warns that your last changes are kept only while the page stays open; closing it loses them. Not yet: the 'Not saved' list is kept on that phone only, and 'Try again' sends the old entry over whatever is saved now (the list shows its time). The proper waiting list comes with 3.3.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "choice",
+    "severity": "low",
+    "where": "Choices, \"A full phone: the app deletes its offline reading copies, with a message, to keep unsent entries.\"",
+    "evidence": "Line 457: \"site data cannot be READ offline again until it is next loaded with a signal\". The code reader gave this as the downside of the choice (scout.json, a, question 3). The summary gives the choice without its downside.",
+    "fix": "Add: \"Until that phone next loads with a signal, it cannot show site data without a signal.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "question",
+    "severity": "medium",
+    "where": "Question 3, title \"Plans and copies that 3.2 already damaged\"",
+    "evidence": "Design question 3 (line 1665) covers \"restored copies holding the original's client link ... repair when ... the copy is opened\". None of the three options in the summary says what happens to copies. The reader's downside (scout.json, a, question 2): \"a copy you deliberately used as the 'real' project loses the link and you create a new one for it\"; if left alone, \"'Turn off' in a copy still deletes the real portal and the client's approvals\".",
+    "fix": "Option 1, add: \"A restored copy that still holds the original's client link loses it when the copy is opened; the original keeps it. If you use such a copy as the real project, you must make a new client link in it.\" Options 2 and 3, add: \"Restored copies keep the original's client link; turning it off in the copy still deletes the original's client page.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "missing",
+    "severity": "medium",
+    "where": "Part A, line 8: \"A copy restored earlier loses the borrowed link ... when the original is in your own list\"",
+    "evidence": "Designer's correction (line 302): \"a copy restored into another account keeps the link\"; section 9 (line 247) the same. Such a copy stays tied to the original's client page (cause, line 304: every edit republishes to it; 'Turn off' deletes it). The summary does not say this case is left open.",
+    "fix": "Add: \"Not covered: a copy that was restored earlier into another person's account keeps the borrowed link, because the app cannot see the original from there. Such a copy can still change or switch off the original's client page; delete that copy or tell me.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "contradiction",
+    "severity": "medium",
+    "where": "Part A, line 3: \"Only when the server clearly answers that your access was taken away does the app say so and offer to remove it\"; Choices: \"In every other case it says 'No connection' and keeps the project.\"",
+    "evidence": "Line 356: \"The Remove dialog stays only for a successful read that found nothing\"; test, line 362: \"delete t/<key>/x/meta ... (really removed) ...: tapping the card still shows 'Team project no longer available' with Remove\". Decision 21 (line 100) adds the no-permission case. So Remove is offered in two cases, not one.",
+    "fix": "\"The app offers to remove it only when the server clearly answers that the project was deleted, or that your access was taken away. In every other case it says 'No connection' and keeps the project.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "overclaim",
+    "severity": "medium",
+    "where": "\"What you will notice\": \"Plans that 3.2 damaged ...: put right when the plan is opened in Edit\"; question 3 option 1: \"rooms get their own space and true sizes back and lost doors and windows return\"",
+    "evidence": "Decision 14 (line 93): walls are tidied only \"when that gives every room its own space again\". Line 1309: \"Plans that already hold a slanted wall keep it (it can be deleted and redrawn; the rooms beside it keep their saved sizes until then)\". Line 1348: \"Windows that 3.2 slid along a wall ... not repaired.\" Reader (scout.json, d): the repair is exact \"when the walls have not been moved since\".",
+    "fix": "Add: \"Not repaired: a wall that 3.2 left slanted and the room sizes it changed (delete the wall and draw it again), windows that 3.2 slid along a wall, and merged rooms whose walls were moved after the damage. For those the app stops further damage and names the rooms.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "missing",
+    "severity": "medium",
+    "where": "\"What you will notice in the projects you already have\" (no list of work your people must do by hand)",
+    "evidence": "What's new item 8 (line 1569): \"Open Edit once on each plan changed in 3.2\"; reader (line 1654 e): until then the lists stay as 3.2 saved them. Line 366: \"Links already removed by this fault cannot be brought back by the app: the person needs the invite link again\". Line 1210/1212: for 'Check type' rooms \"the person corrects the type and refills the items himself\" (demo Guest WC: 19 bedroom items, x8, stay in the bill until then).",
+    "fix": "Add a short list \"What your people must do once\": \"1. Open Edit once on every plan that was changed in 3.2; until then the wrong sizes and counts stay in the bill. 2. Anyone who removed a team project because of the weak-signal fault must join it again with the invite link. 3. For each room marked 'Check type': choose the right type and fill its items again; the bill stays as it is until then.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "wrong-figure",
+    "severity": "medium",
+    "where": "Part B, line 10, \"Not yet: ... by a few dinars, at most a few hundred\"",
+    "evidence": "The rule (line 675): rate rounded to the whole dinar, amount = quantity x rate, so a line can differ by up to half a dinar for each unit of quantity. Tried on the saved 3.2 demo tender (audit33/office/tender_s8.html): line 5.1 Wall primer, 2,111.52 m2 x 1,515 = 3,198,953 against 3,199,771 on the certificate: 818 dinars. Line 4.1: 369. Line 1.1: 40. The design measured only line 1.1 (decision 24, line 103).",
+    "fix": "\"... can still differ from the same tender line by a small amount: up to half a dinar for each unit of quantity. In the demo the largest is about 820 dinars (2,111 m2 of wall primer); line 1.1 differs by 40. The totals agree.\"",
+    "confidence": "likely"
+   },
+   {
+    "kind": "question",
+    "severity": "medium",
+    "where": "Question 2, third option: \"Keep today's amounts and print a rounded rate ... so the fault is only made smaller.\"",
+    "evidence": "Line 677: with this way there is \"No Rounding row and the paper's line amounts equal the certificate's to the dinar\". The summary gives this option's downside only, while the recommended option's own downside (tender lines differ from certificate lines) is exactly what this option avoids.",
+    "fix": "Add: \"Its good side: no Rounding row, and every tender line equals the same line on the certificate to the dinar.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "missing",
+    "severity": "medium",
+    "where": "Choices: \"The Excel bill stays an internal paper, clearly marked\"; \"What you will notice\": \"new rows run down to 'Tender price'\"",
+    "evidence": "Line 761: the new rows are \"Contingency x%, Overheads x%, Profit x% and 'Tender price'\". Today the file holds cost only. Reader's stated downside (scout.json, b, question 4): \"if someone still sends it to a client, the client sees cost and profit\".",
+    "fix": "\"The Excel bill stays an internal paper, clearly marked. It now also shows your contingency, overheads and profit (today it shows cost only), so it must not go to a client. A client version comes in 3.3.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "missing",
+    "severity": "medium",
+    "where": "Part B, line 23, and \"What you will notice\", Suppliers",
+    "evidence": "Line 822: \"A wrong rate settles the wrong amount\". Line 828 (Waits for 3.3): \"editing and deleting supplier payments\"; in the code a supplier payment is only ever added (boq/features25.js:83) and its table has no delete (features25.js:69). Line 813: old payments in the other currency \"made without choosing an invoice cannot be recognised and stay as a credit (delete and enter again)\", which the app cannot do. Line 794: the stored rate \"is saved with the payment but never used\" today.",
+    "fix": "Row 23, add: \"A supplier payment cannot be corrected or deleted until 3.3, so check the 'Settles' line before saving.\" Suppliers bullet, add: \"The rate saved with such old payments was never used before; have the accountant look at them once. A dinar payment that was made without choosing an invoice stays as 'Paid in advance' until 3.3.\"",
+    "confidence": "likely"
+   },
+   {
+    "kind": "missing",
+    "severity": "medium",
+    "where": "Part C, line 17: \"With Arabic numerals on: ٢٧٣٬١٥٢٬٢٨٧\"; \"What you will notice\": \"Numbers and dates are written one way for everyone.\"",
+    "evidence": "Line 982 (2): on printed papers (tender, certificate, payroll sheet, subcontractor statement, daily summary, guarantees register, supplier RFQ) money is not passed through the numerals switch, \"so papers now always carry Latin digits, where an Arabic-set phone used to print Arabic-Indic by accident\". Line 988: applying the switch to papers and Excel labels waits for 3.3.",
+    "fix": "Add: \"Printed papers and Excel labels always carry 1, 2, 3 digits, also when the Arabic-numerals switch is on. A phone set to Arabic printed Arabic digits on them until now. The switch for papers comes in 3.3.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "overclaim",
+    "severity": "medium",
+    "where": "Part C, line 20: \"the cash figures agree to the dinar everywhere\"",
+    "evidence": "Line 1062: \"the daily summary's money line still adds raw amounts and can differ by one from the cash book on days with old fractional rows (state it; 3.3)\". Section 9 (line 238): \"Home shows the new cash figure for a project only after that project is next opened\".",
+    "fix": "\"... and the cash figures agree to the dinar in the cash book, on Home and in Excel. Home shows the new figure after the project is next opened. The Daily summary can still differ by one dinar until 3.3.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "wrong-figure",
+    "severity": "low",
+    "where": "\"What you will notice\", Cash book: \"a total can move by less than one dinar\"",
+    "evidence": "Decision 13 (line 92) and section 9 (line 238): \"less than one dinar per row that held a fraction\". With several such rows a total can move by several dinars.",
+    "fix": "\"a total can move by a few dinars: less than one dinar for each row that held a fraction (the demo: 44,219,996 becomes 44,219,995).\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "missing",
+    "severity": "medium",
+    "where": "\"What you will notice\": \"Company total in one currency: the accountant's figure becomes the same as yours.\"",
+    "evidence": "Line 1043/1048: each project is converted \"with that project's own rate\"; today \"the newest rate from the viewer's own Price tracker\" wins (line 1038). Test, line 1054: with a newer rate in the owner's tracker \"the owner still reads $ 211,142.42\". So the owner's own figure can change, and a rate he records in his Price tracker no longer moves this total. Section 9 (line 239) also: a team project in another currency pair gets its right currency name on Home.",
+    "fix": "\"Company total in one currency: every person reads the same figure, because each project is converted at its own exchange rate. A newer rate in your own Price tracker no longer changes this total, so your figure can change too. A team project in lira or euro now shows its right currency on Home.\"",
+    "confidence": "likely"
+   },
+   {
+    "kind": "overclaim",
+    "severity": "medium",
+    "where": "Part C, line 30: \"A buyer sees progress and alerts, not the company's money.\"",
+    "evidence": "Line 1087: for the buyer \"the project card keeps the tender price\"; test, line 1093: \".pc-total still 'IQD 273,152,287'\". The Buyer job holds the prices permission (boq/features10.js, JOBS.buyer). Reader's downside (scout.json, c, question 1): \"the buyer still sees the tender price on the project card ... so only the variations part is really hidden\". Decision 7 (line 86): \"Alert counts on Home still include money alerts as a bare number until 3.3.\"",
+    "fix": "\"A buyer no longer sees contract value, money received, money spent, cash balance or unpaid certificates. Because the buyer's job includes the prices permission, he still sees each project's tender price on its card. Not yet: ... ; the count of alerts still includes money alerts, as a number only.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "missing",
+    "severity": "low",
+    "where": "\"What you will notice\": \"Home: people without the permission stop seeing the money tiles.\"",
+    "evidence": "Section 9 (line 244): also the table columns, the one-currency block, the Guarantees button, the Daily summary's money lines and the card's price; \"a tile can be a part-sum\" (small line \"from 2 of 3 projects\"); \"nothing is shown while the member record cannot be read (offline)\". Line 1105: a member loses the money tiles until the next load.",
+    "fix": "Add: \"The same holds for the table columns, the one-currency box, the Guarantees button and the money lines of the Daily summary. A tile can show part of the company ('from 2 of 3 projects'). With no signal, people who do have the permission also see no money on Home until the next load.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "overclaim",
+    "severity": "low",
+    "where": "Part D, line 35: \"Every room keeps its size.\"",
+    "evidence": "Line 1283 (2): at 10 and 15 cm gaps rooms come out \"a few cm2 wrong ... at most 0.025 m2 / 0.43 % ... this fix does not change it\"; line 1654 (a): \"with no warning ... the first wall move then saves that small difference. Not fixed here.\"; line 1285 lists it under Waits for 3.3.",
+    "fix": "\"Every room keeps its size, with one known small leftover for 3.3: where rooms stand 10 or 15 cm apart a room can come out up to 0.025 m2 (0.4 %) different, without a warning.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "overclaim",
+    "severity": "low",
+    "where": "Part D, line 39: \"They stay on their walls and in the bill. A wall cannot be cut through a door.\"",
+    "evidence": "Line 1338: an opening whose place no wall holds any more goes to a 'lost' list; new text (line 1353): \"{n} doors or windows no longer sat on a wall and were removed. Use Undo to bring them back.\" The cut is refused inside \"a door or window\" (line 1338).",
+    "fix": "\"They stay on their walls and in the bill. If a change leaves a door or window with no wall under it, it is removed with a message, and Undo brings it back. A wall cannot be cut through a door or a window.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "overclaim",
+    "severity": "low",
+    "where": "Part A, line 6: \"The screen goes back to what is really saved\"",
+    "evidence": "Line 421: \"on a weak signal the reload itself can fail, in which case the message stays without the 'screen now shows' line\"; line 399: the reload \"scrolls the page to the top\".",
+    "fix": "Add: \"The page jumps to the top when this happens. If the signal is too weak to reload, only the message is shown.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "unsupported",
+    "severity": "low",
+    "where": "Part C, line 16, Today: \"knows no Arabic, Kurdish or Turkish names\"",
+    "evidence": "Line 1201: \"Only four Arabic words exist, no Kurdish or Turkish.\" (boq/catalog.js:536-543: غرفة نوم, مطبخ, حمام, درج)",
+    "fix": "\"... and knows only four Arabic words and no Kurdish or Turkish ones.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "missing",
+    "severity": "low",
+    "where": "Part D, line 46: \"In a project imported with 3.2 they are added, with a message, when the plan is opened in Edit.\"",
+    "evidence": "Designer's correction (line 1370) and section 9 (line 246): also \"at any later save of that plan\", with the same message. Line 1398: \"Finish deductions rise by the opening's area in the room that receives it\".",
+    "fix": "\"... when the plan is opened in Edit, or at the next save of that plan. The wall finish of those rooms goes down by the area of the added doors and windows.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "missing",
+    "severity": "low",
+    "where": "Part D, line 43: \"new projects measure on centre lines; old projects keep today's rule\"",
+    "evidence": "Line 1423: \"Everything that copies a project keeps what the source had: restored backups ..., team copies (copyProject), currency conversion.\" Line 1433/1443: \"Everyone working on this project must have version 3.2.1 or newer\" (an older copy of the app shows the smaller numbers). Section 9 (line 248): demo apartment 83.30 m becomes 88.75 m.",
+    "fix": "Add: \"A copy of an old project, a restored backup and a currency-converted copy keep the old rule. In the demo apartment the switch turns 83.30 m into 88.75 m. Everyone on a centre-line project must use 3.2.1.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "question",
+    "severity": "medium",
+    "where": "Question 1, third option \"Only the small ones first\", and second option \"Until then the plan can still merge rooms and drop doors and windows\"",
+    "evidence": "Section 8 item 13 (line 208): \"10 with 24; 40 only with 43; ... the repair (35, 46) only with 39; the figure 44,219,995 of 25 only with 20\". Line 10 and line 40 are small, 24 and 43 are medium (section 6), so 13 of the 15 small ones can go first; 46 would go without its repair and 25 with the old figure. As designed, lines 10 and 11 also print through the new number and date functions of 17 and 70 (item 5, line 200) and 57 is written on top of line 1 (item 14, line 209). For option 2 the plan part also holds lines 38, 46, 43, 40 and 57.",
+    "fix": "Option 3: \"Only the small ones first (13 of the 15: the tender lines, line 10, must wait for line 24, and garden walls, line 40, for line 43), the rest as 3.2.2. ...\" Option 2: \"Until then the plan can still merge rooms and drop doors and windows, one slide of a finger still moves a room on a phone, and new projects are not yet on centre lines; ...\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "question",
+    "severity": "low",
+    "where": "Question 4 and the room-names section: \"(The English and Turkish words are in the full document.)\"",
+    "evidence": "Line 1020: \"the international standard list writes تەمووز and کانونی یەکەم; the reviewers' list writes تەممووز and کانوونی یەکەم\" - the summary does not say which spellings are in doubt. Design question 4 (line 1666) says he is shown \"the Arabic, Kurdish and Turkish room-name words\"; the summary shows no Turkish, and nobody is asked to read it (line 1230: the lists \"must be read once by native speakers\"). My test finds faults in the Turkish and English lists (see roomNames).",
+    "fix": "Add to question 4: \"I am least sure of two words: تەممووز (some write تەمووز) and کانوونی (some write کانونی).\" Add a Turkish column to the room table, or say: \"The Turkish words will be read by a Turkish speaker before I build; tell me who.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "missing",
+    "severity": "low",
+    "where": "\"What you will notice\": \"These are all the places where something you already have will look different\"",
+    "evidence": "Section 9, second table, has rows the list leaves out or shortens: Room types, 'Check type' mark (line 245); restored copies (line 247); schedule header: \"The signed figure after the word goes ... with a late trade it reads 'N trades late'\" (line 243); \"'Value of work done' show a dash ... the bell and Home's count of alerts can drop by one\" (line 242); tender \"trade subtotals are the sums of the printed lines\" (line 234); payroll chip \"Paid {0} days more than the attendance shows\" (line 843).",
+    "fix": "Either add these six, each in one line, or change the sentence to \"These are the main places ...; the smaller ones are in the tables above.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "unsupported",
+    "severity": "low",
+    "where": "Room names section: \"A word that only means 'hall' ... gives a living room, unless the name also has a dining word\" and \"without anyone noticing\"",
+    "evidence": "Section 11 (line 1545): the types are tried in order and the first hit wins: bathroom, kitchen, staircase, balcony, corridor, store, living, dining, hall words, office, bedroom. So a hall name with any earlier word is that type (هۆڵی چوونەژوور is a corridor), and \"bedroom with bathroom\" is a bathroom. Row 16 itself says the app \"says which type it chose\" (message 'Room type detected', line 1224).",
+    "fix": "\"The app tries the types from the top of this table downwards and takes the first word it finds, so a name with two words gets the upper type: 'bedroom with bathroom' is read as a bathroom. Words that only mean 'hall' (صالة, هۆڵ, salon) are tried after the dining words. The app says which type it chose when a room is added, but nobody is told when a word is missing.\"",
+    "confidence": "certain"
+   },
+   {
+    "kind": "language",
+    "severity": "low",
+    "where": "PDF page 2, line 70 (\"3ی کانوونی یەکەمی 2026\") and page 5, question 4 (month list)",
+    "evidence": "In the PDF the Kurdish date is broken over two lines: \"3ی\" stands alone at the end of one line and \"کانوونی یەکەمی 2026.\" on the next, with the full stop on the wrong side. In question 4 the last month کانوونی یەکەم is split over two lines, so یەکەم stands alone and looks like a 13th word. All other Arabic and Kurdish text renders with joined, correct letters.",
+    "fix": "Put the Kurdish date on its own right-to-left line that cannot break, with no full stop after it. In question 4 keep each month name unbroken (non-breaking space inside کانوونی دووەم, تشرینی یەکەم, تشرینی دووەم, کانوونی یەکەم).",
+    "confidence": "certain"
+   },
+   {
+    "kind": "language",
+    "severity": "low",
+    "where": "Several sentences a non-native reader will find hard",
+    "evidence": "\"Undo works until the walls are next changed\" (unclear what stops working); \"5 to 15 points behind plan\" (points of what); \"saved next\"; \"offline reading copies\"; \"after a spell with no signal\"; \"a raw English error\"; \"amber\"; \"names 34 px wide\"; \"The header follows its rows\"; \"Plans and copies\"; \"217.80 x 41,195 = 8,762,530\" printed as if it were true.",
+    "fix": "\"You can take the repair back with Undo, but only until a wall of that plan is next changed.\" / \"5 to 15 % behind plan (for example 30 % done where 42 % was planned is 12 behind)\" / \"saved as soon as the running save ends\" / \"the copies of site data the phone keeps for reading without a signal\" / \"after a time with no signal\" / \"the server's own English text\" / \"orange\" / \"names squeezed into 34 pixels\" / \"The heading says the same as the rows under it\" / \"Plans, and restored backup copies, that 3.2 already damaged\" / \"today the paper prints 217.80, 41,195 and 8,762,530, which do not multiply (217.80 x 41,195 is 8,972,271)\".",
+    "confidence": "certain"
+   },
+   {
+    "kind": "unsupported",
+    "severity": "low",
+    "where": "Part B, line 10: \"measured quantity x one all-in rate = amount\"; intro: \"15 small and 15 medium\"",
+    "evidence": "Line 164 and 675: \"one all-in rate per currency\"; line 695: for a line with material and labour in different currencies \"rate and amount print as a pair; each currency must multiply on its own\". Section 4 (line 68) defines the sizes: small = \"a few lines to an hour or two each\", medium = \"half a day to a day each\"; the summary uses the words without meaning, so \"reaches you later\" in question 1 cannot be weighed.",
+    "fix": "Row 10: \"... x one all-in rate = amount (a line priced in two currencies shows two rates and two amounts; each multiplies on its own).\" Intro: \"15 small (up to two hours each) and 15 medium (half a day to a day each), tests included.\"",
+    "confidence": "certain"
+   }
+  ],
+  "roomNames": [
+   {
+    "name": "Master bedroom with bathroom / Master bedroom + bath / غرفة نوم مع حمام / ژووری نوستن لەگەڵ حەمام / Yatak odası + banyo",
+    "got": "Bathroom / WC",
+    "should": "Bedroom",
+    "cause": "Bathroom words (bath, حمام, حەمام, banyo) are tried first, so any name that mentions a bathroom becomes a bathroom.",
+    "fix": "When the name holds a joining word (with, and, +, &, /, مع, لەگەڵ, ile, ve), detect on the part before it first; if that part gives a type use it, otherwise use the whole name. Tried (recheck/rv_fixes.js): none of the reader's 69 names changes; 'Guest WC' and 'حمام غرفة النوم' stay bathroom. Side effect: 'Dining and living' becomes dining, 'Living + kitchen' becomes living."
+   },
+   {
+    "name": "Bedroom with balcony",
+    "got": "Balcony",
+    "should": "Bedroom",
+    "cause": "'balc' is tried before 'bed'. ('Bedroom balcony', one of the 69, rightly stays a balcony.)",
+    "fix": "The same joining-word rule cures it; 'Bedroom balcony' is not touched."
+   },
+   {
+    "name": "Kitchen balcony / بالكون المطبخ / باڵکۆنی چێشتخانە / Mutfak balkonu",
+    "got": "Kitchen",
+    "should": "Balcony (the service balcony beside the kitchen, common in apartments here)",
+    "cause": "Kitchen words are tried before balcony words.",
+    "fix": "One extra row tried before all others: a name with a balcony word AND a kitchen word is a balcony. Tried: 0 of the 69 change; Kitchen and Balcony alone unchanged."
+   },
+   {
+    "name": "Store under stairs / Under stair store / مخزن تحت الدرج / کۆگای ژێر پەیژە / Merdiven altı depo",
+    "got": "Staircase",
+    "should": "Store / laundry",
+    "cause": "Staircase words (stair, درج, پەیژە, merdiven) are tried before store words.",
+    "fix": "One extra row tried first: a name with a store word AND a staircase word is a store. Tried: 0 of the 69 change; 'Staircase', 'Stair landing', 'Store' unchanged."
+   },
+   {
+    "name": "ژووری کارەبا (electricity room) / ژووری کارەکەر (servant's room)",
+    "got": "Office",
+    "should": "Other",
+    "cause": "The Kurdish office word ژووری کار is matched anywhere, so it is found inside ژووری کارەبا and ژووری کارەکەر.",
+    "fix": "Use ژووری کار only when ە does not follow: ژووری کار(?!ە). Tried: ژووری کار and ژووری کارکردن stay office; 0 of the 69 change."
+   },
+   {
+    "name": "هۆڵی چوونە ژوورەوە (entrance hall written with a space)",
+    "got": "Living room",
+    "should": "Corridor / lobby",
+    "cause": "The list holds only the spelling without a space, هۆڵی چوونەژوور; with the space nothing in the corridor row matches and the hall word هۆڵ wins.",
+    "fix": "Replace هۆڵی چوونەژوور by چوونە ?ژوور (space optional, without هۆڵی). Tried: both spellings and چوونەژوورەوە alone become corridor; 0 of the 69 change."
+   },
+   {
+    "name": "غرفة الممرضات (nurses' room) / Nurse station / Nurses room",
+    "got": "Corridor (Arabic) / Bedroom (English)",
+    "should": "Other",
+    "cause": "ممر is found inside ممرضات; 'nurs' (meant for nursery) begins 'nurse'. Matters only in clinic and hospital projects.",
+    "fix": "ممر(?!ض) and 'nursery' in place of 'nurs'. Tried: ممر stays corridor, Nursery stays bedroom; 0 of the 69 change."
+   },
+   {
+    "name": "Maid's room / Maid room",
+    "got": "Store / laundry",
+    "should": "Bedroom, in my judgement (a small bedroom, not a store) - ask the owner",
+    "cause": "'maid' sits in the Store list, carried over from the 3.2 rule (boq/catalog.js:544). The Arabic غرفة الخادمة has no word at all and falls to Other, so the languages disagree.",
+    "fix": "Ask the owner. If bedroom: move 'maid' to the Bedroom list and add خادمة and کارەکەر there. Note: 'Maid room' is one of the reader's 69 names (store), so this one changes on purpose."
+   },
+   {
+    "name": "Guest room / Guest / غرفة الضيوف",
+    "got": "Bedroom",
+    "should": "Probably Living room: in houses here the guest room is usually the room where guests sit (I am not a native reader; the owner must say)",
+    "cause": "'guest' and غرفة الضيوف are in the Bedroom list. The languages disagree: Turkish 'misafir odası' is already Living room, Kurdish ژووری میوان and Arabic غرفة ضيوف (without ال) fall to Other.",
+    "fix": "Ask him one question: \"Is 'Guest room' / غرفة الضيوف / ژووری میوان the guests' sitting room or a bedroom?\" Then put 'guest room', غرفة ?(ال)?ضيوف and ژووری میوان in that one type in all four languages. Note: 'Guest room' -> bedroom is in the reader's 69 and in the unit table (line 1216)."
+   },
+   {
+    "name": "Meeting hall / Prayer hall / Gym hall / Spor salonu / Toplantı salonu / صالة رياضية / صالة العرض / هۆڵی کۆبوونەوە / هۆڵی وەرزش",
+    "got": "Living room",
+    "should": "Other",
+    "cause": "The four hall words (salon, hall, صالة, هۆڵ) give a living room whatever the hall is for.",
+    "fix": "Smallest: a short stop list tried just before the hall words that gives Other: meeting, prayer, gym, sport, wedding, spor, toplantı, düğün, رياض, عرض, اجتماع, کۆبوونەوە, وەرزش, ئاهەنگ. Or leave it and tell him in the summary that every 'hall' that is not a dining hall becomes a living room."
+   },
+   {
+    "name": "Rarer ones: Kitchen store / Bathroom lobby / WC lobby / Family dining / Su deposu (water tank) / Guest parking / Cook's room / ردهة المرضى (hospital ward) / حمام سباحة (pool)",
+    "got": "kitchen / bathroom / bathroom / living / store / bedroom / kitchen / corridor / bathroom",
+    "should": "store / corridor / corridor / dining / Other / Other / Other / Other / Other",
+    "cause": "First hit in the fixed order, or a word found inside another meaning.",
+    "fix": "Low priority. The message 'Room type detected: ...' shows the person the choice. No change proposed for 3.2.1 beyond the fixes above."
+   },
+   {
+    "name": "Turkish names in capitals or typed without Turkish letters: GİRİŞ, KORİDOR, MERDİVEN, OFİS, MİSAFİR ODASI, KİLER, ÇAMAŞIR ODASI, ÇALIŞMA ODASI, Giris, Camasir odasi, Calisma odasi, Dus",
+    "got": "Other (no type)",
+    "should": "corridor, corridor, staircase, office, living, kitchen, store, office, corridor, store, office, bathroom",
+    "cause": "Certain (tested): the engine does not treat İ and I as the capitals of i and ı, and the words are listed only with Turkish letters. Drawings and Revit room names are usually in capitals.",
+    "fix": "Before matching, turn İ, I, ı into i and ş, ç, ğ, ü, ö into s, c, g, u, o, in the name and in the word list. Tried: all twelve get their type; 0 of the 69 change; LIVING ROOM, KITCHEN, DINING ROOM unchanged."
+   },
+   {
+    "name": "Arabic words typed on a Kurdish keyboard, or with ه for ة: مکتب, بالکون, لوبی, معیشة, توالیت, شرفه, صاله",
+    "got": "Other (no type)",
+    "should": "office, balcony, corridor, living, bathroom, balcony, living",
+    "cause": "Certain (tested): a Kurdish keyboard writes ک (U+06A9) and ی (U+06CC); the Arabic list is written with ك (U+0643) and ي (U+064A). They look the same and do not match.",
+    "fix": "Before matching, write ي and ى as ی, ك as ک, ة and ە as ه, and drop the lengthening line, the hidden joiner and the small marks, in the name and in the word list. Tried: all seven get their type; 0 of the 69 change. It also makes the second entries حمّام and سلّم unnecessary."
+   },
+   {
+    "name": "Iraqi Arabic words that are missing: هول / الهول, كليدور, صحيات, مرافق صحية, طارمة, منام / غرفة منام, صالون, سلالم, غرفة الأطفال, ماستر",
+    "got": "Other (no type)",
+    "should": "living, corridor, bathroom, bathroom, balcony, bedroom, living, staircase, bedroom, bedroom",
+    "cause": "Not in the Arabic list. Fairly sure these are everyday words on Iraqi drawings (هول for the family hall, كليدور for corridor, صحيات for the toilets, طارمة for the veranda, منام for bedroom); I am not a native reader, so the owner should confirm each.",
+    "fix": "Add to the Arabic lists: Living: هول, صالون. Corridor: كليدور. Bathroom: صحيات, مرافق صحية. Balcony: طارمة. Bedroom: منام, أطفال, اطفال, ماستر. Staircase: سلالم."
+   },
+   {
+    "name": "Kurdish words that are missing: ژووری میوان, ساڵۆن / سالۆن, ژووری منداڵان, ژووری خواردن, ژووری خوێندن, کتێبخانە, کۆریدۆر, ڕێڕەو, مەمەڕ, لۆبی, مەخزەن, تەراس, دەستشۆر, plain spellings هۆل / هول and بالکۆن",
+    "got": "Other (no type)",
+    "should": "living (or bedroom, see Guest room), living, bedroom, dining, office, office, corridor, corridor, corridor, corridor, store, balcony, bathroom, living, balcony",
+    "cause": "Not in the Kurdish list. Less sure than for Arabic: I am not a native reader. ژووری میوان, مەخزەن and ساڵۆن I believe are everyday words; ڕێڕەو and مەمەڕ need the owner's word.",
+    "fix": "Show him these as candidates in the same table (a third line 'Missing?') and add the ones he confirms."
+   },
+   {
+    "name": "English: Dinning room, Kids room / Children's room, Diwan / Diwaniya, Saloon, Wash room",
+    "got": "Other (no type)",
+    "should": "dining, bedroom, living, living, bathroom",
+    "cause": "'Dinning' (a very common misspelling) was caught by the old rule's 'din' and is lost by dining|diner|dinner; the others are not in the list.",
+    "fix": "Add 'dinning' to Dining; 'kid', 'child' to Bedroom; 'diwan', 'saloon' to Living; 'wash room' to Bathroom. None begins a word in the 69 names except as intended."
+   },
+   {
+    "name": "Oddities in the lists themselves: kiler; كوگا beside کۆگا; ژووری نان; غرفة نوم beside نوم",
+    "got": "-",
+    "should": "-",
+    "cause": "'kiler' stands in the Kitchen list and in the Store list; kitchen is tried first, so the Store entry never works and the table misleads its reader. كوگا is کۆگا typed with the Arabic ك and no ۆ; to the owner it will look like a spelling mistake. ژووری نان, غرفة نوم and ژووری نوستن are already covered by نانخواردن-type longer matches or by نوم and نوستن; harmless.",
+    "fix": "Keep 'kiler' in one list only (Kitchen, like 'pantry'). In the summary table show one spelling per word and say that look-alike letters are treated as the same (after the letter fix above)."
+   }
+  ],
+  "checked": [
+   "Counts: 6 + 9 + 8 + 7 = 30 rows; 15 small and 15 medium (section 6 table); 25 cures and 5 stop-gaps (lines 5, 1, 13, 30, 57), and exactly these five carry the STOP-GAP mark in the PDF.",
+   "\"17 mistakes and gaps\": design321/check/result.json holds 17 problems from the checking reader; the second reader's 2 questions are among them.",
+   "\"ten other places\" (line 32): ten other code lines are listed at design lines 530-536 (features15.js:93, :22, :29, :77, :79; features5.js:312, :313; features11.js:53, :86; features10.js:171).",
+   "Demo figures match the design: 28 of 48 lines; 217.80 / 41,195 / 8,762,530 and 198.00 x 44,255 = 8,762,490 (multiplies); 273,152,331 against 273,152,287 (44); 350,663 and 297,929; 44,219,996 to 44,219,995; IQD 120,000; 0.5 days, IQD 15,000; 34 px and 228 px; 2 doors and 3 windows; seven tiles; 15 points; 75 other lines (105 - 30).",
+   "Question 1, second option: parts A, B and C are 23 fixes; none of the pairs in section 8 item 13 crosses into part D; part D is built last (section 12) and only D leans on A (item 14). So A, B and C can be built and published without D.",
+   "The recommended answers are the ones the design is written for: all 30 (line 1663), the Rounding row (line 1664, decision 24), repair with a message (decision 14), month names (decision 20).",
+   "Room table: the summary's 10 rows equal roomwords.json and the table in section 11 word for word (compared by script). The 12 Kurdish months and 7 days equal section 11 exactly.",
+   "node recheck/rt2.js: 0 of the reader's 69 names change with the variant; the five dining-hall names become dining as decision 26 says. I then tried 215 further names on the variant (recheck/rv_names.js): 110 right, 44 wrong type, 61 fall to Other for a missing word or spelling; each proposed cure leaves the 69 unchanged (recheck/rv_fixes.js).",
+   "PDF, 5 pages: Arabic and Kurdish letters are joined and correct (ڵ ۆ ێ ڕ ە show properly), the Arabic-numeral example reads in the right order, tables and coloured boxes are clear. Only the two breaks reported under 'language' are wrong.",
+   "\"Choices I made for you\" against decisions 1-26: decisions 1, 2, 3, 6, 7, 8, 9, 10, 15, 17, 18, 21 are in the list; 4, 11, 12, 13, 14, 19, 20, 23, 24, 26 are in the tables, the questions or the room section; 16 and 25 are internal. Missing from both: the fallback in decision 5 (reported) and the second message 'Still working' of decision 22 (trivial).",
+   "\"What is not in 3.2.1\" and \"What I cannot prove\" match the non-goals (lines 27-33) and section 13 (line 1599).",
+   "Rows found accurate as written: 32, 31, 25, 22, 24, 11 (wording), 12, 13, 54, 18, 26, 38, 40, 57, and the Not-yet notes of 13, 30 (download) and 57."
+  ],
+  "note": "Read: the summary text and the five PDF pages (also rendered at 220 dpi for the Arabic and Kurdish parts), design lines 1-256 and 1535-1670 in full, all 30 sub-sections of section 10 in full, the readers' owner questions in scout.json, roomwords.json, rt.js and rt2.js, and the checkers' result.json. Nothing outside design321/recheck/ was written; my notes there are rv_names.js, rv_fixes.js and img/*.png. No browser, no app run, no subagents.\n\nLimits to keep in mind. (1) I am not a native reader of Arabic, Kurdish or Turkish: the 'missing word' entries are candidates for the owner, with my confidence stated in each; the wrong-type entries and the two keyboard/capital-letter faults are tested facts about the rule. (2) The 818-dinar figure for tender line 5.1 is computed from the saved 3.2 tender file with the design's own rule, not from a built fix. (3) 'Supplier payments cannot be deleted' rests on a search of the source (only an add at features25.js:83, no delete anywhere for supPays); I did not trace every screen. (4) The claim about the owner's own company total changing follows from the design's text and test; in the demo the two rates happen to be equal, so it does not show there.\n\nThe three points I would settle before sending: the untried part of line 1 with its fallback, the Revit doors and windows that are added whatever he answers to question 3, and the false bound 'at most a few hundred' on tender lines."
+ },
+ "landed": {
+  "prior": [
+   {
+    "id": "P1",
+    "status": "resolved",
+    "correctedWords": "L234 \"| Tender document | 10, 24 | Every line is printed as net quantity × all-in rate = amount ... the tender price itself is unchanged\"; L235 \"| Excel bill | 11 | \\\"GRAND TOTAL\\\" becomes \\\"Direct cost (materials + labour)\\\"; new rows down to \\\"Tender price\\\" ... No amount changes\"; L251 \"The on-screen bill of quantities of an existing project that nobody edits keeps exactly the same quantities, rates, amounts and grand total as in 3.2. Only the wording of \\\"From plan\\\" lines gains the rule's name, and the papers print the bill differently (rows above).\" (A small wording point on \"nobody edits\" is under new problems.)"
+   },
+   {
+    "id": "P2",
+    "status": "partly",
+    "correctedWords": "L93 \"One function, `wlRepair(scope)` ... One `wlWrite`, one message naming the rooms and the counts. It runs once per plan per session, at the moment that plan is shown in Edit mode: when Edit is pressed (`ACT.plEdit` wrapper, `features30.js:75`) and when another floor or apartment is chosen in the tree while Edit is already on\"; L192 \"The repair step serves lines 35, 39 and 46 and is the function `wlRepair` of decision 14\"; L204 \"serves lines 35, 39 and 46: one write, one message. It is built after line 46.\"; L246 row \"Plans damaged by 3.2 | 35, 39, 46\"; L1370; L1584 \"35 ..., 38, 39, 46, the repair function (decision 14), 43 + 40, 57\".",
+    "stillNeeded": "(1) L187 and L1335 still give the wrapper as \"features30.js:73\" / \"(line 73)\" (L1256 too, though L1245 above it says 75). Add to L192: \"The wrapper is at features30.js:75 wherever these lists and the sections of lines 35 and 39 say 73.\" (2) The text of the one repair message exists nowhere (new problem 3). (3) The two call sites are not all the ways into Edit mode, and the net's count is not defined (claim a, new problems 1 and 2)."
+   },
+   {
+    "id": "P3",
+    "status": "resolved",
+    "correctedWords": "L237 \"| Per-m² figure in the project header | 22 | \\\"Cost / m²\\\" (direct cost per m², demo 297,929) becomes \\\"Tender price / m²\\\" (demo 350,663)\"; L243 \"a project 5 to 15 points behind with no late trade changes from amber \\\"Behind plan\\\" to green \\\"On plan\\\"\"; L244 \"| Home, by permission | 30 | ...\"; L245 \"| Room types | 16 | No figure; rooms the old rule typed wrongly show \\\"Check type\\\"\"; L89 decision 10 \"One visible change follows: a project 5 to 15 points behind with no late trade now reads green \\\"On plan\\\"\"."
+   },
+   {
+    "id": "P4",
+    "status": "resolved",
+    "correctedWords": "L238 \"Home shows the new cash figure for a project only after that project is next opened\"; L239 \"A team project in another currency pair gets its right currency on Home\"; L240 \"\\\"owed to suppliers\\\" on the company overview and the overdue flag follow\"; L242 \"the \\\"Over budget\\\" alert is not raised while repeats exist, so the bell and Home's count of alerts can drop by one\"; L248 \"No length changes ... Lengths change only when the manager switches the project in Wall settings\"; L249 \"Centre lines once a plan has been opened in Edit (decision 17)\"."
+   },
+   {
+    "id": "P5",
+    "status": "resolved",
+    "correctedWords": "L302 \"(1) The repair below cannot find a team original as written: a team project's list entry carries no `clientKey` ... `loadProjects` therefore also copies `clientKey`\"; L196 \"`loadProjects` (`features3.js:645-651`) is edited by lines 3, 8, 20 and 30. Do them in that order.\"; L247 \"removed from the copy when the original is in the same person's list; a copy restored into another account keeps the link\"; L208 \"the repair of 8 only with the `loadProjects` edit of item 1\". Code agrees: features3.js:648 copies no clientKey."
+   },
+   {
+    "id": "P6",
+    "status": "partly",
+    "correctedWords": "L18 \"Nothing typed or entered is dropped silently while the page stays open\"; What's new 1 (L1562) \"(A first step; saving itself becomes fast in 3.3.)\"; 2 (L1563) \"kept in a \\\"Not saved\\\" list on this phone\"; 6 (L1567) \"(Hidden on screen; full separation comes in 3.3.)\"; 10 (L1571) as asked; L1668 \"five of the 30 are stop-gaps until 3.3 (lines 1, 5, 13, 30, 57)\". All six changes the first check asked for are made.",
+    "stillNeeded": "L39 still says \"Five lines are stop-gaps; each is called that here, in \\\"What's new\\\" and to the owner.\" In \"What's new\" only items 1 and 6 say so; items 2 (line 5), 9 (line 13) and 10 (line 57) do not. Change L39 to: \"Five lines are stop-gaps; each is called that here and to the owner. \\\"What's new\\\" says so for lines 1 and 30 and states the limit for lines 5, 13 and 57.\""
+   },
+   {
+    "id": "P7",
+    "status": "partly",
+    "correctedWords": "L1565 \"Cash-book totals now add the rounded rows you see, so a total can differ by one dinar from before.\"; L1564 \"Quantities are net; wastage is inside the rate. ... The Excel bill is marked \\\"Internal cost bill\\\" and ends on the tender price.\"; L1569 \"Open Edit once on each plan changed in 3.2: the app repairs it and says what changed.\"; L1570 \"there is no \\\"Over budget\\\" alert meanwhile. \\\"Expand repeats\\\" brings both back, but it cannot be undone except from a backup.\"; L36 \"the person is told, in the way section 9 lists for each case.\"",
+    "stillNeeded": "The corrections added a row that breaks the same rule again: L236 \"| WhatsApp bill text | decision 18 | The \\\"Direct cost\\\" line is gone | \\\"What's new\\\" |\" but none of the 11 lines mentions it. Add to What's new 3: \"The WhatsApp bill summary no longer shows the direct cost.\" Also L243 names \"What's new\" for the amber-to-green change and item 11 (L1572) does not say it; add: \"A project less than 15 points behind with no late work now reads \\\"On plan\\\".\""
+   },
+   {
+    "id": "P8",
+    "status": "partly",
+    "correctedWords": "L96 decision 17 \"In a centre-line project a plan that is placed but has never been opened in Edit is still measured by the 3.1 rule, between inside faces, and its bill line says so (\\\"inside faces: plan not turned into walls yet\\\") ... party-wall leaves stay measured where they face each other and are subtracted from the centre-line outside total\"; L249; L1410; L1668 \"line 43 measures a plan on centre lines only once it has been opened in Edit (decision 17)\".",
+    "stillNeeded": "What's new 8 (L1569) still says without the condition \"New projects measure walls on centre lines.\" Change to: \"New projects measure walls on centre lines once a plan has been opened in Edit; until then its bill line says \\\"inside faces\\\".\" The floor that is not walls while its apartments are is not settled (new problem 6)."
+   },
+   {
+    "id": "P9",
+    "status": "resolved",
+    "correctedWords": "L97 decision 18 \"the line \\\"Direct cost (materials + labour)\\\" is removed from the message; the tender price, built area and trades stay ... `d4_labels` asserts the message holds \\\"Tender price\\\" and not \\\"Direct cost\\\"\"; L707; L32 \"Imported wage payments whose date falls on a Saturday showing that whole week as paid (found beside line 12, `features12.js:89`): 3.3.\" Code agrees: features4.js:201."
+   },
+   {
+    "id": "P10",
+    "status": "resolved",
+    "correctedWords": "L208 \"10 with 24; 40 only with 43; the Excel rows of 22 only with 11; the repair (35, 46) only with 39; the figure 44,219,995 of 25 only with 20; 5 only with 6; the repair of 8 only with the `loadProjects` edit of item 1.\""
+   },
+   {
+    "id": "P11",
+    "status": "resolved",
+    "correctedWords": "L53 \"`APP_VER` (`features20.js:13`) becomes `32.1`. `verLabel` (`features20.js:15`) is rewritten so that 32.1 shows \\\"3.2.1\\\", 32 shows \\\"3.2\\\" and 33 shows \\\"3.3\\\" ... `RELEASES` gets a new first entry ... `tests_mr/t9d_version.js` ... is updated to expect \\\"v3.2.1\\\", \\\"Version 3.2.1\\\", the older list starting \\\"Version 3.2\\\", and `babyVerSeen` \\\"32.1\\\"\"; L212 item 17. Checked against the code (claim f)."
+   },
+   {
+    "id": "P12",
+    "status": "resolved",
+    "correctedWords": "L209 \"Plan pointer handlers (`plBind` down / up / cancel, `features27.js:213-246`; `wlDown` / `wlUp`, `features30.js:142-163`) are edited by line 1 (part A) and by line 57 (part D). Line 57 is written on top of line 1's version.\"; L210 \"Line 5 uses line 6's reload (decision 23)\"; L433; L486 \"Plan gestures: section 8, item 14 (a finger may still pan and tap-select during a save; only a move is refused)\". Both meetings are now stated; what decisions 22 and 23 leave undefined is under new problems 5 and 7."
+   },
+   {
+    "id": "P13",
+    "status": "resolved",
+    "correctedWords": "L98 decision 19 \"The touch rule (line 57) also covers plans that are not walls yet\"; L99 decision 20 \"Kurdish dates use month names (line 70); numbers only was not chosen. The spelling of the 19 words is question 4.\"; L100 decision 21 \"a failure that is clearly \\\"no permission\\\" is tried once more when the card is tapped ... Every other failure is \\\"No connection\\\", with no Remove.\"; L343. (What \"clearly\" means is not written: new problem 9.)"
+   },
+   {
+    "id": "P14",
+    "status": "resolved",
+    "correctedWords": "L220 \"Written by the two \\\"new project\\\" paths and by the Wall settings switch\"; L224 \"| Room, door / window list entry | one flag, only if the deduction check during building shows it is needed |\"."
+   },
+   {
+    "id": "P15",
+    "status": "resolved",
+    "correctedWords": "L264 \"`features10.js:171` (office task status used as a class name) gets the same fixed-list check\"; L192 \"`oneOf` is also used at `features10.js:171`.\""
+   },
+   {
+    "id": "P16",
+    "status": "resolved",
+    "correctedWords": "L198 \"The Home overview ... is touched by lines 20, 30 and 26 (part C, one sitting) and by lines 22 and 25 (part B, labels only). `r7_money_agree` (part C) finds the cash tile by its position, the third tile, not by its label\"; L211 \"Month labels (`features2.js:309`, `features3.js:419`) are edited by line 54 ... and by line 70 ...: do 54 first.\"; L192 \"The Home overview is touched by five lines\"."
+   },
+   {
+    "id": "P17",
+    "status": "resolved",
+    "correctedWords": "L86 decision 7 \"and the project card's total and per-m² figure (drawn only when the viewer holds the \\\"prices\\\" permission for that project; `r1_home_roles` gains a member without it)\"; L1074; L244 \"and the card's price\". Code agrees that today the card prints both with no check (app.js:368-369). The reader's test at L1093 (\".pc-total still 'IQD 273,152,287'\" for the buyer) does not clash: the buyer holds \"prices\"."
+   },
+   {
+    "id": "Q1",
+    "status": "partly",
+    "correctedWords": "L96 decision 17 (as quoted under P8); L1574 texts \"inside faces: plan not turned into walls yet\", \"{n} plans not turned into walls yet are on inside faces\", \"Wall lengths from this plan are now measured on centre lines: {a} m becomes {b} m.\"; L1410 adds the case to `w_g13_measure.js`.",
+    "stillNeeded": "Add to decision 17: \"The scope of the bill line decides. A floor-level or building-level line follows the floor's plan: a floor that is not walls yet is measured between inside faces even where apartments on it are already walls, and says so. Pressing Edit on a floor turns the floor and all its apartments into walls (features30.js:319-333); the message then gives the floor's total before and after.\""
+   },
+   {
+    "id": "Q2",
+    "status": "resolved",
+    "correctedWords": "L97 decision 18 and L707 \"the WhatsApp bill text (`features4.js:201`) loses its \\\"Direct cost (materials + labour)\\\" line in this release.\" (the builder's own guess, adopted)."
+   },
+   {
+    "id": "F1",
+    "status": "resolved",
+    "correctedWords": "L302 \"`loadProjects` therefore also copies `clientKey` from the te[am record]\"; L196 \"line 8 adds `clientKey` to the fields copied from a team record onto the list entry, so that its repair can find a team original\"."
+   },
+   {
+    "id": "F2",
+    "status": "resolved",
+    "correctedWords": "L101 decision 22 \"`guard` stays busy for as long as a form window is open, and during exports and the AI check. The \\\"Saving…\\\" sign is therefore driven by database writes in flight (counted in the outermost database wrapper) and shown after 0.4 s of them. ... a tap refused while the app is busy for another reason gets \\\"Still working - try again in a moment.\\\"\"; L486. The wrapper exists (claim e); the counting rule itself needs one more sentence (new problem 5)."
+   }
+  ],
+  "claims": [
+   {
+    "claim": "(a) decision 14: wrapper at features30.js:75; ACT.select keeps Edit mode; wlWrite wrapper at :239 runs wlSyncOpenings; the net's rule is well defined; wlRepair can run once per plan from those two places",
+    "verdict": "wrong",
+    "evidence": "The three code facts are right: features30.js:75 is the ACT.plEdit wrapper (a second one at :212); actions.js:759 `select:d=>{ sel={...}; ...; render(); }` does not touch plEdit; features30.js:239 runs `wlSyncOpenings` after every wlWrite. Two things are not right. (1) The two places are not all the ways a walled plan is shown in Edit mode. plOn and plEdit are set only at features27.js:76, :96 (plOpen), :97 (plClose clears plOn, not plEdit), :259 and :311; openProject (actions.js:63-77) resets neither and picks the selection itself (:74-75), and the panel shows the plan whenever plOn===P.id (features27.js:93). So going Home and opening the same project again, or reloadKeep (features4.js:89-98, used by Undo/Redo and by lines 5 and 6), shows a plan in Edit mode through neither place. Choosing a ROOM of another apartment also changes the plan (planScope, features27.js:43-48), and code that sets the selection without ACT.select does too (actions.js:163 delete apartment, :193 copy apartment, :203 duplicate floor; copies carry the same 3.2 damage). The site app is not a path (features27.js:311 sets plEdit=false); Revit import cannot be started while the plan panel is open and builds its lists itself (features31.js:91). (2) The net is buildable but not defined: one door in a wall between two rooms is one plan opening and two list entries, the neighbour's marked side \"other\" (features30.js:224-225), and lists also hold typed entries (features30.js:227). Counted as written, every door added to a shared wall raises the lists by 2 against 1 and shows the message. Also not every plan save passes the wrapper: wlConvert (features30.js:49-58), the two dimension saves (:139, :208), wall type (:353-355) and the Revit import (features31.js:83) write the plan directly.",
+    "correctedText": "\"It runs once per plan per page load, the first time that plan is drawn in Edit mode, whatever led there: Edit pressed; another floor, apartment or room chosen; the same project opened again or reloaded while Edit was left on; a copy or a delete that selects another plan. It is one check where the plan panel is drawn in Edit mode, not two call sites. ... the wrapper compares, before and after, the number of entries made from the plan's own doors and windows for the room itself (entries with `wl` and without side \\\"other\\\"; typed entries and the neighbour's copy are not counted)\""
+   },
+   {
+    "claim": "(b) decision 17: plPlanLength measures walled scopes through wcKinds/wcTotals and unwalled placed scopes through pcWalls/pcWallTotals; buildable in the computeBasis wrapper; no other consumer shows a different length",
+    "verdict": "right",
+    "evidence": "features29.js:20-26 is plPlanLength (not 20-35; the computeBasis wrapper is :27-33). :23 walled scope: `s.kind===\"floor\"?wlFloorTotals(s):wcTotals(W.walls,wcKinds(W.walls,W.rooms))`; :24 unwalled but placed: `pcWallTotals(pcWalls(plItems(s).items,plWallOpts(s)))`. Buildable if plPlanLength also reports how many scopes went each way. No other consumer prints a wall length: the plan drawing (features30.js:88) and the 3D boxes (:360) use wcKinds for kinds only; wlFloorTotals (:315-317) is called only from plPlanLength; the party-pair label (:351) is face to face, as decision 17 keeps it; Excel, tender and WhatsApp print the computed bill lines; the site app gets no bill (features3.js:148 copies partyDouble, wallThk, wallHeightDefault only). One case the decision does not cover: a floor-level or building-level line takes the FLOOR as its scope (features29.js:21), so an apartment already turned into walls is measured on inside faces inside its floor's line until the floor itself is opened in Edit (new problem 6)."
+   },
+   {
+    "claim": "(c) decision 18: boqWaText pushes the direct cost right after the tender price; removing that line leaves a meaningful message; not sent elsewhere to a client",
+    "verdict": "right",
+    "evidence": "features4.js:201 (function at 196-206): `\"*\"+T(\"Tender price\")+\":* \"+fmtPair(tot), T(\"Direct cost (materials + labour)\")+\": \"+fmtPair(pk(TS,\"direct\"))`. Without it the message still has client, location, built area, tender price, the per-m² line (:202, renamed by line 22, doc L628), trades at tender level (:203 `pMul(t.amtP,f)`) and the date. The direct figure is used in only two other places: features.js:293 (versions table, on screen) and features.js:529 (the tender document, which lines 10 and 24 handle); the label alone is on the tender card (features.js:259) and under \"Planned margin\" (features9.js:58). The other WhatsApp texts (certificate features4.js:323, subcontractor features5.js:350, payroll features9.js:275, daily summary features14.js:90, minutes features19.js:101) do not use it. Not checked line by line: the client page's data (clientData, features5.js:257); a search finds no direct-cost key in that file. Outside this claim: a share link publishes the whole project record and every bill item with its rates (actions.js:878-881); I cannot tell whether share links are given to clients."
+   },
+   {
+    "claim": "(d) decisions 21 and 23: netFlush has no reload; reloadKeep exists at features4.js:89 and can be called after a flush; loadProjects can tell a permission failure from others in the test mock",
+    "verdict": "wrong",
+    "evidence": "Two of the three parts are right. netFlush (features13.js:46-51) only sends, drops and toasts: no reload, no render. reloadKeep is at features4.js:89-98: it calls openProject(P.id), restores tab, selection and undo lists, redraws and scrolls to the top; it can be called after a flush, but a flush runs from timers and the online event (features13.js:52), not from a tap (new problem 7). The third part is not true today: the mock the tests use (the `mock` string in test13.js, taken and patched by tests_mr/mr_lib.js:5-9) holds no permission error at all (no \"permission\", \"denied\" or \"forbidden\" anywhere in either file); its only failure is 'Failed to fetch' when offline (mr_lib.js:8). loadProjects throws the error away: features3.js:648 `catch(e){ p.gone=true; }`, and a missing record is `m.exists` false, also p.gone. Nothing can be told apart until the mock gains a refusal and the catch looks at the error. The app already has the word list for it: netErr, features13.js:14.",
+    "correctedText": "L343: \"`s2_offline_team` gains that case. The test mock (the `mock` string of test13.js, patched in tests_mr/mr_lib.js) first gains a way to refuse one path with an error whose message holds \\\"permission\\\"; it has none today. \\\"Clearly no permission\\\" means the error matches the list `netErr` already uses (features13.js:14).\""
+   },
+   {
+    "claim": "(e) decision 22: guard stays busy while a form window is open and during exports and the AI check; there is an outermost database wrapper in which writes in flight can be counted",
+    "verdict": "right",
+    "evidence": "guard: actions.js:847 (`busy` at :846), wrapped at features4.js:315 (undo grouping) and features20.js:46 (error log). The click listener (actions.js:848-856) returns early for clicks inside `.modal-ov` and otherwise runs `guard(()=>fn(...))`, so busy holds for as long as the handler awaits a form window, an export or the AI check. The outermost database wrapper is `wrapDb`, features4.js:79-88 (document set / update / delete at :82, collection add at :84). It is put on by the loadProfile wrapper at features4.js:314, over `wrapQueue` (features13.js:25-44, put on at features13.js:62). Only these two wrappers exist. Not counted there: the offline queue's own sending, which writes through `rawDb` (features13.js:45-51), and supDb (features20.js:27). Reads are not wrapped, so the count falls to zero between two writes of one save (new problem 5)."
+   },
+   {
+    "claim": "(f) section 3 Version: verLabel at features20.js:15, RELEASES, whatsNew, babyVerSeen; t9d_version.js asserts what the document says",
+    "verdict": "right",
+    "evidence": "features20.js:13 `const APP_VER=32;`; :15 verLabel `(n/10).toFixed(1)` (prints \"3.2\" for 32.1, as the document says); :16-23 RELEASES; :92-97 whatsNew uses RELEASES[0] and stores String(APP_VER) in babyVerSeen (:97); :99 `if(seen>=APP_VER) return;` is the only comparison; all other uses print through verLabel (:34, :107, :119, :131, :136, :143). tests_mr/t9d_version.js asserts footer /^v3\\.2 /, \"· Version 3.2\", 'Version 3.2' in What's new, the older list 'Version 3.1 | Version 3.0 | ... | Version 2.6' and babyVerSeen '32'. The rewritten verLabel must keep 30 as \"3.0\" and 29 as \"2.9\", which that older list checks."
+   },
+   {
+    "claim": "(g) section 8 items 13-17: pairings and file:line",
+    "verdict": "right",
+    "evidence": "plBind is features27.js:205-247: pointerdown :212-220, up and cancel :232-246. wlDown features30.js:142-146, wlUp :151-163 (both are wrapped again later in the file, wlDown at :262 and :335, wlUp at :265 and :339; item 14 does not name those). Month labels: features2.js:309 and features3.js:419, both `toLocaleDateString(dateLocale(),{month:\"short\",year:\"2-digit\"})`. test5.js, test23.js and test23c.js (in the scratchpad root, not tests_mr) contain `[data-act=tender]`. They are not the only ones: all.js, audit33/office/arith.js, audit33/office/walk5.js, audit33/lang/cap.js, guide/s1c.js and guide/ml/s1c.js contain it too (new problem 12). No tests_mr script quotes \"Profit so far\", \"Cost / m²\", \"GRAND TOTAL\", \"Behind\", 44,219,996 or \"Total qty\" (search finds none). Item 1's order 3, 8, 20, 30 and item 9's \"built after line 46\" agree with section 12 (L1584)."
+   },
+   {
+    "claim": "(h) section 9, both tables and the sentence under the second table",
+    "verdict": "wrong",
+    "evidence": "Still left out or described wrongly: (1) L236 says the person learns of the WhatsApp change from \"What's new\"; no line there says it. (2) L246 \"for projects imported from Revit, also at any later save of that plan\": the code rule is not tied to Revit; wlSyncOpenings runs after every wall save of any walled plan (features30.js:239), so a hand-drawn plan with a door in a wall that bounds no room changes the same way. (3) L251 \"an existing project that nobody edits\": by decision 14 and L246 room sizes, door and window counts and deductions change as soon as a damaged plan is shown in Edit mode, with no edit made. (4) L251 \"Only the wording of \\\"From plan\\\" lines gains the rule's name\" leaves out the metres that close no room, which L248 adds to the same lines. (5) Line 20's own Risk paragraph (L1062) says the daily summary's money line still adds raw amounts and can differ by one dinar from the cash book; no row says it. (6) A floor that is not walls while its apartments are (new problem 6) has no row. The first table needs no new row: the corrections store nothing new.",
+    "correctedText": "L251: \"The on-screen bill of quantities of an existing project in which nobody changes anything and nobody opens a plan in Edit keeps exactly the same quantities, rates, amounts and grand total as in 3.2. Only the wording of \\\"From plan\\\" lines changes (the rule's name and the metres of wall that close no room) ...\" L246: \"... when the plan is shown in Edit mode (decision 14); a plan that holds a door or window in a wall bounding no room (in practice plans imported from Revit) also at any later save of its walls\". L236 last cell: keep \"What's new\" and add the sentence to item 3 (see P7). L238, add: \"The daily summary's money line can differ from the cash book by one dinar until 3.3.\""
+   },
+   {
+    "claim": "(i) section 11 \"What's new\": no line promises more than the fix delivers or leaves out something a user must know",
+    "verdict": "wrong",
+    "evidence": "Item 8 (L1569) \"New projects measure walls on centre lines.\" promises more than decision 17 gives (L249 \"Centre lines once a plan has been opened in Edit\"; L1668 tells the owner so, the users are not told). Left out: the WhatsApp bill summary losing its direct-cost line (L236 names \"What's new\"); the change from amber \"Behind plan\" to green \"On plan\" (L243 names \"What's new\"; item 11 says only \"the header follows its rows\"). Stop-gaps: items 1 and 6 say \"first step\" / \"comes in 3.3\"; item 2 (line 5) says \"on this phone\"; item 9 (line 13) states its limits; item 10 (line 57) has no such word, while L39 says each stop-gap is called one in \"What's new\". Item 1 \"What you type while the app is saving is now kept and saved\" lacks the limit that goal 1 (L18) now carries: \"while the page stays open\".",
+    "correctedText": "8: \"... New projects measure walls on centre lines once a plan has been opened in Edit; until then its bill line says \\\"inside faces\\\".\" 3, add: \"The WhatsApp bill summary no longer shows the direct cost.\" 11, add: \"A project less than 15 points behind with no late work now reads \\\"On plan\\\".\" 1: \"What you type while the app is saving is now kept and saved, as long as the page stays open. ...\""
+   }
+  ],
+  "newProblems": [
+   {
+    "severity": "high",
+    "where": "Decision 14 (L93), the net in the wlWrite wrapper; L1370; L1574",
+    "says": "\"compares the number of doors and windows in the rooms' lists before and after; when it rises by more than the plan's own count of openings rose, it shows \\\"{n} doors or windows that belonged to no room were added to their rooms. The bill counts them now.\\\"\"",
+    "evidence": "features30.js:224-225: one opening is pushed into the list of every room it touches, the neighbour's copy with side \"other\". A door added to a wall between two rooms is +1 on the plan and +2 in the lists, so the rule as written shows the message on the most ordinary edit. Lists also hold typed entries (features30.js:227). The document's own test for line 46 counts \"entries without side 'other'\" (L1386), the decision does not.",
+    "fix": "\"... compares, before and after, the number of entries made from the plan's own doors and windows for the room itself (entries with `wl` and without side \\\"other\\\"; typed entries and the neighbour's copy are not counted); when that number rises by more than the plan's own count of openings rose, it shows ...\"",
+    "confidence": "certain"
+   },
+   {
+    "severity": "medium",
+    "where": "Decision 14 (L93), section 8 item 9 (L204), What's new 8 (L1569)",
+    "says": "\"It runs once per plan per session, at the moment that plan is shown in Edit mode: when Edit is pressed (`ACT.plEdit` wrapper, `features30.js:75`) and when another floor or apartment is chosen in the tree while Edit is already on\"",
+    "evidence": "Edit mode outlives the project being closed: plEdit is cleared only at features27.js:76, :96 and :311, and plClose (:97) clears plOn only; openProject (actions.js:63-77) clears neither and chooses the selection itself (:74-75). Opening the same project again, or reloadKeep (features4.js:89-98), shows a plan in Edit mode through neither named place. A room of another apartment chosen in the tree changes the plan as well (features27.js:43-48), and so do actions.js:163, :193 and :203, which set the selection without ACT.select. \"Session\" is not defined.",
+    "fix": "\"It runs once per plan per page load, the first time that plan is drawn in Edit mode, whatever led there: Edit pressed; another floor, apartment or room chosen; the project opened again or reloaded while Edit was left on; a copy or a delete that selects another plan. It is built as one check where the plan panel is drawn in Edit mode, not as two call sites.\" Item 9: the same words. `w_rev05_import.js` gains: leave Edit on, go Home, open the project again: the message appears before any save.",
+    "confidence": "certain"
+   },
+   {
+    "severity": "medium",
+    "where": "Decision 14 (L93, L246) against the New-text lists of lines 35, 39 and 46 (L1275, L1354, L1394) and section 11 (L1574)",
+    "says": "\"One `wlWrite`, one message naming the rooms and the counts.\"",
+    "evidence": "No such text is written anywhere. L1574 adds only the net's sentence and the ending \"Undo brings the plan back as it was until its walls are next changed.\" The readers' lists keep three separate messages: L1275 \"The walls of this plan were repaired. These rooms have their own space again: {room names}.\", L1354 \"{n} doors or windows were put back on their walls. The bill counts them again.\", L1394 \"{n} doors or windows belong to no room and are not in the bill.\" The corrections on lines 35, 39 and 46 do not say these are replaced. The builder would have to invent the text and its three translations.",
+    "fix": "Add to section 11: \"Repair message, one toast, each sentence only when its count is above 0: 'This plan was repaired. These rooms have their own space again: {room names}. {b} doors or windows were put back on their walls. {c} doors or windows that belonged to no room were added to their rooms. The bill counts them now. Undo brings the plan back as it was until its walls are next changed.' It replaces the readers' texts at lines 1275 and 1354; the text at line 1394 [stays / goes].\"",
+    "confidence": "certain"
+   },
+   {
+    "severity": "medium",
+    "where": "Line 25's section (L590, L596), which has no correction paragraph, against section 8 item 4, L208 and L238",
+    "says": "L590 \"The number does not change: IQD 44,219,996 in both places\"; L596 \"its value 'IQD 44,219,996' ... the tile 'Cash balance' shows the same 44,219,996\"",
+    "evidence": "L238 \"the demo: 44,219,996 → 44,219,995\"; L208 \"the figure 44,219,995 of 25 only with 20\"; section 8 item 4 has `d4_labels` assert 44,219,995. Part C (line 20) is built before part B (line 25) by decision 16, so the figure is already 44,219,995 when this test is written. A builder working from the section writes the old number.",
+    "fix": "Open line 25's section with: \"Designer's correction (after the check). Line 20 is built before this line and changes the figure by one dinar: read 44,219,995 wherever this section says 44,219,996 (section 8, item 4).\"",
+    "confidence": "certain"
+   },
+   {
+    "severity": "medium",
+    "where": "Decision 22 (L101) against line 1's test s6_typing (L506) and section 8 item 14 (L209)",
+    "says": "\"driven by database writes in flight (counted in the outermost database wrapper) and shown after 0.4 s of them. A tap refused while writes are in flight gets \\\"Still saving ...\\\"\"",
+    "evidence": "The wrapper (wrapDb, features4.js:79-88) sees writes only; reads are not wrapped, so the count returns to zero between two writes of one save. s6_typing delays \"each request ... 150 ms and then 400 ms\" (L506) and expects the sign and \"Still saving\" on a tap during the save: with 150 ms per write no write lasts 0.4 s, and a tap that lands between two writes would get \"Still working\". The decision does not name the wrapper either. L209 still says a refused move gets \"Still saving\" in every case.",
+    "fix": "L101: \"A save is in flight from the first database write of the running action until that action ends; the gaps between its writes count. The sign shows when that has lasted 0.4 s. Writes are counted in `wrapDb` (features4.js:79-88: set, update, delete at :82, add at :84); the offline queue's own sending (features13.js:46-51) is not counted.\" L209: \"only a move is refused, with the words of decision 22\".",
+    "confidence": "likely"
+   },
+   {
+    "severity": "medium",
+    "where": "Decision 17 (L96), L249, L1410",
+    "says": "\"A plan becomes walls when someone presses Edit on it, or when it comes from Revit. ... the conversion message adds \\\"Wall lengths from this plan are now measured on centre lines: {a} m becomes {b} m.\\\"\"",
+    "evidence": "A floor-level or building-level line takes the floor as its scope (features29.js:21). If the floor is not walls, :24 measures it by the 3.1 rule from plItems, which draws an apartment that is already walls from its outlines (features30.js:36-46). So in a centre-line project the same apartment reads centre lines on its own line and inside faces inside its floor's or the building's line. Pressing Edit on a floor turns all its apartments into walls first (features30.js:319-333), so an apartment also becomes walls without Edit being pressed on it, and {a} and {b} are not defined for that case.",
+    "fix": "Add to decision 17: \"The scope of the bill line decides. A floor-level or building-level line follows the floor's plan: a floor that is not walls yet is measured between inside faces even where apartments on it are already walls, and says so. Pressing Edit on a floor turns the floor and all its apartments into walls; the message then gives the floor's total before and after.\" Add that case to `w_g13_measure.js`.",
+    "confidence": "likely"
+   },
+   {
+    "severity": "medium",
+    "where": "Decision 23 (L102), L433, section 8 item 15 (L210)",
+    "says": "\"when entries are moved to \\\"Not saved\\\" and their project is open, the screen is reloaded once from the server after the flush (line 6's reload)\"",
+    "evidence": "reloadKeep (features4.js:89-98) re-opens the project, redraws and scrolls to the top. A flush is started by a timer or the online event (features13.js:52), not by a tap, so it can end while a form window is open or the person is typing; goal 1 (L18) promises nothing typed is dropped. The decision gives no rule for that moment and none for telling which queued entry belongs to the open project.",
+    "fix": "Add to L102: \"The reload waits until no action is running and no form window is open. An entry belongs to the open project when its path starts with that project's root. In the site app the reload is the one the readers' note names for it, not `reloadKeep`.\" `s5_queue` gains: a form window open when the flush ends keeps its typed text.",
+    "confidence": "likely"
+   },
+   {
+    "severity": "low",
+    "where": "Section 9, L236, against section 11 (L1562-1572)",
+    "says": "\"| WhatsApp bill text | decision 18 | The \\\"Direct cost\\\" line is gone | \\\"What's new\\\" |\"",
+    "evidence": "None of the 11 lines mentions the WhatsApp summary. The anti-goal at L36 rests on this column being true.",
+    "fix": "What's new 3, add: \"The WhatsApp bill summary no longer shows the direct cost.\"",
+    "confidence": "certain"
+   },
+   {
+    "severity": "low",
+    "where": "Decision 21 (L100) and the correction on line 3 (L343)",
+    "says": "\"a failure that is clearly \\\"no permission\\\"\"; \"`s2_offline_team` gains that case (the mock refuses the team record with a permission error)\"",
+    "evidence": "\"Clearly\" is not defined, and loadProjects throws the error away (features3.js:648 `catch(e){ p.gone=true; }`). The mock (test13.js, patched at tests_mr/mr_lib.js:5-9) has no permission error; section 8 item 17 does not list the mock among the things that change.",
+    "fix": "L100: \"clearly 'no permission' = the error matches the list `netErr` already uses (features13.js:14)\". L212, add: \"the test mock gains a way to refuse one path with a permission error (line 3)\".",
+    "confidence": "certain"
+   },
+   {
+    "severity": "low",
+    "where": "L251, the sentence under the second table, against decision 14 and L246",
+    "says": "\"The on-screen bill of quantities of an existing project that nobody edits keeps exactly the same quantities ...\"",
+    "evidence": "L246: room sizes, door and window counts and deductions change \"when the plan is shown in Edit mode\", with nothing edited. The owner reads this sentence as the promise.",
+    "fix": "\"... of an existing project in which nobody changes anything and nobody opens a plan in Edit keeps exactly ...\"",
+    "confidence": "certain"
+   },
+   {
+    "severity": "low",
+    "where": "Section 7 (L187) and line 39's section (L1335); L192",
+    "says": "L187 \"ACT.plEdit wrapper, features30.js:73\"; L1335 \"ACT.plEdit wrapper (line 73)\"",
+    "evidence": "The wrapper is at features30.js:75, as L93, L204 and L1245 now say. L192 corrects four things in the lists above it but not this number; line 39's correction (L1325) does not either.",
+    "fix": "L192, add: \"The wrapper is at features30.js:75 wherever these lists and the sections of lines 35 and 39 say 73.\"",
+    "confidence": "certain"
+   },
+   {
+    "severity": "low",
+    "where": "Section 8 item 17 (L212)",
+    "says": "\"the scripts that click `[data-act=tender]` and expect a file at once (`test5`, `test23`, `test23c`; item 6)\"",
+    "evidence": "The same selector is also in all.js, audit33/office/arith.js, audit33/office/walk5.js, audit33/lang/cap.js, guide/s1c.js and guide/ml/s1c.js (search of the scratchpad, snapshots and source copies left out). I did not check which of them are rerun for the release.",
+    "fix": "\"... (`test5`, `test23`, `test23c`; also all.js, audit33/office/arith.js, audit33/office/walk5.js, audit33/lang/cap.js and the guide scripts guide/s1c.js and guide/ml/s1c.js, for those that are rerun)\"",
+    "confidence": "likely"
+   },
+   {
+    "severity": "low",
+    "where": "Section 9, L246",
+    "says": "\"for projects imported from Revit, also at any later save of that plan\"",
+    "evidence": "The rule sits in the wrapper that runs after every wall save of any walled plan (features30.js:239); nothing in it looks at where the plan came from. A hand-drawn plan with a door in a wall that bounds no room changes the same way.",
+    "fix": "\"a plan that holds a door or window in a wall bounding no room (in practice plans imported from Revit) also at any later save of its walls\"",
+    "confidence": "certain"
+   }
+  ],
+  "note": "Of the 21 earlier items, 16 are resolved and 5 are partly resolved (P2, P6, P7, P8, Q1); none is untouched. Of the nine new claims, five hold (b, c, e, f, g) and four do not hold in full (a, d, h, i). The corrections left 13 new problems: 1 high, 6 medium, 6 low.\n\nThe one high problem is the count the safety net uses in decision 14: as written it would show a false message whenever a door is added between two rooms.\n\nNot checked: I did not run the designer's room-name script (design321/recheck/rt2.js), so \"none of the 69 names changes\" in decision 26 is unverified. I did not read the client page's data function line by line. I did not check which regression lists include the extra scripts that click the tender button. Nothing was changed anywhere and no notes file was written."
+ }
+}

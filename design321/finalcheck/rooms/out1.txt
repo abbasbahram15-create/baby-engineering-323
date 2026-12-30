@@ -1,0 +1,109 @@
+old names: table 142 second check 215
+reader names 69
+names 215 duplicates 0
+ar {"n":63,"ok":40,"miss":17,"wrong":6}
+ku {"n":61,"ok":32,"miss":20,"wrong":9}
+tr {"n":42,"ok":27,"miss":11,"wrong":4}
+en {"n":49,"ok":14,"miss":28,"wrong":7}
+WRONG ar O | صالة الصلاة | got living | want other | hit: hall:صالة | prayer hall
+WRONG ar O | صالة العمليات | got living | want other | hit: hall:صالة | operating theatre (Iraqi hospital word)
+WRONG ar O | عيادة الاطفال | got bedroom | want other | hit: bedroom:أطفال | children clinic
+WRONG ar O | صالون حلاقة | got living | want other | hit: hall:صالون | barber shop
+WRONG ar O | مجلس الادارة | got living | want other | hit: living:مجلس | board room
+WRONG ar R | حمام السباحة | got bathroom | want other | hit: bathroom:حمام(?! ?سباح) | swimming pool, with the article
+WRONG ku O | پۆلی خوێندن | got office | want other | hit: office:خوێندن | class room
+WRONG ku O | هۆڵی تاقیکردنەوە | got living | want other | hit: hall:^هول | exam hall
+WRONG ku O | هۆڵی بۆنەکان | got living | want other | hit: hall:^هول | events hall
+WRONG ku O | هۆڵی کۆبونەوە | got living | want other | hit: hall:^هول | meeting hall, one و
+WRONG ku O | هۆڵی نەشتەرگەری | got living | want other | hit: hall:^هول | operating theatre
+WRONG ku O | پزیشکی منداڵان | got bedroom | want other | hit: bedroom:منداڵ | children doctor
+WRONG ku O | ساڵۆنی ئارایشت | got living | want other | hit: hall:ساڵۆن | beauty salon
+WRONG ku O | نۆمی دووەم | got bedroom | want other | hit: bedroom:نوم | second floor (نۆم = نهۆم)
+WRONG ku O | هۆڵی لەشجوانی | got living | want other | hit: hall:^هول | gym
+WRONG tr R | Kitaplık | got kitchen | want office|other | hit: kitchen:kit | book room
+WRONG tr O | Çok amaçlı salon | got living | want other | hit: hall:salon | multi-purpose hall
+WRONG tr O | Güzellik salonu | got living | want other | hit: hall:salon | beauty salon
+WRONG tr R | Antrenman salonu | got corridor | want other | hit: corridor:antre, hall:salon | training hall
+WRONG en O | Assembly hall | got living | want other | hit: hall:hall\b | school
+WRONG en O | Exam hall | got living | want other | hit: hall:hall\b | school
+WRONG en O | Beauty salon | got living | want other | hit: hall:salon | shop
+WRONG en O | Kids play area | got bedroom | want other | hit: bedroom:kid | 
+WRONG en R | Kidney dialysis | got bedroom | want other | hit: bedroom:kid | clinic
+WRONG en O | Lift hall | got living | want corridor|other | hit: hall:hall\b | lift lobby
+WRONG en R | Retail store | got store | want other | hit: store:stor(?!e?y) | a shop
+MISS  ar C | غرفة الاولاد | got other | want bedroom | hit: - | boys room, hamza left out
+MISS  ar C | غرفة البنات | got other | want bedroom | hit: - | girls room
+MISS  ar O | غرفة الوالدين | got other | want bedroom | hit: - | parents room
+MISS  ar O | غرفة الخدم | got other | want bedroom | hit: - | servants room
+MISS  ar O | ديوخانة | got other | want living | hit: - | Iraqi guest room
+MISS  ar O | المضيف | got other | want living | hit: - | Iraqi guest hall
+MISS  ar C | مرافق | got other | want bathroom | hit: - | Iraqi everyday word for WC, alone
+MISS  ar C | المرافق الصحية | got other | want bathroom | hit: - | with the article
+MISS  ar O | دورة المياه | got other | want bathroom | hit: - | with the article
+MISS  ar O | دورات مياه | got other | want bathroom | hit: - | plural
+MISS  ar O | مغسلة | got other | want bathroom | hit: - | singular of مغاسل
+MISS  ar O | موزع | got other | want corridor | hit: - | distribution lobby
+MISS  ar O | مخازن | got other | want store | hit: - | plural
+MISS  ar O | غرفة خزن | got other | want store | hit: - | storage room
+MISS  ar C | غرفة المدير | got other | want office | hit: - | manager room
+MISS  ar C | الادارة | got other | want office | hit: - | administration
+MISS  ar O | غرفة المحاسبة | got other | want office | hit: - | accounts room
+MISS  ku C | ژووری نووستن | got other | want bedroom | hit: - | dictionary spelling with وو
+MISS  ku C | ژووری مناڵان | got other | want bedroom | hit: - | everyday form of منداڵان
+MISS  ku C | ژووری ماستەر | got other | want bedroom | hit: - | Kurdish spelling of master
+MISS  ku O | ژووری کچان | got other | want bedroom | hit: - | girls room
+MISS  ku O | ژووری خزمەتکار | got other | want bedroom | hit: - | servant room
+MISS  ku O | ھۆڵ | got other | want living | hit: - | h typed as U+06BE (ھ)
+MISS  ku O | ژوور دانیشتن | got other | want living | hit: - | no izafe
+MISS  ku O | ژووری خێزان | got other | want living | hit: - | family room
+MISS  ku O | چێشت خانە | got other | want kitchen | hit: - | typed with a space
+MISS  ku R | ئاشپەزخانە | got other | want kitchen | hit: - | 
+MISS  ku O | سەرئاو | got other | want bathroom | hit: - | everyday word for WC
+MISS  ku O | پلەکان | got other | want stair | hit: - | the steps
+MISS  ku O | بەلکۆن | got other | want balcony | hit: - | everyday spelling
+MISS  ku O | چونە ژوورەوە | got other | want corridor | hit: - | one و
+MISS  ku O | مەدخەل | got other | want corridor | hit: - | Arabic loan as Kurds write it
+MISS  ku O | داڵان | got other | want corridor | hit: - | 
+MISS  ku O | ئەمبار | got other | want store | hit: - | other spelling of عەمبار
+MISS  ku O | ژووری جلشتن | got other | want store | hit: - | laundry room
+MISS  ku C | نوسینگە | got other | want office | hit: - | one و
+MISS  ku C | ژووری بەڕێوەبەر | got other | want office | hit: - | manager room
+MISS  tr O | Genç odası | got other | want bedroom | hit: - | teen room
+MISS  tr O | Ebeveyn odası | got other | want bedroom | hit: - | parents room
+MISS  tr O | Y. Odası | got other | want bedroom | hit: - | abbreviation of yatak odası
+MISS  tr O | Hizmetçi odası | got other | want bedroom | hit: - | maid room
+MISS  tr O | Yaşam alanı | got other | want living | hit: - | living area
+MISS  tr C | Amerikan mutfağı | got other | want kitchen | hit: - | k softens to ğ before the ending
+MISS  tr O | Çay ocağı | got other | want kitchen | hit: - | tea kitchen
+MISS  tr O | Rüzgarlık | got other | want corridor | hit: - | wind lobby
+MISS  tr O | Kömürlük | got other | want store | hit: - | coal store
+MISS  tr C | Müdür odası | got other | want office | hit: - | manager room
+MISS  tr O | Kütüphane | got other | want office | hit: - | library
+MISS  en O | MBR | got other | want bedroom | hit: - | abbreviation
+MISS  en O | BR-2 | got other | want bedroom | hit: - | abbreviation
+MISS  en O | Badroom 1 | got other | want bedroom | hit: - | typing mistake
+MISS  en O | Servant room | got other | want bedroom | hit: - | 
+MISS  en O | Kichen | got other | want kitchen | hit: - | typing mistake
+MISS  en O | Ketchen | got other | want kitchen | hit: - | typing mistake
+MISS  en R | Toilte | got other | want bathroom | hit: - | typing mistake
+MISS  en O | W/C | got other | want bathroom | hit: - | 
+MISS  en O | Ensuite | got other | want bathroom | hit: - | 
+MISS  en O | Leaving room | got other | want living | hit: - | typing mistake
+MISS  en O | Setting room | got other | want living | hit: - | typing mistake
+MISS  en O | Reciption | got other | want living | hit: - | typing mistake
+MISS  en O | TV room | got other | want living | hit: - | 
+MISS  en O | Majles | got other | want living | hit: - | 
+MISS  en R | Daining room | got other | want dining | hit: - | typing mistake
+MISS  en C | Enterance | got other | want corridor | hit: - | typing mistake
+MISS  en O | Loby | got other | want corridor | hit: - | typing mistake
+MISS  en O | Vestibule | got other | want corridor | hit: - | 
+MISS  en R | Stiar | got other | want stair | hit: - | typing mistake
+MISS  en O | Belcony | got other | want balcony | hit: - | typing mistake
+MISS  en O | Terace | got other | want balcony | hit: - | typing mistake
+MISS  en O | Loundry | got other | want store | hit: - | typing mistake
+MISS  en O | Stock room | got other | want store | hit: - | 
+MISS  en O | W.I.C. | got other | want store | hit: - | walk-in closet
+MISS  en O | Ofice | got other | want office | hit: - | typing mistake
+MISS  en C | Manager room | got other | want office | hit: - | 
+MISS  en C | Admin | got other | want office | hit: - | 
+MISS  en O | Workstations | got other | want office | hit: - | 

@@ -1,0 +1,172 @@
+@@@ README
+Text blocks for patch8.py: the owner's five answers of 13 December 2026 worked into the design.
+A block starts at a line "@@@ KEY" and runs to the next such line. Keys ending in _OLD / _NEW are pairs:
+S<n>_OLD is a piece of text that occurs exactly once in the finished document and is replaced by S<n>_NEW;
+L<n>_OLD is the beginning of exactly one line, which is replaced whole by L<n>_NEW ("(remove)" drops the line).
+
+@@@ FIX70
+Never ask the browser for Kurdish. dFmt() is the one date function: for Kurdish it builds the text itself from the date's own numbers, day first, with no month or day names (the owner's answer to question 4; decision 20); for Arabic, Turkish and English it calls the browser exactly as today (English pinned to en-US, see line 17). Kurdish texts, covering the nine option sets in use: '3/12/2026' (day, month and year: fmtDate, and the all-number date of the papers); '3/12' (day and month); '3/12 07:01' (date and time: fmtWhen and the calculator's history); '28/11' (the day columns of the payroll attendance table: day and month, the weekday's name is not shown); '28/11 – 4/12/2026' (the payroll week heading, made of the day-and-month text and the full date); '12/26' (month and two-digit year: the schedule's month axis and the cash-flow month labels); '07:01' (24-hour time, no morning or afternoon words). Day and month carry no leading zero; hours and minutes have two digits. Digits come out Latin and the numerals switch converts them on screen like every other number ('٣/١٢/٢٠٢٦'). Because the client portal uses fmtDate, it is fixed by the same change. Papers: lines 24 and 11 print their date through fmtDate, which writes the month as a word in English, Arabic and Turkish; a Kurdish paper carries '3/12/2026'. The fault of that date (its order followed the browser) is cured in Kurdish too, because the app now writes the order itself. TRIED on 13 December 2026 in the readable 3.2 copy, on the Kurdish and the Arabic page, numerals switch off and on (design321/ans4/trial.js, result trial.json): the page translator leaves all seven numeric texts unchanged, alone and inside a sentence ('نوێکراوەتەوە 3/12/2026'), and with the switch on changes only the digits; on the right-to-left page every date is drawn day first, in '3/12 07:01' the date stands to the right of the time, and in '28/11 – 4/12/2026' the first day stands on the right, which is the reading order of a right-to-left line.
+
+@@@ ALT70
+Kurdish month and day names ('3ی کانوونی یەکەمی 2026', 'شەممە 28'): the design that was checked three times. It reads more naturally, as Arabic does, but it needs 19 words, two of them with an unsettled spelling. The owner was shown the words and chose numbers (question 4, 13 December 2026); the words are kept in design321/ans4/kurdish-names.md. Also not chosen: a day's name only in the payroll day columns, which would bring seven of the 19 words back (the owner is told that those columns lose the day's name, and can ask for it).
+
+@@@ ASSERTS70
+Unit, for 3 December 2026 07:01 unless said: ckbDate with fmtDate's options === '3/12/2026'; with no options === '3/12/2026'; day and month === '3/12'; day, month and time === '3/12 07:01'; weekday and day for 2026-11-28 === '28/11'; month and two-digit year === '12/26', and for January 2027 === '1/27'; time === '07:01'; for each of the nine option sets the result holds only digits, '/', ':' and a space. Browser, Kurdish app, device en-US, again device ar-IQ and again device tr-TR, the same texts on all three: Home 'نوێکراوە 3/12/2026'; the payroll week of 28 November 2026 (the test steps back to it) is headed '28/11 – 4/12/2026' and its day columns read '28/11' to '4/12'; no text on Home, cash book > payroll, schedule, alerts, requests on the phone or the client portal matches /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/ and none contains 'كانون'; client portal shows 'کۆتایی پلانکراو: 17/4/2027'. With the numerals switch on, Home shows 'نوێکراوە ٣/١٢/٢٠٢٦'. Arabic app still shows '3 كانون الأول 2026'.
+
+@@@ GUIDE70
+Kurdish guide: its pictures that show a date (Home table, alerts, certificates, payroll week, schedule, phone requests, client portal) keep the old form until all pictures are retaken in 3.3 (decision 15). The "What changed in 3.2.1" sheet says that Kurdish dates are now written in numbers, day first.
+
+@@@ RISK70
+A reader can take 3/12 for 12 March: the owner was told this with the question and chose numbers; day first is the order in use in the Kurdistan Region, and the app now writes the same order on every phone. The payroll day columns lose the weekday's name in Kurdish (told to the owner; it can come back with seven words if he asks). '12/26' means month and year on a month axis, beside dates written day/month elsewhere: the neighbours 11/26, 12/26, 1/27 make it clear on the axis. The order of the parts on the right-to-left page was tried on 3.2 (see Fix); re-test it after the build on the payroll week heading and on a date beside a time, with the numerals switch off and on. A date shape added later that ckbDate does not know must fall back to the all-number date, never to the browser. Re-test Arabic and Turkish dates unchanged. Kurdish papers (tender cover, Excel heading, WhatsApp bill text, subcontractor statement) carry '3/12/2026'; line 24's test asserts the month word in English and the digits in Kurdish.
+
+@@@ WHY70
+One function and no word list; the fifteen call changes are mechanical. Size M because of the nine option sets, the browser test on three device languages and the right-to-left re-test.
+
+@@@ OFF70
+Not 'in English': in the phone's language. English appeared because the test machine was English; on an Arabic-set phone a Kurdish user gets Arabic month names in Arabic-Indic digits, on a Turkish-set phone Turkish. So two Kurdish users can see different dates today. The first reader of this line wrote that the short form '3/12' would be read as a fraction by the page translator's number rules in some places; the trial of 13 December did not show that: the translator passes '3/12' unchanged (see Fix).
+
+@@@ WAITS70
+Kurdish month and day names, if the owner asks for them (the 19 words are kept in design321/ans4/kurdish-names.md); a Kurdish (solar) calendar option if ever wanted.
+
+@@@ WHERE70
+shared rules file: ckbDate(date, options), which builds the text from the date's own numbers with no word list, covering the 9 option sets in use (day+month+year, day+month, month+2-digit year, weekday+day, numeric date, time, date+time)
+
+@@@ N70
+Question 4: **numbers only**. This section is rewritten for that answer (decision 20); the month-name design that was checked three times is under "Considered and not chosen".
+
+@@@ N24
+Question 4 reaches this line: a Kurdish paper carries its date in numbers, day first ('3/12/2026'), written by the app itself and so the same on every phone; the month as a word stays for English, Arabic and Turkish. `d1_tender` (a) keeps its English assertion (a month word, not digits/digits/digits) and gains one Kurdish run in which the Date cell equals today's date written day/month/year in digits.
+
+@@@ N10
+Question 2: one small "Rounding" row, as this section is written.
+
+@@@ N35
+Question 3: plans that 3.2 damaged are repaired when drawn in Edit, with a message (decision 14), as written.
+
+@@@ N39
+Question 3: plans that 3.2 damaged are repaired when drawn in Edit, with a message (decision 14), as written.
+
+@@@ N46
+Question 3: plans that 3.2 damaged are repaired when drawn in Edit, with a message (decision 14), as written.
+
+@@@ N16
+Question 5: a plain "Guest room" is the room where guests sit, a Living room in every language (decision 28), as written. Existing rooms named Guest room and typed Bedroom therefore get the "Check type" mark.
+
+@@@ OWNER_MD
+- **His answers to the five questions** (13 December 2026): (1) all 30 lines go into 3.2.1, in one release; (2) the tender paper ends on the app's tender price, with one small "Rounding" row; (3) plans that 3.2 already damaged are repaired when drawn in Edit, with a message (decision 14); (4) **Kurdish dates in numbers only**, day first, 3/12/2026 (decision 20; this was not the recommended answer, and line 70 is rewritten for it); (5) a plain "Guest room" is the room where guests sit: a Living room in every language (decision 28).
+
+@@@ OPEN_MD
+Nothing is open. The owner answered the five questions on 13 December 2026, and this document is written for his answers:
+
+1. **All 30 lines in 3.2.1**, in one release (the recommended answer).
+2. **Tender paper**: one small "Rounding" row, so the paper ends on the app's tender price (the recommended answer).
+3. **Plans 3.2 already damaged**: repaired when the plan is drawn in Edit, with a message naming what changed (decision 14; the recommended answer). He was told with the question that Undo takes the repair back only while the person stays in that project, that the repair is made again the next time the app is loaded and that plan is opened in Edit, and so that it cannot be refused for one project.
+4. **Kurdish dates: numbers only**, day first (3/12/2026). This was not the recommended answer; decision 20, line 70, section 11 and the places that named month words are rewritten for it. He was told with the question that a reader can mix up the day and the month. He is told with the request for approval that the Kurdish payroll table loses the day's name in its day columns, and that a Kurdish paper carries its date in numbers.
+5. **"Guest room"**: the room where guests sit, a Living room in every language (decision 28; the recommended answer). Every existing room named Guest room and typed Bedroom gets the "Check type" mark; the person keeps the type or changes it.
+
+Still with him, not urgent: the Arabic and Kurdish room-name words used by "Detect from name" (line 16; printed at the end of his paper, the new ones marked), to read when convenient; a wrong word there mistypes rooms silently. The Turkish words are ordinary dictionary words and are not read by a Turkish speaker yet. His own Revit "IFC4 Reference View" file is not needed for 3.2.1; he is reminded when the 3.3 Revit work is designed.
+
+He is also told plainly: that five of the 30 are stop-gaps until 3.3 (lines 1, 5, 13, 30, 57); that the "kept and saved" part of line 1 is not tried yet and has a fallback, with which the plan also waits after every wall (decision 5); that line 43 measures a plan on centre lines only once it has been opened in Edit (decision 17); that tender lines and certificate lines can differ by up to half a dinar for each unit of quantity, and trade subtotals by up to about 1,000 dinars in the demo, until 3.3 (decision 24); that papers always carry the digits 1, 2, 3 (decision 8); what his people must do once by hand (section 9); and how the document was checked, with the limits of each check (section 15).
+
+@@@ STATUS
+the owner answered the five questions on 13 December 2026 and the document is written for his answers; the designer's corrections after the third check and the rewrite for answer 4 are being read once more by independent readers before he is asked to approve
+
+@@@ S1_OLD
+and Kurdish dates are written in Kurdish (lines 17, 70).
+@@@ S1_NEW
+and Kurdish dates are written in numbers, day first (lines 17, 70; the owner's answer to question 4).
+
+@@@ S2_OLD
+the WhatsApp bill text and the subcontractor statement (lines 24 and 11).
+@@@ S2_NEW
+the WhatsApp bill text and the subcontractor statement (lines 24 and 11). In Kurdish that date is in numbers, day first (decision 20).
+
+@@@ S3_OLD
+ckbDate(date,options) with the Kurdish month and day lists (line 70)
+@@@ S3_NEW
+ckbDate(date,options), which builds Kurdish dates from the date's own numbers (line 70; decision 20)
+
+@@@ S4_OLD
+, plus the 19 Kurdish date words and the room-name word lists for native checking.
+@@@ S4_NEW
+, plus the room-name word lists for native checking (no Kurdish date words are needed: decision 20).
+
+@@@ S5_OLD
+| Number and date wording | 17, 70 | Marks and month names only; no amount.
+@@@ S5_NEW
+| Number and date wording | 17, 70 | Marks and the form of dates only; no amount. Kurdish dates change from the phone's own language to numbers, day first (3/12/2026; decision 20), and the Kurdish payroll table shows its day columns as 28/11, without the day's name.
+
+@@@ S6_OLD
+Whether all 30 go in, or a smaller first batch, is the owner's to say (section 16, question 1); this document is written for all 30
+@@@ S6_NEW
+The owner chose all 30 in one release (his answer to question 1, 13 December 2026); this document is written for all 30
+
+@@@ S7_OLD
+With the recommended answer to question 5 that includes
+@@@ S7_NEW
+By the owner's answer to question 5 that includes
+
+@@@ S8_OLD
+| Guest room (question 5): tried last |
+@@@ S8_NEW
+| Guest room: a living room in every language (the owner's answer to question 5); tried last |
+
+@@@ S9_OLD
+therefore becomes 'Guest room' -> living, or stays, by his answer.
+@@@ S9_NEW
+therefore becomes 'Guest room' -> living.
+
+@@@ S10_OLD
+Question 2 (the Rounding row) is open with the owner and this section is written for the recommended answer.
+@@@ S10_NEW
+Question 2 is answered (13 December 2026): one small "Rounding" row, as this section is written.
+
+@@@ S11_OLD
+13. **If the owner picks a smaller batch** (question 1), these go in or stay out together:
+@@@ S11_NEW
+13. **Lines that travel together.** The owner chose all 30 in one release (question 1), so none is split off; if a line is ever taken out while building, these go in or stay out together:
+
+@@@ S12_OLD
+Kurdish dates are written in Kurdish. Printed papers
+@@@ S12_NEW
+Kurdish dates are written in numbers, day first (3/12/2026). Printed papers
+
+@@@ S13_OLD
+and its type is the owner's answer to question 5; this document is written for "the room where guests sit" (Living room).
+@@@ S13_NEW
+and its type is the owner's answer to question 5, given on 13 December 2026: "the room where guests sit", a Living room in every language.
+
+@@@ S14_OLD
+With the answer "living room", every existing room named Guest room and typed Bedroom gets the "Check type" mark, also where it really is a guests' bedroom; with the answer "bedroom" none does.
+@@@ S14_NEW
+By his answer ("living room"), every existing room named Guest room and typed Bedroom gets the "Check type" mark, also where it really is a guests' bedroom.
+
+@@@ L1_OLD
+20. **Kurdish dates use month names**
+@@@ L1_NEW
+20. **Kurdish dates are written in numbers only** (line 70): the owner's answer to question 4, 13 December 2026. Day first and the same on every phone: 3/12/2026, and with the Arabic-numerals switch on ٣/١٢/٢٠٢٦. No month or day names are built into the app; the 19 words he was shown are kept in `design321/ans4/kurdish-names.md` in case he wants them later. Two things follow, and he is told both: in the Kurdish payroll attendance table the day columns read 28/11, 29/11 and so on, without the day's name; and a Kurdish paper (tender cover, Excel heading, WhatsApp bill text, subcontractor statement) carries 3/12/2026 where the English, Arabic and Turkish papers write the month as a word. The numeric texts were tried on the right-to-left page of 3.2 on 13 December (`design321/ans4/trial.js`): the page translator leaves them unchanged and each is drawn day first.
+
+@@@ L2_OLD
+    (This is the recommended answer to question 3 in section 16.
+@@@ L2_NEW
+    (The owner chose this on 13 December 2026: question 3, "Repair with a message". The two other ways, "Mark and ask" and "Leave them", were not chosen. Under them the net would still have run, with both of its counts, because neither line 46's rule nor line 39's keeping of openings on their walls can be held back from later saves of that plan's walls; the question told him so.)
+
+@@@ L3_OLD
+**Kurdish month and day names** (line 70) are built into the app
+@@@ L3_NEW
+**Kurdish dates** (line 70; decision 20) are built by the app from the date's own numbers, not asked from the browser, and use no month or day names (the owner's answer to question 4). The texts: "3/12/2026" (a full date, and the date on papers), "3/12" (day and month), "3/12 07:01" (date and time), "28/11" (payroll day column), "28/11 – 4/12/2026" (payroll week heading), "12/26" (month axis), "07:01" (time). No new words go to the translators for this line.
+
+@@@ L4_OLD
+- Months, January to December:
+@@@ L4_NEW
+(remove)
+
+@@@ L5_OLD
+- Days, Sunday to Saturday:
+@@@ L5_NEW
+(remove)
+
+@@@ L6_OLD
+- Shapes: "3ی
+@@@ L6_NEW
+(remove)

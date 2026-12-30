@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="claude:search" content="A release note for the owner of a construction app: what a search for faults, safety holes and slow places found in version 3.2.2, what version 3.2.3 repairs, speed of both versions as bars, what to do once, what stays open and how it was tested.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#0b1f4b,#e9effd);--soft:light-dark(#465782,#a8b7dc);--line:light-dark(#c3cfe9,#2a3b6c);--band:light-dark(#0b1f4b,#0e2557);--hot:light-dark(#c70d4f,#ff5f95);--tint:light-dark(#eef3fe,#0e1c40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Red Hat Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(32px,4.6vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{font-family:"Red Hat Display","Segoe UI",system-ui,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.2vw,52px);line-height:1.05;margin-bottom:.45em}h2{font-size:clamp(27px,3vw,38px);line-height:1.1;margin-bottom:.4em}h3{font-size:20px;line-height:1.25;margin-bottom:.4em}
+p{margin:0 0 .8em;max-width:66ch}ul,ol{margin:0;padding:0;list-style:none}.soft{color:var(--soft)}
+header{background:var(--band);color:#fff}header .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(26px,5vw,72px);align-items:center}
+header p{font-size:18px;color:#dbe4fa}figure{margin:0}figcaption{font-weight:700;font-size:18px;margin-bottom:6px}
+.key{display:flex;gap:20px;font-size:14px;color:#dbe4fa;margin-bottom:4px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:#9fb5ec;margin-right:7px;vertical-align:-1px}.key .n::before{background:#ff7aa8}
+.r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 14px;align-items:center;margin-top:11px;font-size:15px;line-height:1.25}.r>b{font-weight:500}
+.b{display:flex;align-items:center;gap:8px;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:2px}
+.b::before{content:"";height:12px;border-radius:0 4px 4px 0;background:#9fb5ec;width:calc((100% - 66px)*var(--v));min-width:3px;flex:none}.b.n::before{background:#ff7aa8}.b.n{font-weight:700}
+.note{font-size:14px;color:#c3d1f5;margin-top:16px}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:14px;color:var(--soft);font-weight:500;padding:0 16px 8px 0}td{padding:13px 16px 13px 0;border-top:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700}
+.was td:first-child{width:25%}.was td:nth-child(2){width:39%}.once td:first-child{width:200px}
+.deep{background:var(--tint)}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.4vw,52px)}.four li,.t li{padding:0 0 9px 20px;position:relative;line-height:1.45}.four li::before,.t li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+@media(max-width:900px){header .in,.two,.four{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.was thead{display:none}td,td:first-child,.was td:nth-child(2),.was td:first-child,.once td:first-child{display:block;width:auto;padding:12px 0 0}td+td{border:0;padding:3px 0 0}td:last-child{padding-bottom:13px}.was td:nth-child(2)::before{content:"In 3.2.2: ";color:var(--soft)}.was td:nth-child(3)::before{content:"Now: ";color:var(--soft)}.r{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="in"><div><h1>{{head}}</h1>
+<p>{{lead}}</p>
+<p>I searched {{old}} for faults, safety holes and slow places, and then tested my own repairs again with fresh testers. {{fixed}} faults are repaired.</p></div>
+<figure><figcaption>Faster on a slow phone</figcaption><div class="key"><span>{{k1}}</span><span class="n">3.2.3, new</span></div><div id="ch"></div><p class="note">Seconds from your tap until the page is there. Measured on the two finished files, on my computer slowed down to a cheap phone. {{proj}}</p></figure></div></header>
+
+<section><div class="in"><h2>{{washead}}</h2>
+<p class="soft">I made each of these happen in a test. All of them are repaired in 3.2.3. I have not checked your own projects for them.</p>
+<table class="was"><thead><tr><th>Where</th><th>In 3.2.2</th><th>In 3.2.3</th></tr></thead><tbody>
+{{was}}
+</tbody></table></div></section>
+
+<section class="deep"><div class="in"><h2>{{oncehead}}</h2>
+<table class="once"><tbody>
+{{once}}
+</tbody></table></div></section>
+
+<section><div class="in"><h2>What you will notice</h2>
+<div class="four">
+{{notice}}
+</div></div></section>
+
+<section style="padding-top:0"><div class="in two">
+<div><h2>What stays open</h2><ul class="t">
+{{open}}
+</ul></div>
+<div><h2>How it was tested</h2><ul class="t">
+{{tested}}
+</ul></div>
+</div></section>
+
+<section style="padding-top:0"><div class="in two"><div><h2>{{nowhead}}</h2><ul class="t">
+{{now}}
+</ul></div>
+<div><h2>Then comes step 2</h2><p>Ground works, and the BOQ app opens for one person. I show you the design first. I need three things from you:</p><ul class="t">
+<li>GitHub: connect it again at claude.ai/connect-github.</li>
+<li>GitHub: make the repository baby-boq-only private for now, and tick “Keep my email addresses private”. Your address stands in its first entry.</li>
+<li>Supabase, project baby-boq: switch “Confirm email” off (Authentication, Email).</li></ul></div></div></section>
+<script>{const D={{speed}},M={{max}},w=v=>`--v:${(v/M).toFixed(3)}`;
+document.getElementById('ch').innerHTML=D.map(([n,a,b])=>`<div class="r"><b>${n}</b><div><div class="b" style="${w(a)}">${a.toFixed(1)} s</div><div class="b n" style="${w(b)}">${b.toFixed(1)} s</div></div></div>`).join('')}</script>
+</body></html>

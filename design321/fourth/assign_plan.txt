@@ -1,0 +1,51 @@
+Changed lines of the design that are YOURS (plan). Each entry: line number, size in characters, the section it stands in, and how it begins.
+Read the full text with: sed -n '<line>p' on the design file. The text this replaced is in fourth/changes.diff (find the hunk whose header has "+<line>").
+
+--- ### Mine (each can be overturned when he reads this)
+  113  (485 chars)  14. **Damage 3.2 already did to plans** (lines 35, 39, 46). One function, `wlRepair(scope)`: (a) tidies overlapping walls when that gives every room i
+  115  (659 chars)  **It saves and speaks only when there is something to repair**: (a) or (b) has work, or (c) has at least one door or window of the left-out set define
+  117  (1039 chars)  **When it runs:** once per plan per page load, the first time that plan is drawn in Edit mode, whatever led there: Edit pressed (`ACT.plEdit` wrapper,
+  119  (824 chars)  **Undo** takes the repair back, with three limits that the message and the owner's paper state. The Undo list lives in the open page only (`features4.
+  121  (709 chars)  **The net,** for any save that reaches a plan without that moment. The rooms' lists are rebuilt in three places: after every save that goes through th
+  123  (1296 chars)  In the `wlWrite` wrapper, before the save, the app works out two sets on the plan as it is stored at that moment (its walls, its doors and windows, it
+  125  (893 chars)  Whatever else enters or leaves a list at a save follows from the edit itself and shows nothing, as in 3.2: a door added to a wall between two rooms (i
+  127  (787 chars)  Four rare cases are written here so that nobody is surprised by them. One gives a true message: after the Room tool, a door in a not-room-bounding wal
+  129  (226 chars)  `wlRepair` uses the same rule on the plan as it stands after its own steps (a) and (b), does not count again a door or window that it has itself put b
+  131  (382 chars)  (The owner chose this on 13 December 2026: question 3, "Repair with a message". The two other ways, "Mark and ask" and "Leave them", were not chosen. 
+  135  (1251 chars)  17. **Centre lines and plans that are not walls yet** (line 43). A plan becomes walls when someone presses Edit on it, or when it comes from Revit. In
+  137  (278 chars)  **The scope of the bill line decides.** A floor-level or building-level line follows the floor's plan (`plPlanLength`, `features29.js:20-26`): a floor
+  139  (702 chars)  **The opposite state** (third check): a floor that is walls, with an apartment on it that is not walls yet. It arises when an apartment is added to a 
+  141  (346 chars)  **Pressing Edit on a floor** turns into walls whatever on it is not walls yet: the floor itself and each such apartment (`features30.js:319-333`). Tod
+  143  (534 chars)  **All or nothing for a floor** (line 35 lets a conversion refuse a plan; today the floor's conversion goes on whatever happened to an apartment, `:328
+  145  (118 chars)  For these texts `plPlanLength` also reports how many scopes went each way and how many apartments are not counted.
+  231  (663 chars)  34. **Counted, not deducted** (line 46; third check; this settles what the section left "to verify while building"). A door or window that gets its ro
+  233  (550 chars)  On the sample house, floor L1: the doors o159059 (wall w4416, Hallway on both sides) and o232233 (wall w232195, Primary Bathroom on both sides) are co
+  235  (931 chars)  35. **Which doors and windows travel with a picked-up room** (line 39; third check). "Owned by the picked-up room" is decided from the plan as it is b
+--- ## 8. Where two fixes meet (read before planning)
+  334  (670 chars)  9. **Plan: one repair function** (`wlRepair`, decision 14) serves lines 35, 39 and 46: one write, one message. It runs once per plan per page load, th
+--- ## 9. Old projects and stored data
+  358  (285 chars)  | Room, door / window list entry | `noDeduct: true` | An entry made from a door or window whose wall has the same room on both sides: counted, not ded
+  380  (990 chars)  | Plans damaged by 3.2 | 35, 39, 46 | Room sizes, door and window counts and their deductions return to what the drawing shows when the plan is drawn 
+  385  (400 chars)  | A floor that is walls, with an apartment on it that is not walls yet | 43, 35 | No length changes: the apartment's walls stay uncounted on the floor
+--- #### Line 35 — Turning a 3.1 plan into walls merges rooms and changes their sizes
+ 1428  (152 chars)  **The owner's answer (13 December 2026).** Question 3: plans that 3.2 damaged are repaired when drawn in Edit, with a message (decision 14), as writte
+ 1432  (829 chars)  **Designer's correction (third check).** Decision 17 as corrected. A floor's conversion is all or nothing: it is first worked out without writing for 
+--- #### Line 39 — Doors and windows fall off their walls after a split, a move or picking up a room
+ 1512  (152 chars)  **The owner's answer (13 December 2026).** Question 3: plans that 3.2 damaged are repaired when drawn in Edit, with a message (decision 14), as writte
+ 1514  (444 chars)  **Designer's correction (after the check).** The one-time repair below is part (b) of `wlRepair` (decision 14); the `ACT.plEdit` wrapper is at `featur
+ 1516  (861 chars)  **Designer's correction (third check).** (1) Decision 35: which openings travel with a picked-up room is read from the plan before the move (the list 
+--- #### Line 46 — Imported doors and windows in walls that bound no room are missing from the bill
+ 1561  (152 chars)  **The owner's answer (13 December 2026).** Question 3: plans that 3.2 damaged are repaired when drawn in Edit, with a message (decision 14), as writte
+ 1563  (2613 chars)  **Designer's correction (after the check).** Decision 14 covers projects imported with 3.2, which this section left to "the next save". The rooms' lis
+ 1565  (861 chars)  **Designer's correction (third check).** (1) Decision 34 settles the deduction: counted and not deducted when the same room lies on both sides of the 
+--- #### Line 43 — Wall lengths in the bill: centre lines for new projects (owner's decision)
+ 1607  (741 chars)  **Designer's correction (third check).** Decision 17 as corrected covers the opposite state: a floor that is walls with an apartment on it that is not
+--- #### Line 57 — On a phone, one slide of a finger moves a room or a wall
+ 1697  (282 chars)  **Designer's correction (third check).** Line numbers: in `plBind` the pointer-down handler is `features27.js:212-220` and the "up" handler is `:232-2
+--- ## 11. New text
+ 1787  (116 chars)  - "{n} doors or windows that belonged to no room were added to their rooms. The bill counts them now." (decision 14)
+ 1788  (191 chars)  - "Undo takes this back while you stay in this project. The repair is made again the next time the app is loaded and this plan is opened in Edit." (th
+ 1789  (340 chars)  - "Wall lengths from this plan are now measured on centre lines: {a} m becomes {b} m." · "inside faces: plan not turned into walls yet" · "{n} plans n
+ 1790  (183 chars)  - "These rooms in {apartment} could not be turned into walls without changing their size: {room names}. Nothing on this floor was changed." (a floor's
+ 1795  (259 chars)  In the Wall settings confirmation the readers' sentence "Everyone working on this project must have version 3.2." reads "… version 3.2.1 or newer." Th
+ 1797  (1161 chars)  **Repair message** (decision 14). One toast, shown only when the repair found something; each sentence appears only when its count is above 0, and "Th

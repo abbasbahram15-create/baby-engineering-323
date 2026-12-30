@@ -1,0 +1,89 @@
+diff --git a/boq/actions.js b/boq/actions.js
+index 0fe6d66..0b4cb92 100644
+--- a/boq/actions.js
++++ b/boq/actions.js
+@@ -899,13 +899,13 @@ const CHG={
+   wiFrom:el=>{ wiFrom=el.value; wiTo=null; wiMat=""; wiLab=""; render(); }, wiTo:el=>{ wiTo=el.value; wiMat=""; wiLab=""; render(); },
+   wiMat:el=>{ wiMat=el.value; render(); }, wiLab:el=>{ wiLab=el.value; render(); },
+ //@{full
+-  certCur:async el=>{ const c=certs.find(x=>x.id===el.dataset.id); const k=el.dataset.k; const d=Object.assign(certTerms(c,certBefore(c)),{[k]:normCur(el.value)}); Object.assign(c,d); await pdoc("certs",c.id).update(d); render(); },
++  certCur:async el=>{ const c=certDraft(el); const k=el.dataset.k; const d=Object.assign(certTerms(c,certBefore(c)),{[k]:normCur(el.value)}); Object.assign(c,d); await pdoc("certs",c.id).update(d); render(); },
+ //@}
+ //@{full
+-  certField:async el=>{ const c=certs.find(x=>x.id===el.dataset.id); const k=el.dataset.k; const v=k==="date"?el.value:num(el.value,k==="retentionPct"?5:0); const d=Object.assign(certTerms(c,certBefore(c)),{[k]:v}); Object.assign(c,d); await pdoc("certs",c.id).update(d); render(); },
++  certField:async el=>{ const c=certDraft(el); const k=el.dataset.k; const v=k==="date"?el.value:num(el.value,k==="retentionPct"?5:0); const d=Object.assign(certTerms(c,certBefore(c)),{[k]:v}); Object.assign(c,d); await pdoc("certs",c.id).update(d); render(); },
+ //@}
+ //@{full
+-  certPct:async el=>{ const c=certs.find(x=>x.id===el.dataset.id); c.pct=c.pct||{}; c.pct[el.dataset.key]=Math.min(100,Math.max(0,num(el.value))); await pdoc("certs",c.id).update({pct:c.pct}); render(); },
++  certPct:async el=>{ const c=certDraft(el); c.pct=c.pct||{}; c.pct[el.dataset.key]=Math.min(100,Math.max(0,num(el.value))); await pdoc("certs",c.id).update({pct:c.pct}); render(); },
+ //@}
+   xlsImport:el=>onXlsImport(el),
+ //@{full
+@@ -941,10 +941,12 @@ function applyReadOnly(){
+ }
+ // light copy protection for view-only users
+ ["copy","cut","contextmenu","dragstart"].forEach(ev=>document.addEventListener(ev,e=>{ if(!canWrite && !e.target.closest("input,textarea")){ e.preventDefault(); if(ev==="copy") toast("Copying is turned off in view-only mode"); } }));
++// a value typed while the certificate was being issued comes too late: an issued paper is not written to
++function certDraft(el){ const c=certs.find(x=>x.id===el.dataset.id); if(!c||c.status==="issued") throw new Error("the certificate is issued"); return c; }
+ // a change of the currencies that was stopped half-way (features21.js): one may look round in the project, but not work with amounts that are mixed
+ const CONV_ACTS=new Set(["home","openProject","tab","select","convFinish","scView","cashView","certSel","photo","nums","theme","account","terms","alerts","netInfo","calc","convert","whatsNew","reportProblem","myReports","siteModeOff","smRoom","wkTab","docFolder","rateView","teamView","payRetry","plOpen","plClose","plTab","plFitView","pl3dAll","pl3dFit"]),
+   CONV_CHG=new Set(["boqScope","boqGroup","rateSearch","cmpA","cmpB","cashDir","cashMonth","wkAttDate","docQ","plWkSel"]), convHalf=()=>!!(P&&P.convJob&&!sharedMode&&!adminViewing&&(view==="project"||view==="sitemode"));
+-let busy=false, saving=false, svT=0; const kept=[];
++let busy=false, saving=false, svT=0; const kept=[], keptAt=()=>openPlace()+(P?"|"+cursNow().join():"");   // an amount typed before the project changed its currencies is no amount of the new ones
+ // a save is in flight from the first write of the running action (seen in wrapDb) until that action ends; the sign shows when that lasts
+ function saveMark(on){ if(on===saving) return; saving=on; clearTimeout(svT); const e=document.getElementById("svSign"); if(on) svT=setTimeout(()=>{ e.hidden=false; },400); else e.hidden=true; }
+ function stillBusy(){ document.querySelectorAll(".toast.still").forEach(x=>x.remove()); toast(T(saving?"Still saving - try again in a moment.":"Still working - try again in a moment.")); document.body.lastElementChild.classList.add("still"); }
+@@ -966,7 +968,7 @@ document.addEventListener("change",e=>{
+   const fn=CHG[el.dataset.chg]; if(!fn) return;
+   if(convHalf()&&!CONV_CHG.has(el.dataset.chg)){ toast(T(CONV_STOP),4000); render(); return; }
+   if(!canWrite && !RO_CHG.has(el.dataset.chg)){ render(); return; }
+-  if(busy){ kept.push({fn,el,place:openPlace()}); return; }   // what is typed waits its turn (features31.js); what is tapped is refused in sight
++  if(busy){ kept.push({fn,el,place:keptAt()}); return; }   // what is typed waits its turn (features31.js); what is tapped is refused in sight
+   guard(()=>fn(el));
+ });
+ 
+diff --git a/boq/features31.js b/boq/features31.js
+index d365979..9445922 100644
+--- a/boq/features31.js
++++ b/boq/features31.js
+@@ -127,5 +127,5 @@ Object.assign(ACT,{ ifcImport:()=>{ ifcImportOpen(); } });
+   document.addEventListener("keydown",e=>{ if(e.key==="Tab"&&box()){ down(); setTimeout(free,0); } },true);   // the next box first, then the page
+   document.addEventListener("change",e=>{ if(e.target.tagName==="SELECT"||/^(checkbox|radio|file)$/.test(e.target.type)){ press=false; clearTimeout(pT); pT=setTimeout(()=>{ if(due&&!press&&!busy) render(); },0); } },true);
+   guard=async function(fn){ const r=await _g(fn); if(busy) return r; if(due&&!press) render();
+-    while(kept.length&&!busy){ const k=kept.shift(); await _g(async()=>{ try{ if(openPlace()!==k.place) throw new Error("the page was left"); await k.fn(k.el); }catch(e){ if(!e.__op) e.__op="write"; throw e; } }); }   // its record is gone: "Not saved", in sight
++    while(kept.length&&!busy){ const k=kept.shift(); await _g(async()=>{ try{ if(keptAt()!==k.place) throw new Error("the page was left"); await k.fn(k.el); }catch(e){ if(!e.__op) e.__op="write"; throw e; } }); }   // its record is gone: "Not saved", in sight
+     return r; }; }
+diff --git a/tests_mr/j1_typed_late.js b/tests_mr/j1_typed_late.js
+new file mode 100644
+index 0000000..02714ae
+--- /dev/null
++++ b/tests_mr/j1_typed_late.js
+@@ -0,0 +1,28 @@
++// Line 1 with OF-6 and OF-1: what is typed during an action waits until it ends. When that action has changed what the box stood for, it is refused in sight.
++//   node tests_mr/j1_typed_late.js [part ...]      parts: reading running before (the project changes its currencies) · issue (the certificate is being issued)
++const {startGate,assert,eq,TEAM}=require('./s_lib.js'); const ANS=/^sh\/jb8wmngu64sxpsb563bf\/x\/a\/(vo|cert)_/, IPC=TEAM+'/certs/ohgi2cnahfz29ms5i', VO=TEAM+'/variations/ocq3s6wst8wesua57', RC=TEAM+'/receipts/oivduha87zkghbxj2';
++const noPaper=db=>{ delete db[IPC]; delete db[RC]; Object.keys(db).filter(k=>ANS.test(k)).forEach(k=>delete db[k]); delete db[VO].clientAt; delete db[VO].clientBy; };
++let h; const until=async(f,m,ms)=>{ const t=Date.now(); for(;;){ const r=await f(); if(r) return r; if(Date.now()-t>(ms||60000)) throw new Error(m); await h.p.waitForTimeout(120); } }, doc=async k=>(await h.store())[k], busy=()=>h.p.evaluate(()=>document.body.classList.contains('busy'));
++const quiet=async()=>{ for(let i=0;i<3;i++){ await until(async()=>!await busy(),'the app never came to rest'); await h.p.waitForTimeout(200); } };
++const open=async()=>{ h=await startGate(); await h.restore('s8',null,noPaper); await h.as('u_owner'); await h.openProject(); await h.tab('building'); await h.p.waitForSelector('.cur-chg'); };
++const win=async()=>{ await h.p.locator('.cur-chg').first().click(); await h.p.waitForSelector('#ccA'); await h.p.selectOption('#ccA','USD'); await h.p.selectOption('#ccB','EUR'); await h.p.waitForFunction(()=>!/Counting/.test(document.querySelector('#ccCount').textContent),null,{timeout:20000}); await h.p.waitForTimeout(300); await h.p.fill('#ccFx','1.16'); };
++const type=async(sel,v)=>{ await h.p.click(sel,{clickCount:3}); await h.p.keyboard.type(v,{delay:15}); await h.p.keyboard.press('Tab'); };
++const FX='#main [data-chg=projFx]', done=async()=>{ await until(async()=>{ const p=await doc(TEAM); return p.curs.join()==='USD,EUR'&&!p.convJob; },'the project was not converted'); await quiet(); await h.idle(); };
++const said=async m=>assert(await h.p.evaluate(()=>window.__said.some(t=>/not saved|stopped before the end/i.test(t))),m+' - messages: '+JSON.stringify(await h.p.evaluate(()=>window.__said)));
++const listen=()=>h.p.evaluate(()=>{ window.__said=[]; new MutationObserver(l=>l.forEach(r=>r.addedNodes.forEach(n=>{ if(n.nodeType===1&&/toast|modal/.test(n.className)) window.__said.push(n.textContent); }))).observe(document.body,{childList:true}); });
++const S={
++ // the app still reads the lists again: 1,320 is a rate of dinars to the dollar, not of dollars to the euro
++ async reading(){ await open(); await win(); await listen(); await h.slow(250); await h.p.click('.modal [data-ok]'); await until(busy,'the change started'); await type(FX,'1320'); assert((await doc(TEAM)).curs.join()==='IQD,USD','typed before the change'); await h.slow(0); await done();
++  const p=await doc(TEAM); eq(p.fx,1.16,'the rate of the new pair'); await said('it is said that the typed rate was not saved'); eq(await h.p.inputValue(FX),'1.16','the box shows the stored rate'); },
++ // the records are being written
++ async running(){ await open(); await win(); await listen(); await h.slow(30); await h.p.click('.modal [data-ok]'); await until(async()=>(await doc(TEAM)).convJob,'the order is written'); await type(FX,'1320'); await h.slow(0); await done();
++  const p=await doc(TEAM); eq(p.fx,1.16,'the rate of the new pair'); await said('it is said that the typed rate was not saved'); eq(await h.p.inputValue(FX),'1.16','the box shows the stored rate'); },
++ // a rate typed before the window opened counts, and the change starts from it
++ async before(){ await open(); await h.slow(300); await type(FX,'1320'); await h.slow(0); await quiet(); eq((await doc(TEAM)).fx,1320,'saved as always'); await win(); await h.p.click('.modal [data-ok]'); await done(); eq((await doc(TEAM)).fx,1.16,'then converted'); },
++ // a certificate that is being issued: a percentage, a penalty or a currency typed now is not written into the issued paper
++ async issue(){ h=await startGate(); await h.restore('s8',null,db=>{ Object.keys(db).filter(k=>/\/certs\//.test(k)||ANS.test(k)).forEach(k=>delete db[k]); }); await h.as('u_owner'); await h.openProject(); await h.tab('site'); await h.p.waitForSelector('.sum-strip'); await h.p.click('[data-act=newCert]'); await h.p.waitForSelector('[data-act=issueCert]');
++  const pct=h.p.locator('[data-chg=certPct]'); await pct.nth(0).fill('50'); await pct.nth(0).press('Tab'); await quiet(); await h.idle(); await listen(); await h.slow(400); await h.p.click('[data-act=issueCert]'); await h.p.waitForSelector('.modal'); await h.p.locator('.modal [data-ok]').last().click(); await h.p.waitForTimeout(300); assert(await busy(),'the certificate is being saved');
++  await pct.nth(1).fill('90'); await pct.nth(1).press('Tab'); const pen=h.p.locator('[data-chg=certField][data-k=penalties]'); await pen.fill('777000'); await pen.press('Tab'); await h.slow(0); await until(async()=>(await h.find(/\/certs\//))[0].status==='issued','issued'); await quiet(); await h.idle();
++  const c=(await h.find(/\/certs\//))[0]; eq(Object.values(c.pct).filter(x=>x).join(),'50','the percentages of the issued certificate'); eq(c.penalties||0,0,'its penalties'); assert(!/777/.test(await h.text('#main')),'nor on the screen'); await said('it is said that they were not saved'); },
++};
++(async()=>{ const L=process.argv.slice(2).length?process.argv.slice(2):Object.keys(S); let bad=0; for(const k of L){ try{ await S[k](); if(process.env.SAY) console.log(JSON.stringify(await h.p.evaluate(()=>window.__said||[]))); await h.done(k); }catch(e){ bad++; if(process.env.SAY) console.log(await h.p.evaluate(()=>window.__said||[]).catch(()=>[])); console.log('FAIL '+k+': '+String(e.message||e).slice(0,600)); } finally{ await h.b.close().catch(()=>{}); } } process.exit(bad?1:0); })();

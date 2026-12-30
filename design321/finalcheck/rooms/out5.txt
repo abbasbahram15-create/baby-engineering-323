@@ -1,0 +1,75 @@
+table living rows 142 failed 0
+table bedroom rows 142 failed 0
+table split rows 142 failed 0
+second check living ok 209 of 215 Bathroom lobby -> bathroom (want corridor) ; WC lobby -> bathroom (want corridor) ; Guest parking -> living (want other) ; Cook's room -> kitchen (want other) ; Su deposu -> store (want other) ; ردهة المرضى -> corridor (want other)
+second check bedroom ok 203 of 215 
+second check split ok 207 of 215 
+my 215 names, rule as designed : right 113, wrong type 26, no type 76
+my 215 names, with the corrections: right 140, wrong type 11, no type 64
+still a wrong type: عيادة الاطفال -> bedroom ; صالون حلاقة -> living ; پۆلی خوێندن -> office ; پزیشکی منداڵان -> bedroom ; ساڵۆنی ئارایشت -> living ; Güzellik salonu -> living ; Antrenman salonu -> living ; Beauty salon -> living ; Kids play area -> bedroom ; Kidney dialysis -> bedroom ; Retail store -> store
+probes: as designed -> with the corrections
+  غرفة نوم وحمام                bathroom  -> bedroom   *
+  هول ومطبخ                     kitchen   -> living   *
+  مكتب ومخزن                    store     -> office   *
+  هول وسطي                      living    -> living
+  هۆڵی وەرزش                    other     -> other
+  صالة ولادة                    living    -> other   *
+  حمام ومرافق                   bathroom  -> bathroom
+  هۆڵ وچێشتخانە                 kitchen   -> living   *
+  غرفة مع حمام                  bathroom  -> other   *
+  Shop with WC                  bathroom  -> other   *
+  Room with bathroom            bathroom  -> other   *
+  Master bedroom with bathroom  bedroom   -> bedroom
+  Block A / Bathroom            bathroom  -> bathroom
+  غرفة نوم - حمام               bathroom  -> bedroom   *
+  Bedroom-Bathroom              bathroom  -> bathroom
+  Bed, bath                     bathroom  -> bedroom   *
+  غرفة المشرفة                  balcony   -> other   *
+  مكتب المشرفة                  balcony   -> office   *
+  شرفة خلفية                    balcony   -> balcony
+  الشرفة                        balcony   -> balcony
+  غرفة مسلم                     stair     -> other   *
+  شقة سلمان                     stair     -> stair
+  مدرج                          stair     -> other   *
+  الدرج الخارجي                 stair     -> stair
+  مخزن تحت السلم                store     -> store
+  نەردیوان                      living    -> other   *
+  ديوانية                       living    -> living
+  الديوانية                     living    -> living
+  مجلس الادارة                  living    -> other   *
+  نۆمی دووەم                    bedroom   -> other   *
+  پارکینگی نۆمی یەکەم           bedroom   -> other   *
+  غرفة النوم                    bedroom   -> bedroom
+  غرف النوم                     bedroom   -> bedroom
+  ژووری نووستن                  other     -> bedroom   *
+  نوسینگە                       other     -> office   *
+  چونە ژوورەوە                  other     -> corridor   *
+  هۆڵی کۆبونەوە                 living    -> other   *
+  ھۆڵ                           other     -> living   *
+  ژووری مناڵان                  other     -> bedroom   *
+  ژووری ماستەر                  other     -> bedroom   *
+  مرافق                         other     -> bathroom   *
+  المرافق الصحية                other     -> bathroom   *
+  غرفة المرافقين                other     -> other
+  دورة المياه                   other     -> bathroom   *
+  دورات مياه                    other     -> bathroom   *
+  مراحيض                        other     -> bathroom   *
+  مجاميع صحية                   other     -> bathroom   *
+  حمام السباحة                  bathroom  -> other   *
+  حمامات السباحة                bathroom  -> other   *
+  حمامات                        bathroom  -> bathroom
+  Kitaplık                      kitchen   -> other   *
+  Kit                           kitchen   -> kitchen
+  Kitchenette                   kitchen   -> kitchen
+  Antrenman salonu              corridor  -> living   *
+  Antre                         corridor  -> corridor
+  Amerikan mutfağı              other     -> kitchen   *
+  Ofis mutfağı                  office    -> kitchen   *
+  صالة الصلاة                   living    -> other   *
+  صالة العمليات                 living    -> other   *
+  Assembly hall                 living    -> other   *
+  Lift hall                     living    -> other   *
+  Çok amaçlı salon              living    -> other   *
+  هۆڵی بۆنەکان                  living    -> other   *
+  هۆڵ                           living    -> living
+  صالة                          living    -> living

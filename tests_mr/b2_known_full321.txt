@@ -1,0 +1,722 @@
+# Reference for b2_crawl KNOWN=: a crawl of the full 3.2.1 app (page.html), en and ar, desk and phone, 15 Dec 2026.
+# Added by hand: the language codes the support report prints for ckb and tr (the full app prints "ar" the same way): ckb tr
+static: 255 buttons, 54 fields checked
+en/desk done, screens so far 106, buttons pressed 77, issues 200
+ar/desk done, screens so far 212, buttons pressed 154, issues 395
+en/phone done, screens so far 318, buttons pressed 231, issues 509
+ar/phone done, screens so far 424, buttons pressed 308, issues 704
+screens 424 buttons pressed 308
+ISSUE static: handler of a hidden part in the BOQ file: ACT.newCert
+ISSUE static: handler of a hidden part in the BOQ file: ACT.certSel
+ISSUE static: handler of a hidden part in the BOQ file: ACT.issueCert
+ISSUE static: handler of a hidden part in the BOQ file: ACT.newVO
+ISSUE static: handler of a hidden part in the BOQ file: ACT.editVO
+ISSUE static: handler of a hidden part in the BOQ file: ACT.newDiary
+ISSUE static: handler of a hidden part in the BOQ file: ACT.editDiary
+ISSUE static: handler of a hidden part in the BOQ file: ACT.addDelivery
+ISSUE static: handler of a hidden part in the BOQ file: ACT.siteMode
+ISSUE static: handler of a hidden part in the BOQ file: ACT.siteModeOff
+ISSUE static: handler of a hidden part in the BOQ file: ACT.smRoom
+ISSUE static: handler of a hidden part in the BOQ file: ACT.setupTeam
+ISSUE static: handler of a hidden part in the BOQ file: ACT.scView
+ISSUE static: handler of a hidden part in the BOQ file: ACT.startSite
+ISSUE static: handler of a hidden part in the BOQ file: ACT.wkTab
+ISSUE static: handler of a hidden part in the BOQ file: ACT.wkReport
+ISSUE static: handler of a hidden part in the BOQ file: ACT.stReq
+ISSUE static: handler of a hidden part in the BOQ file: ACT.stIn
+ISSUE static: handler of a hidden part in the BOQ file: ACT.stAdj
+ISSUE static: handler of a hidden part in the BOQ file: ACT.stOut
+ISSUE static: handler of a hidden part in the BOQ file: ACT.stCancel
+ISSUE static: handler of a hidden part in the BOQ file: ACT.stRefresh
+ISSUE static: handler of a hidden part in the BOQ file: ACT.addQuote
+ISSUE static: handler of a hidden part in the BOQ file: ACT.useQuote
+ISSUE static: handler of a hidden part in the BOQ file: ACT.clientMake
+ISSUE static: handler of a hidden part in the BOQ file: ACT.clientStop
+ISSUE static: handler of a hidden part in the BOQ file: ACT.clientSync
+ISSUE static: handler of a hidden part in the BOQ file: ACT.clientApply
+ISSUE static: handler of a hidden part in the BOQ file: ACT.cashView
+ISSUE static: handler of a hidden part in the BOQ file: ACT.addReceipt
+ISSUE static: handler of a hidden part in the BOQ file: ACT.addExpense
+ISSUE static: handler of a hidden part in the BOQ file: ACT.payWeek
+ISSUE static: handler of a hidden part in the BOQ file: ACT.payOne
+ISSUE static: handler of a hidden part in the BOQ file: ACT.payAll
+ISSUE static: handler of a hidden part in the BOQ file: ACT.payPrint
+ISSUE static: handler of a hidden part in the BOQ file: ACT.payWa
+ISSUE static: handler of a hidden part in the BOQ file: ACT.docFolder
+ISSUE static: handler of a hidden part in the BOQ file: ACT.docSite
+ISSUE static: handler of a hidden part in the BOQ file: ACT.docEdit
+ISSUE static: handler of a hidden part in the BOQ file: ACT.docDel
+ISSUE static: handler of a hidden part in the BOQ file: ACT.teamView
+ISSUE static: handler of a hidden part in the BOQ file: ACT.personAdd
+ISSUE static: handler of a hidden part in the BOQ file: ACT.personEdit
+ISSUE static: handler of a hidden part in the BOQ file: ACT.personCode
+ISSUE static: handler of a hidden part in the BOQ file: ACT.personDel
+ISSUE static: handler of a hidden part in the BOQ file: ACT.otAdd
+ISSUE static: handler of a hidden part in the BOQ file: ACT.otDel
+ISSUE static: handler of a hidden part in the BOQ file: ACT.otFilter
+ISSUE static: handler of a hidden part in the BOQ file: ACT.qcNew
+ISSUE static: handler of a hidden part in the BOQ file: ACT.dfNew
+ISSUE static: handler of a hidden part in the BOQ file: ACT.sfCheck
+ISSUE static: handler of a hidden part in the BOQ file: ACT.sfInc
+ISSUE static: handler of a hidden part in the BOQ file: ACT.importSheet
+ISSUE static: handler of a hidden part in the BOQ file: ACT.dailySum
+ISSUE static: handler of a hidden part in the BOQ file: ACT.rfiView
+ISSUE static: handler of a hidden part in the BOQ file: ACT.rfiNew
+ISSUE static: handler of a hidden part in the BOQ file: ACT.subNew
+ISSUE static: handler of a hidden part in the BOQ file: ACT.rfiAnswer
+ISSUE static: handler of a hidden part in the BOQ file: ACT.rfiClose
+ISSUE static: handler of a hidden part in the BOQ file: ACT.rfiToClient
+ISSUE static: handler of a hidden part in the BOQ file: ACT.rfiRefresh
+ISSUE static: handler of a hidden part in the BOQ file: ACT.rfiPrint
+ISSUE static: handler of a hidden part in the BOQ file: ACT.guarAdd
+ISSUE static: handler of a hidden part in the BOQ file: ACT.guarEdit
+ISSUE static: handler of a hidden part in the BOQ file: ACT.guarExt
+ISSUE static: handler of a hidden part in the BOQ file: ACT.guarClose
+ISSUE static: handler of a hidden part in the BOQ file: ACT.guarPrint
+ISSUE static: handler of a hidden part in the BOQ file: ACT.guarAll
+ISSUE static: handler of a hidden part in the BOQ file: ACT.meetNew
+ISSUE static: handler of a hidden part in the BOQ file: ACT.meetEdit
+ISSUE static: handler of a hidden part in the BOQ file: ACT.meetOpen
+ISSUE static: handler of a hidden part in the BOQ file: ACT.whatsNew
+ISSUE static: handler of a hidden part in the BOQ file: ACT.coAllOn
+ISSUE static: handler of a hidden part in the BOQ file: ACT.coAllOff
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrMyPhone
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrNew
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrStartWork
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrApproveOpen
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrFilter
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrLnQty
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrAskCheck
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrBuyLine
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrBuyTicked
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrCheckAns
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrAddInv
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrReceive
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrTell
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrInvF
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrInvCheck
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrInvEdit
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrPay
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrRemindInv
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrExportOwed
+ISSUE static: handler of a hidden part in the BOQ file: ACT.mrGoCash
+ISSUE en/desk my projects: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/desk my projects > calc: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/desk my projects > convert: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/desk my projects > admin: button of a hidden part: whatsNew
+ISSUE en/desk my projects > templates: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/desk my projects > newProject: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/desk account menu: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/desk account: edit: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/desk account: terms: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/desk account: brand: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/desk account: report: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/desk account: mine: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/desk account: out: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/desk admin: button of a hidden part: whatsNew
+ISSUE en/desk admin: a user: button of a hidden part: whatsNew
+ISSUE en/desk account menu: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab boq: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab boq > calc: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab boq > convert: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab boq > alerts: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab boq > share: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab boq > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab boq > adjustRates: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab boq > waBoq: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab purchase: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE en/desk tab purchase > calc: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE en/desk tab purchase > convert: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE en/desk tab purchase > alerts: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE en/desk tab purchase > share: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE en/desk tab purchase > curConvert: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE en/desk tab purchase > rfq: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE en/desk tab versions: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab versions > calc: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab versions > convert: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab versions > alerts: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab versions > share: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab versions > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab versions > saveVersion: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab rates: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab rates > calc: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab rates > convert: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab rates > alerts: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab rates > share: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab rates > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab rates > adjustRates: button of a hidden part: siteMode whatsNew
+ISSUE en/desk tab rates > libFill: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: project: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: project > calc: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: project > convert: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: project > alerts: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: project > share: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: project > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: project > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: project > ifcImport: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: project > saveTplProj: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: project > addGeneral: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: project > bulkMaterial: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: project > rebar: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: project > plumb: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: project > elec: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: floor: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: floor > calc: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: floor > convert: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: floor > alerts: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: floor > share: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: floor > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: floor > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: floor > addUnit: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: floor > addRoom: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: floor > addGeneral: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: floor > bulkMaterial: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: floor > rebar: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: floor > plumb: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: floor > elec: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: unit: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: unit > calc: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: unit > convert: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: unit > alerts: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: unit > share: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: unit > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: unit > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: unit > addRoom: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: unit > addGeneral: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: unit > bulkMaterial: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: unit > rebar: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: unit > plumb: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: unit > elec: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: room: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: room > calc: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: room > convert: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: room > alerts: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: room > share: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: room > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: room > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: room > addOpening: button of a hidden part: siteMode whatsNew
+ISSUE en/desk building: room > editItem: button of a hidden part: siteMode whatsNew
+ISSUE en/desk apartment plan: button of a hidden part: siteMode whatsNew
+ISSUE en/desk plan edit (walls): button of a hidden part: siteMode whatsNew
+ISSUE en/desk plan edit: wall tool: button of a hidden part: siteMode whatsNew
+ISSUE en/desk plan edit: split tool: button of a hidden part: siteMode whatsNew
+ISSUE en/desk plan edit: room tool: button of a hidden part: siteMode whatsNew
+ISSUE en/desk plan edit: dim tool: button of a hidden part: siteMode whatsNew
+ISSUE en/desk plan edit: door tool: button of a hidden part: siteMode whatsNew
+ISSUE en/desk plan edit: window tool: button of a hidden part: siteMode whatsNew
+ISSUE en/desk 3D view: button of a hidden part: siteMode whatsNew
+ISSUE en/desk bell: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk my projects: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/desk my projects > calc: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/desk my projects > convert: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/desk my projects > admin: button of a hidden part: whatsNew
+ISSUE ar/desk my projects > admin: English left: Ali Mahmood | Insurance (contractor's all risks) CAR-55120 · 2026-12-20 | Performance guarantee LG-2026/118 · 2027-06-30 | VO 1 · Extra waterproofing to balconies | MTG-01 Weekly site meeting – week 49 · 0 actions | 1 files
+ISSUE ar/desk my projects > templates: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/desk my projects > newProject: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/desk account menu: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/desk account: edit: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/desk account: terms: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/desk account: brand: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/desk account: report: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/desk account: report: English left: إصدار التطبيق: 3.2.1
+الشاشة: dashboard
+اللغة: ar
+شباك: 1300×900
+المظهر
+ISSUE ar/desk account: mine: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/desk account: out: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/desk account: out: English left: افتح claude.ai (الزر أدناه يفتحه).
+ISSUE ar/desk admin: button of a hidden part: whatsNew
+ISSUE ar/desk admin: English left: Ali Mahmood | Insurance (contractor's all risks) CAR-55120 · 2026-12-20 | Performance guarantee LG-2026/118 · 2027-06-30 | VO 1 · Extra waterproofing to balconies | MTG-01 Weekly site meeting – week 49 · 0 actions | 1 files
+ISSUE ar/desk admin: a user: button of a hidden part: whatsNew
+ISSUE ar/desk admin: a user: English left: Insurance (contractor's all risks) CAR-55120 · 2026-12-20 | Performance guarantee LG-2026/118 · 2027-06-30 | VO 1 · Extra waterproofing to balconies | MTG-01 Weekly site meeting – week 49 · 0 actions | 1 files
+ISSUE ar/desk account menu: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk account menu: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk tab boq: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab boq > calc: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab boq > convert: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab boq > alerts: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab boq > alerts: English left: مهمة متأخرة: Floor Tiling — الطابق المتكرر › نموذج A – 3 bedrooms | مهمة متأخرة: Floor Waterproofing & Insulation — الطابق المتكرر › نموذج | مهمة متأخرة: Screeds & Coatings — الطابق المتكرر › نموذج A – 3 bedroom | مهمة متأخرة: Plaster & Render — الطابق المتكرر › نموذج A – 3 bedrooms | مهمة متأخرة: Paints & Coatings — الطابق المتكرر › نموذج A – 3 bedrooms | لا يوجد كاشي أجوف (اختبار الطرق) — 3 hollow tiles at the door (tap tes
+ISSUE ar/desk tab boq > share: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab boq > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab boq > adjustRates: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab boq > waBoq: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab purchase: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE ar/desk tab purchase: English left: سقف ثانوي جبس بورد هيكل مخفي 12.5 ملم — عادي, Concealed-grid gypsum ce | بلاط بورسلين أرضيات 120×60 سم, Anti-slip ceramic tile (wet areas), Kit
+ISSUE ar/desk tab purchase > calc: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE ar/desk tab purchase > calc: English left: سقف ثانوي جبس بورد هيكل مخفي 12.5 ملم — عادي, Concealed-grid gypsum ce | بلاط بورسلين أرضيات 120×60 سم, Anti-slip ceramic tile (wet areas), Kit
+ISSUE ar/desk tab purchase > convert: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE ar/desk tab purchase > convert: English left: سقف ثانوي جبس بورد هيكل مخفي 12.5 ملم — عادي, Concealed-grid gypsum ce | بلاط بورسلين أرضيات 120×60 سم, Anti-slip ceramic tile (wet areas), Kit
+ISSUE ar/desk tab purchase > alerts: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE ar/desk tab purchase > alerts: English left: سقف ثانوي جبس بورد هيكل مخفي 12.5 ملم — عادي, Concealed-grid gypsum ce | بلاط بورسلين أرضيات 120×60 سم, Anti-slip ceramic tile (wet areas), Kit | مهمة متأخرة: Floor Tiling — الطابق المتكرر › نموذج A – 3 bedrooms | مهمة متأخرة: Floor Waterproofing & Insulation — الطابق المتكرر › نموذج | مهمة متأخرة: Screeds & Coatings — الطابق المتكرر › نموذج A – 3 bedroom | مهمة متأخرة: Plaster & Render — الطابق المتكرر › نموذج A – 3 bedrooms
+ISSUE ar/desk tab purchase > share: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE ar/desk tab purchase > share: English left: سقف ثانوي جبس بورد هيكل مخفي 12.5 ملم — عادي, Concealed-grid gypsum ce | بلاط بورسلين أرضيات 120×60 سم, Anti-slip ceramic tile (wet areas), Kit
+ISSUE ar/desk tab purchase > curConvert: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE ar/desk tab purchase > curConvert: English left: سقف ثانوي جبس بورد هيكل مخفي 12.5 ملم — عادي, Concealed-grid gypsum ce | بلاط بورسلين أرضيات 120×60 سم, Anti-slip ceramic tile (wet areas), Kit
+ISSUE ar/desk tab purchase > rfq: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE ar/desk tab purchase > rfq: English left: سقف ثانوي جبس بورد هيكل مخفي 12.5 ملم — عادي, Concealed-grid gypsum ce | بلاط بورسلين أرضيات 120×60 سم, Anti-slip ceramic tile (wet areas), Kit
+ISSUE ar/desk tab versions: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab versions: English left: Tender – first issue
+ISSUE ar/desk tab versions > calc: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab versions > calc: English left: Tender – first issue
+ISSUE ar/desk tab versions > convert: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab versions > convert: English left: Tender – first issue
+ISSUE ar/desk tab versions > alerts: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab versions > alerts: English left: Tender – first issue | مهمة متأخرة: Floor Tiling — الطابق المتكرر › نموذج A – 3 bedrooms | مهمة متأخرة: Floor Waterproofing & Insulation — الطابق المتكرر › نموذج | مهمة متأخرة: Screeds & Coatings — الطابق المتكرر › نموذج A – 3 bedroom | مهمة متأخرة: Plaster & Render — الطابق المتكرر › نموذج A – 3 bedrooms | مهمة متأخرة: Paints & Coatings — الطابق المتكرر › نموذج A – 3 bedrooms
+ISSUE ar/desk tab versions > share: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab versions > share: English left: Tender – first issue
+ISSUE ar/desk tab versions > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab versions > curConvert: English left: Tender – first issue
+ISSUE ar/desk tab versions > saveVersion: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab versions > saveVersion: English left: Tender – first issue
+ISSUE ar/desk tab rates: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab rates: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS)
+ISSUE ar/desk tab rates > calc: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab rates > calc: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS)
+ISSUE ar/desk tab rates > convert: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab rates > convert: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS)
+ISSUE ar/desk tab rates > alerts: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab rates > alerts: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS) | مهمة متأخرة: Floor Tiling — الطابق المتكرر › نموذج A – 3 bedrooms | مهمة متأخرة: Floor Waterproofing & Insulation — الطابق المتكرر › نموذج
+ISSUE ar/desk tab rates > share: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab rates > share: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS)
+ISSUE ar/desk tab rates > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab rates > curConvert: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS)
+ISSUE ar/desk tab rates > adjustRates: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab rates > adjustRates: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS)
+ISSUE ar/desk tab rates > libFill: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk tab rates > libFill: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS)
+ISSUE ar/desk building: project: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: project: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: project > calc: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: project > calc: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: project > convert: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: project > convert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: project > alerts: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: project > alerts: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: project > share: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: project > share: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: project > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: project > curConvert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: project > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: project > addFloor: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: project > ifcImport: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: project > ifcImport: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: project > saveTplProj: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: project > saveTplProj: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: project > addGeneral: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: project > addGeneral: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: project > bulkMaterial: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: project > bulkMaterial: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: project > rebar: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: project > rebar: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: project > plumb: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: project > plumb: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: project > elec: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: project > elec: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: floor: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: floor: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: floor > calc: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: floor > calc: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: floor > convert: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: floor > convert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: floor > alerts: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: floor > alerts: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: floor > share: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: floor > share: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: floor > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: floor > curConvert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: floor > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: floor > addFloor: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: floor > addUnit: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: floor > addUnit: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: floor > addRoom: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: floor > addRoom: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: floor > addGeneral: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: floor > addGeneral: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: floor > bulkMaterial: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: floor > bulkMaterial: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: floor > rebar: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: floor > rebar: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: floor > plumb: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: floor > plumb: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: floor > elec: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: floor > elec: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: unit: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: unit: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: unit > calc: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: unit > calc: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: unit > convert: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: unit > convert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: unit > alerts: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: unit > alerts: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: unit > share: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: unit > share: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: unit > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: unit > curConvert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: unit > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: unit > addFloor: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: unit > addRoom: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: unit > addRoom: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: unit > addGeneral: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: unit > addGeneral: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: unit > bulkMaterial: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: unit > bulkMaterial: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: unit > rebar: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: unit > rebar: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: unit > plumb: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: unit > plumb: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: unit > elec: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: unit > elec: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: room: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: room: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: room > calc: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: room > calc: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: room > convert: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: room > convert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: room > alerts: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: room > alerts: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: room > share: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: room > share: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: room > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: room > curConvert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: room > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: room > addFloor: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: room > addOpening: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: room > addOpening: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk building: room > editItem: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk building: room > editItem: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk apartment plan: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk apartment plan: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk plan edit (walls): button of a hidden part: siteMode whatsNew
+ISSUE ar/desk plan edit (walls): English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk plan edit: wall tool: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk plan edit: wall tool: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk plan edit: split tool: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk plan edit: split tool: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk plan edit: room tool: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk plan edit: room tool: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk plan edit: dim tool: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk plan edit: dim tool: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk plan edit: door tool: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk plan edit: door tool: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk plan edit: window tool: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk plan edit: window tool: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk 3D view: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk 3D view: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/desk bell: button of a hidden part: siteMode whatsNew
+ISSUE ar/desk bell: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE en/phone my projects: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/phone my projects > calc: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/phone my projects > convert: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/phone my projects > admin: button of a hidden part: whatsNew
+ISSUE en/phone my projects > templates: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/phone my projects > newProject: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/phone account menu: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/phone account: edit: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/phone account: terms: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/phone account: brand: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/phone account: report: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/phone account: mine: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/phone account: out: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE en/phone admin: button of a hidden part: whatsNew
+ISSUE en/phone admin: a user: button of a hidden part: whatsNew
+ISSUE en/phone account menu: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab boq: wider than the screen by 19px
+ISSUE en/phone tab boq: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab boq > calc: wider than the screen by 19px
+ISSUE en/phone tab boq > calc: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab boq > convert: wider than the screen by 19px
+ISSUE en/phone tab boq > convert: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab boq > alerts: wider than the screen by 19px
+ISSUE en/phone tab boq > alerts: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab boq > share: wider than the screen by 19px
+ISSUE en/phone tab boq > share: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab boq > curConvert: wider than the screen by 19px
+ISSUE en/phone tab boq > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab boq > adjustRates: wider than the screen by 19px
+ISSUE en/phone tab boq > adjustRates: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab boq > waBoq: wider than the screen by 19px
+ISSUE en/phone tab boq > waBoq: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab purchase: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE en/phone tab purchase > calc: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE en/phone tab purchase > convert: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE en/phone tab purchase > alerts: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE en/phone tab purchase > share: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE en/phone tab purchase > curConvert: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE en/phone tab purchase > rfq: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE en/phone tab versions: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab versions > calc: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab versions > convert: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab versions > alerts: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab versions > share: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab versions > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab versions > saveVersion: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab rates: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab rates > calc: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab rates > convert: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab rates > alerts: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab rates > share: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab rates > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab rates > adjustRates: button of a hidden part: siteMode whatsNew
+ISSUE en/phone tab rates > libFill: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: project: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: project > calc: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: project > convert: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: project > alerts: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: project > share: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: project > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: project > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: project > ifcImport: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: project > saveTplProj: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: project > addGeneral: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: project > bulkMaterial: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: project > rebar: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: project > plumb: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: project > elec: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: floor: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: floor > calc: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: floor > convert: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: floor > alerts: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: floor > share: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: floor > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: floor > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: floor > addUnit: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: floor > addRoom: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: floor > addGeneral: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: floor > bulkMaterial: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: floor > rebar: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: floor > plumb: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: floor > elec: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: unit: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: unit > calc: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: unit > convert: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: unit > alerts: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: unit > share: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: unit > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: unit > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: unit > addRoom: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: unit > addGeneral: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: unit > bulkMaterial: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: unit > rebar: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: unit > plumb: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: unit > elec: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: room: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: room > calc: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: room > convert: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: room > alerts: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: room > share: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: room > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: room > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: room > addOpening: button of a hidden part: siteMode whatsNew
+ISSUE en/phone building: room > editItem: button of a hidden part: siteMode whatsNew
+ISSUE en/phone apartment plan: button of a hidden part: siteMode whatsNew
+ISSUE en/phone plan edit (walls): button of a hidden part: siteMode whatsNew
+ISSUE en/phone plan edit: wall tool: button of a hidden part: siteMode whatsNew
+ISSUE en/phone plan edit: split tool: button of a hidden part: siteMode whatsNew
+ISSUE en/phone plan edit: room tool: button of a hidden part: siteMode whatsNew
+ISSUE en/phone plan edit: dim tool: button of a hidden part: siteMode whatsNew
+ISSUE en/phone plan edit: door tool: button of a hidden part: siteMode whatsNew
+ISSUE en/phone plan edit: window tool: button of a hidden part: siteMode whatsNew
+ISSUE en/phone 3D view: button of a hidden part: siteMode whatsNew
+ISSUE en/phone bell: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone my projects: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/phone my projects > calc: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/phone my projects > convert: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/phone my projects > admin: button of a hidden part: whatsNew
+ISSUE ar/phone my projects > admin: English left: Ali Mahmood | Insurance (contractor's all risks) CAR-55120 · 2026-12-20 | Performance guarantee LG-2026/118 · 2027-06-30 | VO 1 · Extra waterproofing to balconies | MTG-01 Weekly site meeting – week 49 · 0 actions | 1 files
+ISSUE ar/phone my projects > templates: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/phone my projects > newProject: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/phone account menu: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/phone account: edit: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/phone account: terms: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/phone account: brand: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/phone account: report: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/phone account: report: English left: إصدار التطبيق: 3.2.1
+الشاشة: dashboard
+اللغة: ar
+شباك: 390×844
+المظهر:
+ISSUE ar/phone account: mine: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/phone account: out: button of a hidden part: dailySum guarAll coAllOff whatsNew
+ISSUE ar/phone account: out: English left: افتح claude.ai (الزر أدناه يفتحه).
+ISSUE ar/phone admin: button of a hidden part: whatsNew
+ISSUE ar/phone admin: English left: Ali Mahmood | Insurance (contractor's all risks) CAR-55120 · 2026-12-20 | Performance guarantee LG-2026/118 · 2027-06-30 | VO 1 · Extra waterproofing to balconies | MTG-01 Weekly site meeting – week 49 · 0 actions | 1 files
+ISSUE ar/phone admin: a user: button of a hidden part: whatsNew
+ISSUE ar/phone admin: a user: English left: Insurance (contractor's all risks) CAR-55120 · 2026-12-20 | Performance guarantee LG-2026/118 · 2027-06-30 | VO 1 · Extra waterproofing to balconies | MTG-01 Weekly site meeting – week 49 · 0 actions | 1 files
+ISSUE ar/phone account menu: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone account menu: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone tab boq: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab boq > calc: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab boq > convert: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab boq > alerts: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab boq > alerts: English left: مهمة متأخرة: Floor Tiling — الطابق المتكرر › نموذج A – 3 bedrooms | مهمة متأخرة: Floor Waterproofing & Insulation — الطابق المتكرر › نموذج | مهمة متأخرة: Screeds & Coatings — الطابق المتكرر › نموذج A – 3 bedroom | مهمة متأخرة: Plaster & Render — الطابق المتكرر › نموذج A – 3 bedrooms | مهمة متأخرة: Paints & Coatings — الطابق المتكرر › نموذج A – 3 bedrooms | لا يوجد كاشي أجوف (اختبار الطرق) — 3 hollow tiles at the door (tap tes
+ISSUE ar/phone tab boq > share: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab boq > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab boq > adjustRates: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab boq > waBoq: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab purchase: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE ar/phone tab purchase: English left: سقف ثانوي جبس بورد هيكل مخفي 12.5 ملم — عادي, Concealed-grid gypsum ce | بلاط بورسلين أرضيات 120×60 سم, Anti-slip ceramic tile (wet areas), Kit
+ISSUE ar/phone tab purchase > calc: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE ar/phone tab purchase > calc: English left: سقف ثانوي جبس بورد هيكل مخفي 12.5 ملم — عادي, Concealed-grid gypsum ce | بلاط بورسلين أرضيات 120×60 سم, Anti-slip ceramic tile (wet areas), Kit
+ISSUE ar/phone tab purchase > convert: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE ar/phone tab purchase > convert: English left: سقف ثانوي جبس بورد هيكل مخفي 12.5 ملم — عادي, Concealed-grid gypsum ce | بلاط بورسلين أرضيات 120×60 سم, Anti-slip ceramic tile (wet areas), Kit
+ISSUE ar/phone tab purchase > alerts: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE ar/phone tab purchase > alerts: English left: سقف ثانوي جبس بورد هيكل مخفي 12.5 ملم — عادي, Concealed-grid gypsum ce | بلاط بورسلين أرضيات 120×60 سم, Anti-slip ceramic tile (wet areas), Kit | مهمة متأخرة: Floor Tiling — الطابق المتكرر › نموذج A – 3 bedrooms | مهمة متأخرة: Floor Waterproofing & Insulation — الطابق المتكرر › نموذج | مهمة متأخرة: Screeds & Coatings — الطابق المتكرر › نموذج A – 3 bedroom | مهمة متأخرة: Plaster & Render — الطابق المتكرر › نموذج A – 3 bedrooms
+ISSUE ar/phone tab purchase > share: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE ar/phone tab purchase > share: English left: سقف ثانوي جبس بورد هيكل مخفي 12.5 ملم — عادي, Concealed-grid gypsum ce | بلاط بورسلين أرضيات 120×60 سم, Anti-slip ceramic tile (wet areas), Kit
+ISSUE ar/phone tab purchase > curConvert: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE ar/phone tab purchase > curConvert: English left: سقف ثانوي جبس بورد هيكل مخفي 12.5 ملم — عادي, Concealed-grid gypsum ce | بلاط بورسلين أرضيات 120×60 سم, Anti-slip ceramic tile (wet areas), Kit
+ISSUE ar/phone tab purchase > rfq: button of a hidden part: siteMode addDelivery addQuote useQuote whatsNew
+ISSUE ar/phone tab purchase > rfq: English left: سقف ثانوي جبس بورد هيكل مخفي 12.5 ملم — عادي, Concealed-grid gypsum ce | بلاط بورسلين أرضيات 120×60 سم, Anti-slip ceramic tile (wet areas), Kit
+ISSUE ar/phone tab versions: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab versions: English left: Tender – first issue
+ISSUE ar/phone tab versions > calc: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab versions > calc: English left: Tender – first issue
+ISSUE ar/phone tab versions > convert: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab versions > convert: English left: Tender – first issue
+ISSUE ar/phone tab versions > alerts: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab versions > alerts: English left: Tender – first issue | مهمة متأخرة: Floor Tiling — الطابق المتكرر › نموذج A – 3 bedrooms | مهمة متأخرة: Floor Waterproofing & Insulation — الطابق المتكرر › نموذج | مهمة متأخرة: Screeds & Coatings — الطابق المتكرر › نموذج A – 3 bedroom | مهمة متأخرة: Plaster & Render — الطابق المتكرر › نموذج A – 3 bedrooms | مهمة متأخرة: Paints & Coatings — الطابق المتكرر › نموذج A – 3 bedrooms
+ISSUE ar/phone tab versions > share: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab versions > share: English left: Tender – first issue
+ISSUE ar/phone tab versions > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab versions > curConvert: English left: Tender – first issue
+ISSUE ar/phone tab versions > saveVersion: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab versions > saveVersion: English left: Tender – first issue
+ISSUE ar/phone tab rates: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab rates: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS)
+ISSUE ar/phone tab rates > calc: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab rates > calc: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS)
+ISSUE ar/phone tab rates > convert: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab rates > convert: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS)
+ISSUE ar/phone tab rates > alerts: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab rates > alerts: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS) | مهمة متأخرة: Floor Tiling — الطابق المتكرر › نموذج A – 3 bedrooms | مهمة متأخرة: Floor Waterproofing & Insulation — الطابق المتكرر › نموذج
+ISSUE ar/phone tab rates > share: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab rates > share: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS)
+ISSUE ar/phone tab rates > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab rates > curConvert: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS)
+ISSUE ar/phone tab rates > adjustRates: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab rates > adjustRates: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS)
+ISSUE ar/phone tab rates > libFill: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone tab rates > libFill: English left: تغطية سطح مطاط EPDM | شباك uPVC | باب uPVC | عزل خارجي EPS (ETICS)
+ISSUE ar/phone building: project: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: project: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: project > calc: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: project > calc: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: project > convert: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: project > convert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: project > alerts: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: project > alerts: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: project > share: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: project > share: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: project > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: project > curConvert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: project > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: project > addFloor: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: project > ifcImport: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: project > ifcImport: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: project > saveTplProj: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: project > saveTplProj: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: project > addGeneral: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: project > addGeneral: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: project > bulkMaterial: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: project > bulkMaterial: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: project > rebar: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: project > rebar: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: project > plumb: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: project > plumb: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: project > elec: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: project > elec: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: floor: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: floor: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: floor > calc: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: floor > calc: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: floor > convert: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: floor > convert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: floor > alerts: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: floor > alerts: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: floor > share: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: floor > share: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: floor > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: floor > curConvert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: floor > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: floor > addFloor: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: floor > addUnit: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: floor > addUnit: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: floor > addRoom: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: floor > addRoom: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: floor > addGeneral: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: floor > addGeneral: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: floor > bulkMaterial: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: floor > bulkMaterial: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: floor > rebar: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: floor > rebar: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: floor > plumb: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: floor > plumb: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: floor > elec: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: floor > elec: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: unit: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: unit: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: unit > calc: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: unit > calc: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: unit > convert: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: unit > convert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: unit > alerts: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: unit > alerts: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: unit > share: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: unit > share: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: unit > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: unit > curConvert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: unit > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: unit > addFloor: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: unit > addRoom: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: unit > addRoom: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: unit > addGeneral: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: unit > addGeneral: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: unit > bulkMaterial: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: unit > bulkMaterial: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: unit > rebar: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: unit > rebar: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: unit > plumb: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: unit > plumb: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: unit > elec: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: unit > elec: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: room: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: room: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: room > calc: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: room > calc: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: room > convert: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: room > convert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: room > alerts: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: room > alerts: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: room > share: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: room > share: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: room > curConvert: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: room > curConvert: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: room > addFloor: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: room > addFloor: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: room > addOpening: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: room > addOpening: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone building: room > editItem: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone building: room > editItem: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone apartment plan: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone apartment plan: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone plan edit (walls): button of a hidden part: siteMode whatsNew
+ISSUE ar/phone plan edit (walls): English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone plan edit: wall tool: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone plan edit: wall tool: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone plan edit: split tool: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone plan edit: split tool: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone plan edit: room tool: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone plan edit: room tool: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone plan edit: dim tool: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone plan edit: dim tool: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone plan edit: door tool: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone plan edit: door tool: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone plan edit: window tool: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone plan edit: window tool: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone 3D view: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone 3D view: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+ISSUE ar/phone bell: button of a hidden part: siteMode whatsNew
+ISSUE ar/phone bell: English left: نموذج A – 3 bedrooms | Living غرفة | Master bedroom | Bedroom 2 | Bedroom 3 | Bathroom
+FAIL b2_crawl: 704 issues
+R exit 1

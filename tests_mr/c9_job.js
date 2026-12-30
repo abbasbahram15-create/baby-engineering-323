@@ -1,0 +1,41 @@
+// The whole job, played once in the browser: a villa of 13,497,394, advance 10 %, recovery 20 %, retention 5 %, penalty 100,000, tax 3 %,
+// an addition of 1,500,000, an omission of 2,000,000 and a swapped material. Every figure is worked out here, not by the app:
+// the payables and the tax of all certificates give the net of the last one on screen, on the print, in Excel and on the client page.
+//   node tests_mr/c9_job.js
+const {assert,eq,job,run,cf,n0,sp}=require('./c_lib.js'); const CERT=/\/certs\//, CON=/\/contract\//;
+const r2=v=>Math.round((v+Math.sign(v)*1e-9)*100)/100, near=(a,b,m,t)=>assert(Math.abs(a-b)<=(t||0.011),m+' — expected '+b+', got '+a);
+run('c9_job',{ async job(on){ const S=await job('s8',{home:true}); on(S); const {h,p}=S; await p.locator('[data-act=home]').first().click().catch(()=>{}); await p.waitForTimeout(600); await S.villa(); await S.site(); eq((await S.strip())[0],13497394,'the contract');
+  // a client link, so that the client page is published (the owner's own project)
+  await S.ev("(async()=>{ P.clientKey='job9client12345'; await projDoc().update({clientKey:'job9client12345'}); await db.doc('sh/job9client12345/x/meta').set({kind:'client',v:1,certs:[],vos:[],trades:[],photos:[]}); })()");
+  const L=await S.ev('contractLines().map(l=>({k:l.key,d:l.desc,a:l.amtP?l.amtP.IQD:l.amt}))'), BASE=L.reduce((a,l)=>a+l.a,0); near(Math.round(BASE),13497394,'sum of the lines',0); const pc={}, seen=[]; let add=0, om=0, prev=0, taxed=0, vo=null; const cut=L.reduce((m,l)=>Math.abs(l.a-2.5e6)<Math.abs(m.a-2.5e6)?l:m); // the work that is taken out later
+  // what the certificate must say, by hand
+  const calc=()=>{ const work=L.reduce((a,l)=>a+l.a*(pc[l.k]||0)/100,0)+(vo?add*(pc[vo]||0)/100:0), rev=BASE+add-om, gross=r2(Math.min(work,rev)), adv=r2(BASE*0.1), ret=r2(gross*0.05), rec=Math.min(adv,r2(gross*0.2)), net=r2(gross-ret-rec-100000), due=r2(net-prev), tax=due>=0?r2(due*0.03):-Math.min(taxed,r2(-due*0.03)); return {work:r2(work),less:Math.max(0,r2(work)-gross),gross,net,due,tax,pay:r2(due-tax),rev,ret,rec}; };
+  const put=async (k,v)=>{ pc[k]=v; const l=p.locator('[data-chg=certPct][data-key="'+k.replace(/"/g,'\\"')+'"]').first(); await l.fill(String(v)); await l.press('Tab'); await p.waitForTimeout(250); await h.idle(); };
+  const check=async(n,why)=>{ const w=calc(), m='IPC '+n+' ('+why+')', T=k=>Math.round(k); eq([await S.row('Gross value'),await S.row('Net value to date'),await S.row('Amount payable')],[T(w.gross),T(w.net),T(w.pay)],m+' on screen'); return w; };
+  const issue=async(n,why)=>{ const w=await check(n,why); const q=await S.issue(); assert(q.includes('IQD '+Math.round(w.pay).toLocaleString('en-US')),'IPC '+n+' question: '+q); const c=(await h.find(CERT,x=>x.no===n)).sort((a,b)=>b.createdAt-a.createdAt)[0]; assert(c,'IPC '+n+' stored'); near(c.payP.IQD,w.pay,'IPC '+n+' payable stored'); if(c.sum) near(c.sum.tax.IQD,w.tax,'IPC '+n+' tax'); near(c.netP.IQD,w.net,'IPC '+n+' net');
+    const f=await S.paper('printCert',/html$/), x=await S.paper('exportCert',/xlsx$/), row=(l,v)=>{ if(!v){ eq(S.cell(f.text,l),null,'IPC '+n+' print without '+l); return; } eq(S.cell(f.text,l),Math.sign(v)*Math.round(Math.abs(v)),'IPC '+n+' print: '+l); near(S.xrow(x,l),v,'IPC '+n+' Excel: '+l,0.02); };
+    eq(S.cell(f.text,'Net value to date'),Math.round(w.net),'IPC '+n+' net on paper'); near(S.xrow(x,'Net value to date'),w.net,'IPC '+n+' net in Excel'); row('Less the part above the revised contract',-w.less); row(w.tax<0?'Tax given back':'Less tax',w.tax<0?-w.tax:-w.tax); const payCell=sp(f.text).match(/Amount payable this certificate<\/td><td class=.n.>([^<]*)</); eq(n0(payCell[1]),Math.round(w.pay),'IPC '+n+' payable on paper'); const px=S.xrow(x,'Amount payable'); near(px,w.pay,'IPC '+n+' payable in Excel');
+    seen.push({n,why,...w,px,paper:n0(payCell[1])}); prev=w.net; taxed=r2(taxed+w.tax); };
+  // IPC 1
+  await S.fresh(); for(const [k,v] of [['retentionPct',5],['advancePct',10],['recoveryPct',20],['penalties',100000],['taxPct',3]]) await S.set(cf(k),v); for(const [i,v] of [[0,40],[1,20],[2,30],[4,60]]) await put(L[i].k,v); await issue(1,'first work'); 
+  // a swap and an approved addition, no new work: asks for nothing
+  const it=await S.ev("(()=>{ const u=usedItems().find(a=>contractLines().some(l=>l.desc.startsWith(a.name)&&num(certs[0].pct[l.key])>0)&&CATALOG.some(c=>c.surface===a.surface&&c.unit===a.unit&&c.id!==a.id)); return [u.id,CATALOG.find(c=>c.surface===u.surface&&c.unit===u.unit&&c.id!==u.id).id]; })()"); await S.swap(it[0],it[1],40000,8000); await S.vo('Extra guard house','add',1500000); add=1500000; vo='VO-'+await S.ev('variations[0].id'); eq((await S.strip())[0],13497394,'the contract after the swap'); eq((await S.strip())[3],14997394,'with the addition');
+  await S.fresh(); eq(await S.terms(),{retentionPct:5,advancePct:10,recoveryPct:20,mos:0,penalties:100000,taxPct:3},'terms taken over'); eq(calc().pay,0,'by hand: 0'); await issue(2,'no new work');
+  // more work, half of the addition
+  await S.fresh(); for(const l of L.slice(0,9)) await put(l.k,Math.max(pc[l.k]||0,70)); await put(vo,50); await issue(3,'more work');
+  // too much was certified: a correction downwards gives tax back
+  await S.fresh(); await put(L[0].k,20); await issue(4,'corrected down'); assert(seen[3].tax<0&&seen[3].pay<0,'IPC 4 is negative');
+  // the omission: everything is done but the work that was taken out
+  await S.vo('Work taken out','omit',2000000); om=2000000; eq((await S.strip())[3],12997394,'the new contract'); await S.fresh(); const big=L.filter(l=>l.k!==cut.k).reduce((m,l)=>l.a>m.a?l:m); for(const l of L) await put(l.k,l.k===cut.k?0:l.k===big.k?50:100); assert(await p.locator('.cert-om').count(),'the sentence about removed work'); { const w=calc(), left=Math.round(w.rev-w.gross); eq(n0((await S.text('.cert-left')).split(':').pop()),left,'still to certify'); } await issue(5,'removed work left open');
+  // the last certificate: every line 100 %, the total stops at the new contract
+  await S.fresh(); await put(big.k,100); await put(vo,100); await put(cut.k,100); eq(await S.row('Gross value'),12997394,'gross = the new contract'); assert(/100(\.0)?%/.test(await S.text('.progress-bar')),'100 %'); assert(/IQD 0/.test(await S.text('.cert-left')),'nothing left'); await issue(6,'the end');
+  await S.fresh(); eq([await S.row('Amount due'),await S.row('Amount payable')],[0,0],'after the end nothing more is due'); await p.click('[data-act=delCert]'); await h.modalOk();
+  eq((await h.find(CON,x=>x.src==='cert')).length,1,'the contract was stored once');
+  // the sum of the whole job
+  const pay=r2(seen.reduce((a,x)=>a+x.pay,0)), tax=r2(seen.reduce((a,x)=>a+x.tax,0)), rev=BASE+1500000-2000000, end=r2(r2(rev)-r2(r2(rev)*0.05)-r2(BASE*0.1)-100000);
+  console.table(seen.map(({n,why,gross,less,net,due,tax,pay})=>({n,why,gross,less,net,due,tax,pay}))); console.log('  payables '+pay+' + tax '+tax+' = '+r2(pay+tax)+' ; revised contract less retention, advance and penalty '+end);
+  near(pay+tax,end,'payables + tax = revised contract - retention - advance - penalty',0.03); near(tax,end*0.03,'the tax is 3 % of the final net',0.05); near(r2(seen.reduce((a,x)=>a+x.px,0)),pay,'the Excel files add up',0.05); near(seen.reduce((a,x)=>a+x.paper,0),pay,'the prints add up (whole dinars)',3);
+  // the client page: published by itself, opened with its own link
+  await p.waitForFunction(n=>((JSON.parse(localStorage.getItem('__db')||'{}')['sh/job9client12345/x/meta']||{}).certs||[]).length===n,6,{timeout:20000}).catch(()=>{ throw new Error('the client page did not follow'); }); const cd=(await h.store())['sh/job9client12345/x/meta']; near(cd.certs.reduce((a,c)=>a+n0(c.pay),0),pay,'the client page adds up',3); near(n0(cd.certs.find(c=>c.no===6).net),end,'its last net',0.6); near(cd.certs.find(c=>c.no===6).pct,100,'its %',0.01);
+  await h.as('u_owner','#c-job9client12345'); await p.waitForSelector('.cl',{timeout:20000}); const cl=await p.locator('.cl .cl-row',{hasText:'IPC '}).evaluateAll(E=>E.map(e=>e.querySelector('b.num').textContent)); eq(cl.length,6,'six certificates on the client page'); near(cl.reduce((a,x)=>a+n0(sp(x)),0),pay,'and they add up as shown',3);
+  if(process.env.SHOT) await p.screenshot({path:process.env.SHOT+'/c9_client.png',fullPage:true}); return S; } });

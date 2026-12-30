@@ -1,0 +1,22 @@
+const {chromium}=require('playwright'); const fs=require('fs');
+const mock=fs.readFileSync('test5.js','utf8').match(/const mock=([\s\S]*?);\n\(async/)[1];
+(async()=>{ const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1300,height:900}}); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+ await p.route(/^https?:\/\/(?!127)/,r=>r.abort()); await p.addInitScript(eval(mock)); await p.goto('http://127.0.0.1:8765/page.html'); await p.waitForTimeout(800);
+ await p.fill('#suName','Bawar Ahmed'); await p.fill('#suUser','bawar.eng'); await p.fill('#suAge','29'); await p.check('#suTerms'); await p.click('button[type=submit]'); await p.waitForTimeout(1000);
+ await p.click('[data-act=newProject]'); await p.fill('#npName','Mixed'); await p.click('.modal [data-ok]'); await p.waitForTimeout(600);
+ await p.click('text=+ Room by dimensions'); await p.fill('.modal [data-f="0"]','Store'); await p.fill('.modal [data-f="2"]','5'); await p.fill('.modal [data-f="3"]','2');
+ await p.selectOption('.modal [data-f="9"]','no'); await p.click('.modal [data-ok]'); await p.waitForTimeout(600);
+ await p.click('[data-act=addOpening]'); await p.waitForTimeout(300);
+ const sill=()=>p.inputValue('.modal [data-f="3"]');
+ console.log('door default sill:', await sill());
+ await p.selectOption('.modal [data-f="0"]','window'); console.log('window sill:', await sill());
+ await p.selectOption('.modal [data-f="0"]','door'); console.log('back to door:', await sill());
+ await p.fill('.modal [data-f="3"]','0.15'); await p.selectOption('.modal [data-f="0"]','window'); console.log('typed value kept:', await sill());
+ await p.selectOption('.modal [data-f="0"]','door'); await p.screenshot({path:'s19_door.png'});
+ await p.click('.modal [data-ok]'); await p.waitForTimeout(500);
+ const r=await p.evaluate(()=>{ const s=window.__store; return Object.keys(s).filter(k=>/rooms\//.test(k)).map(k=>[k.split("/").slice(-2).join("/"),s[k].openings]); }); console.log('saved:', JSON.stringify(r));
+ for(const v of ['dark','light','system']){ await p.selectOption('#themeSel',v); await p.waitForTimeout(150); console.log('theme',v,'->',await p.getAttribute('html','data-theme')); }
+ await p.selectOption('#themeSel','dark'); await p.reload(); await p.waitForTimeout(1500); console.log('after reload:', await p.getAttribute('html','data-theme'), await p.inputValue('#themeSel'));
+ await p.selectOption('#langSel','ckb'); await p.waitForTimeout(500); console.log('ckb options:', (await p.locator('#themeSel option').allTextContents()).join(' / '));
+ await p.screenshot({path:'s19_top.png',clip:{x:0,y:0,width:700,height:60}});
+ console.log('errors',errs); await b.close(); })();

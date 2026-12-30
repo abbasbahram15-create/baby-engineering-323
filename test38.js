@@ -1,0 +1,53 @@
+const {chromium}=require('playwright'); const fs=require('fs');
+const mock=fs.readFileSync('test13.js','utf8').match(/const mock=`([\s\S]*?)`;/)[1];
+(async()=>{
+ const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1300,height:900}});
+ const errs=[]; p.on('pageerror',e=>errs.push(e.message)); await p.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort()); await p.addInitScript(mock);
+ const url='http://127.0.0.1:8765/page.html';
+ await p.goto(url); await p.evaluate(()=>{localStorage.clear(); localStorage.setItem('__uid','u_owner');}); await p.goto(url); await p.waitForTimeout(800);
+ await p.fill('#suName','Kawa Owner'); await p.fill('#suUser','kawa.pm'); await p.fill('#suAge','30'); await p.check('#suTerms'); await p.click('button[type=submit]'); await p.waitForTimeout(1200);
+ await p.click('[data-act=newProject]'); await p.waitForTimeout(300); await p.fill('#npName','Seeded'); await p.fill('#npFx','1450'); await p.click('.modal [data-ok]'); await p.waitForTimeout(4000);   // the new project saves its summary by itself: what is written by hand below must come after that
+ // one record of every kind that holds money, in IQD and USD
+ await p.evaluate(()=>{ const x=JSON.parse(localStorage.getItem('__db')); const pk=Object.keys(x).find(k=>/^u\/u_owner\/p\/[^/]+$/.test(k)&&x[k].name==='Seeded');
+   const put=(c,id,d)=>{ x[pk+'/'+c+'/'+id]=d; };
+   put('workers','w1',{name:'Hama',wage:25000,otRate:5000,cur:'IQD',active:true,createdAt:1});
+   put('advances','a1',{workerId:'w1',amount:50000,cur:'IQD',fx:1450,date:'2026-11-01'});
+   put('wagePays','wp1',{workerId:'w1',gross:150000,deduct:50000,net:100000,otRate:5000,cur:'IQD',fx:1450,date:'2026-11-07'});
+   put('subs','s1',{name:'Tiler',amount:1000000,cur:'IQD'}); put('subPays','sp1',{subId:'s1',amount:200000,cur:'IQD',fx:1450});
+   put('equip','e1',{name:'JCB',rate:50000,cur:'IQD',per:'hour'}); put('equipLog','el1',{equipId:'e1',qty:4,fuelL:20,fuelPrice:1000,fuelCur:'IQD',fx:1450,date:'2026-11-03'});
+   put('quotes','q1',{mat:'Cement',price:95000,cur:'IQD',supplier:'X'}); put('variations','v1',{no:1,title:'Extra',amount:500,cur:'USD',status:'approved',kind:'add'});
+   put('guar','g1',{kind:'perf',amount:25000000,fee:100000,cur:'IQD',status:'active',exp:'2027-01-01'});
+   put('certs','c1',{no:1,status:'draft',cur:'IQD',netP:{IQD:1000000,USD:500},payP:{IQD:900000,USD:450},netToDate:1725000,toDate:1800000,due:1725000,payable:1600000,mos:100000,mosCur:'IQD',penalties:50,penCur:'USD',pct:{}});
+   put('purchases','pu1',{mat:'Cement',price:5000,total:100000,qty:20,cur:'IQD',fx:1450,date:'2026-11-02'}); put('actuals','ac1',{trade:'Floor',amount:300,cur:'USD',fx:1450});
+   put('labourPay','lp1',{trade:'Floor',amount:400000,cur:'IQD',fx:1450}); put('receipts','r1',{kind:'advance',amount:2000,cur:'USD',fx:1450,date:'2026-11-01'}); put('expenses','x1',{cat:'Fuel',amount:145000,cur:'IQD',fx:1450,date:'2026-11-05'});
+   Object.assign(x[pk],{wages:{_default:25000,Tiling:30000},wagesCur:{_default:'IQD',Tiling:'IQD'},matPrices:{'cement|bag':5000},matPricesCur:{'cement|bag':'IQD'},fuelPrice:1000,fuelCur:'IQD'});
+   localStorage.setItem('__db',JSON.stringify(x)); localStorage.setItem('__pk',pk); });
+ await p.goto('about:blank'); await p.goto(url); await p.waitForTimeout(1500); await p.click('.proj-card:has-text("Seeded")'); await p.waitForTimeout(2000);
+ await p.click('.cur-chg'); await p.waitForTimeout(1500); await p.selectOption('#ccA','USD'); await p.selectOption('#ccB','EUR'); await p.waitForTimeout(300); await p.fill('#ccFx','1.16');
+ await p.selectOption('.modal [data-cct="IQD"]','USD'); await p.waitForTimeout(200); await p.fill('.modal [data-ccr="IQD"]','1450'); await p.waitForTimeout(300);
+ console.log('counts:', (await p.textContent('#ccCount')).replace(/\s+/g,' '));
+ await p.click('.modal [data-ok]'); await p.waitForTimeout(4000);
+ const r=await p.evaluate(()=>{ const x=JSON.parse(localStorage.getItem('__db')); const pk=localStorage.getItem('__pk'); const g=(c,id)=>x[pk+'/'+c+'/'+id]; const P=x[pk];
+   return {proj:{curs:P.curs,fx:P.fx,currency:P.currency,baseCur:P.baseCur,wages:P.wages,wagesCur:P.wagesCur,matPrices:P.matPrices,matPricesCur:P.matPricesCur,fuel:[P.fuelPrice,P.fuelCur]},
+    worker:g('workers','w1'),adv:g('advances','a1'),wp:g('wagePays','wp1'),sub:g('subs','s1'),subPay:g('subPays','sp1'),equip:g('equip','e1'),elog:g('equipLog','el1'),quote:g('quotes','q1'),vo:g('variations','v1'),guar:g('guar','g1'),cert:g('certs','c1'),pur:g('purchases','pu1'),act:g('actuals','ac1'),lp:g('labourPay','lp1'),rec:g('receipts','r1'),exp:g('expenses','x1')}; });
+ const pick=(o,ks)=>ks.map(k=>k+'='+JSON.stringify(o[k])).join(' ');
+ const chk=(label,got,want)=>console.log((JSON.stringify(got)===JSON.stringify(want)?'OK  ':'BAD ')+label+': '+JSON.stringify(got)+(JSON.stringify(got)===JSON.stringify(want)?'':' expected '+JSON.stringify(want)));
+ chk('project',[r.proj.curs,r.proj.fx,r.proj.currency,r.proj.baseCur],[["USD","EUR"],1.16,"IQD","IQD"]);
+ chk('wages',[r.proj.wages,r.proj.wagesCur],[{_default:17.2414,Tiling:20.6897},{_default:'IQD',Tiling:'IQD'}]);
+ chk('matPrices',[r.proj.matPrices,r.proj.matPricesCur],[{'cement|bag':3.4483},{'cement|bag':'IQD'}]);
+ chk('fuel',r.proj.fuel,[0.6897,'IQD']);
+ chk('worker',[r.worker.wage,r.worker.otRate,r.worker.cur],[17.2414,3.4483,'IQD']);
+ chk('advance',[r.adv.amount,r.adv.cur,r.adv.fx],[34.48,'IQD',null]);
+ chk('wagePay',[r.wp.gross,r.wp.deduct,r.wp.net,r.wp.otRate,r.wp.cur],[103.45,34.48,68.97,3.4483,'IQD']);
+ chk('sub',[r.sub.amount,r.sub.cur],[689.66,'IQD']); chk('subPay',[r.subPay.amount,r.subPay.cur],[137.93,'IQD']);
+ chk('equip',[r.equip.rate,r.equip.cur],[34.4828,'IQD']); chk('equipLog',[r.elog.fuelPrice,r.elog.fuelCur,r.elog.qty],[0.6897,'IQD',4]);
+ chk('quote',[r.quote.price,r.quote.cur],[65.5172,'IQD']); chk('variation (USD stays)',[r.vo.amount,r.vo.cur],[500,'IQD']);
+ chk('guarantee',[r.guar.amount,r.guar.fee,r.guar.cur],[17241.38,68.97,'IQD']);
+ chk('cert pots',[r.cert.netP,r.cert.payP],[{IQD:1189.66,USD:0},{IQD:1070.69,USD:0}]);
+ chk('cert scalars',[r.cert.netToDate,r.cert.toDate,r.cert.due,r.cert.payable,r.cert.cur],[1189.66,1241.38,1189.66,1103.45,'IQD']);
+ chk('cert mos/pen',[r.cert.mos,r.cert.mosCur,r.cert.penalties,r.cert.penCur],[68.97,'IQD',50,'IQD']);
+ chk('purchase',[r.pur.price,r.pur.total,r.pur.qty,r.pur.cur],[3.4483,68.97,20,'IQD']);
+ chk('actual (USD stays)',[r.act.amount,r.act.cur],[300,'IQD']); chk('labourPay',[r.lp.amount,r.lp.cur],[275.86,'IQD']);
+ chk('receipt (USD stays)',[r.rec.amount,r.rec.cur],[2000,'IQD']); chk('expense',[r.exp.amount,r.exp.cur],[100,'IQD']);
+ await p.click('.tab[data-tab="cash"]'); await p.waitForTimeout(1500); console.log('cash hero:', (await p.textContent('.cash-hero').catch(()=>'-')).replace(/\s+/g,' ').slice(0,200));
+ console.log('errors',errs.filter(e=>!/localStorage/.test(e))); await b.close(); })();

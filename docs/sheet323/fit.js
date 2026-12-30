@@ -1,0 +1,6 @@
+// node fit.js sheet.html…   how many mm stay free between the text and the foot line on each page (under 3 mm = too full)
+const {chromium}=require('playwright');
+(async()=>{ const b=await chromium.launch(); let bad=0; for(const f of process.argv.slice(2)){ const p=await b.newPage({viewport:{width:900,height:1300}}); await p.goto('file://'+require('path').resolve(f)); await p.evaluate(()=>document.fonts.ready);
+  const g=await p.evaluate(()=>[...document.querySelectorAll('.pg')].map(pg=>{ const mm=pg.getBoundingClientRect().height/297, foot=pg.querySelector('.ft').getBoundingClientRect().top; const low=Math.max(...[...pg.querySelectorAll('.once li,.job li')].map(e=>e.getBoundingClientRect().bottom)); return Math.round((foot-low)/mm*10)/10; }));
+  const wide=await p.evaluate(()=>[...document.querySelectorAll('.pg')].some(pg=>[...pg.querySelectorAll('.job,.once li')].some(e=>{ const r=e.getBoundingClientRect(), q=pg.getBoundingClientRect(); return r.left<q.left||r.right>q.right; })));
+  if(g.some(x=>x<3)||wide) bad=1; console.log(require('path').basename(f),'free above the foot, mm:',g.join(' | '),wide?'TOO WIDE':'',g.some(x=>x<3)?'TOO FULL':'ok'); await p.close(); } await b.close(); process.exit(bad); })();

@@ -1,0 +1,12 @@
+// The activity list hides money from people who may not see it. Every action the app writes must stand in one of the lists of features2.js (LOG_CASH, LOG_PAY, LOG_AT, LOG_OPEN):
+// an action that stands in none is hidden as soon as its text holds something like "500 USD", also when that is only the name of an item
+const test=require('node:test'), assert=require('node:assert'), fs=require('fs'), path=require('path'), D=path.join(__dirname,'..');
+const src=fs.readdirSync(D).filter(f=>/^(features\d*|app|actions|mreq_[a-z]+)\.js$/.test(f)).map(f=>fs.readFileSync(path.join(D,f),'utf8')).join('\n');
+const one=/const LOG_CASH=[\s\S]*?const logNeed=[^\n]*\n/.exec(src)[0], R=new Function(one+'return {LOG_CASH,LOG_PAY,LOG_AT,LOG_OPEN,logNeed};')();
+// the first argument of every call: all the names it can give
+function names(){ const out=new Set(); let i=0; while((i=src.indexOf('logAct(',i))>=0){ let j=i+7,d=0,q='',a=''; for(;j<src.length;j++){ const c=src[j]; if(q){ if(c==='\\') j++; else if(c===q) q=''; a+=c; continue; } if(c==='"'||c==="'"||c==='`') q=c; if(c==='('||c==='['||c==='{') d++; if(c===')'||c===']'||c==='}'){ if(!d) break; d--; } if(c===','&&!d) break; a+=c; } i=j; if(/^action$/.test(a.trim())) continue;
+    const parts=a.replace(/^\{([\s\S]*)\}\[\w+\]$/,'$1').split(/[?:,]/); const L=[...a.matchAll(/"([^"]+)"(\s*\+)?/g)].filter(m=>!/===?\s*$/.test(a.slice(0,m.index))); assert.ok(L.length,'no name in logAct('+a); L.forEach(m=>out.add(m[2]?m[1]+'x':m[1])); } return [...out]; }
+test('every action the app writes stands in a list of the activity log',()=>{ const N=names(); assert.ok(N.length>80,N.length+' names'); const none=N.filter(n=>!R.LOG_CASH.test(n)&&!R.LOG_PAY.test(n)&&!R.LOG_AT[n]&&!R.LOG_OPEN.test(n)&&n!=='Payment undone'); assert.deepStrictEqual(none,[]); });
+test('a sum in a name hides nothing, a sum of an unknown action is for the cash book',()=>{ const need=(action,detail)=>R.logNeed({action,detail});
+  assert.strictEqual(need('Added item','Safe box 500 USD · Room 1'),''); assert.strictEqual(need('Imported Excel BOQ','Villa Erbil 2026 USD.xlsx · 45'),''); assert.strictEqual(need('Task done','Pay 500 USD to the driver'),''); assert.strictEqual(need('Gave a task','Pay 500 USD to the driver → Shilan'),'');
+  assert.strictEqual(need('Some older entry','for IQD 3,210,000'),'cash'); assert.strictEqual(need('Payment undone','IPC 1'),''); assert.strictEqual(need('Payment undone','Hama · IQD 5,000'),'payroll'); assert.strictEqual(R.logNeed({action:'Added item',detail:'x',need:'cash'}),'cash'); });

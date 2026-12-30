@@ -1,0 +1,243 @@
+[
+ {
+  "key": "bathroom",
+  "label": "Bathroom / WC",
+  "latin": [
+   "bath",
+   "wc",
+   "w.c",
+   "toilet",
+   "shower",
+   "washroom",
+   "lav",
+   "powder",
+   "banyo",
+   "tuvalet",
+   "duş",
+   "lavabo"
+  ],
+  "arabic": [
+   "حمام",
+   "حمّام",
+   "مرحاض",
+   "تواليت",
+   "دورة مياه",
+   "مغاسل"
+  ],
+  "kurdish": [
+   "حەمام",
+   "گەرماو",
+   "تەوالێت",
+   "ئاودەست"
+  ]
+ },
+ {
+  "key": "kitchen",
+  "label": "Kitchen",
+  "latin": [
+   "kit",
+   "pantry",
+   "cook",
+   "mutfak",
+   "kiler"
+  ],
+  "arabic": [
+   "مطبخ"
+  ],
+  "kurdish": [
+   "چێشتخانە",
+   "مەتبەخ",
+   "موتبەخ"
+  ]
+ },
+ {
+  "key": "stair",
+  "label": "Staircase",
+  "latin": [
+   "stair",
+   "merdiven"
+  ],
+  "arabic": [
+   "درج",
+   "سلم",
+   "سلّم"
+  ],
+  "kurdish": [
+   "پەیژە",
+   "پلیکانە",
+   "قادرمە"
+  ]
+ },
+ {
+  "key": "balcony",
+  "label": "Balcony",
+  "latin": [
+   "balc",
+   "terrace",
+   "veranda",
+   "porch",
+   "balkon",
+   "teras"
+  ],
+  "arabic": [
+   "شرفة",
+   "بلكون",
+   "بالكون",
+   "تراس"
+  ],
+  "kurdish": [
+   "باڵکۆن",
+   "بەلەکۆن",
+   "هەیوان"
+  ]
+ },
+ {
+  "key": "corridor",
+  "label": "Corridor / lobby",
+  "latin": [
+   "corr",
+   "lobby",
+   "passage",
+   "entr",
+   "foyer",
+   "hallway",
+   "koridor",
+   "antre",
+   "giriş",
+   "hol"
+  ],
+  "arabic": [
+   "ممر",
+   "مدخل",
+   "ردهة",
+   "لوبي"
+  ],
+  "kurdish": [
+   "ڕاڕەو",
+   "راڕەو",
+   "دەروازە",
+   "هۆڵی چوونەژوور"
+  ]
+ },
+ {
+  "key": "store",
+  "label": "Store / laundry",
+  "latin": [
+   "stor",
+   "laund",
+   "util",
+   "maid",
+   "closet",
+   "depo",
+   "kiler",
+   "çamaşır"
+  ],
+  "arabic": [
+   "مخزن",
+   "غسيل"
+  ],
+  "kurdish": [
+   "كوگا",
+   "کۆگا",
+   "عەمبار",
+   "جلشۆر"
+  ]
+ },
+ {
+  "key": "living",
+  "label": "Living room",
+  "latin": [
+   "liv",
+   "lounge",
+   "recep",
+   "salon",
+   "family",
+   "sitting",
+   "majlis",
+   "hall",
+   "oturma",
+   "misafir odası"
+  ],
+  "arabic": [
+   "صالة",
+   "معيشة",
+   "استقبال",
+   "جلوس",
+   "مجلس",
+   "ديوان"
+  ],
+  "kurdish": [
+   "هۆڵ",
+   "ژووری دانیشتن",
+   "دیوەخان",
+   "میوانخانە"
+  ]
+ },
+ {
+  "key": "dining",
+  "label": "Dining room",
+  "latin": [
+   "dining",
+   "diner",
+   "dinner",
+   "yemek"
+  ],
+  "arabic": [
+   "طعام",
+   "سفرة"
+  ],
+  "kurdish": [
+   "نانخواردن",
+   "ژووری نان"
+  ]
+ },
+ {
+  "key": "office",
+  "label": "Office",
+  "latin": [
+   "office",
+   "study",
+   "work",
+   "workroom",
+   "workspace",
+   "library",
+   "ofis",
+   "çalışma",
+   "büro"
+  ],
+  "arabic": [
+   "مكتب",
+   "دراسة",
+   "مكتبة"
+  ],
+  "kurdish": [
+   "نووسینگە",
+   "ئۆفیس",
+   "ژووری کار"
+  ]
+ },
+ {
+  "key": "bedroom",
+  "label": "Bedroom",
+  "latin": [
+   "bed",
+   "master",
+   "guest",
+   "nurs",
+   "yatak",
+   "çocuk odası",
+   "misafir"
+  ],
+  "arabic": [
+   "غرفة نوم",
+   "نوم",
+   "غرفة الضيوف"
+  ],
+  "kurdish": [
+   "ژووری نوستن",
+   "نوستن",
+   "ژووری خەو",
+   "خەوتن"
+  ]
+ }
+]

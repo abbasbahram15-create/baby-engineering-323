@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Step 2 design</title>
+<meta name="claude:search" content="A design page for the owner of a construction app: the bill of quantities app as a Windows program and an Android file for ten engineers, without a web address, a card or a monthly cost. What the engineers see, the owner's page, new versions, copies of the work, what is needed from the owner, what was tried and what is not known yet.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#0b1f4b,#e9effd);--soft:light-dark(#465782,#a8b7dc);--line:light-dark(#c3cfe9,#2a3b6c);--band:light-dark(#0b1f4b,#0e2557);--hot:light-dark(#c70d4f,#ff5f95);--tint:light-dark(#eef3fe,#0e1c40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Red Hat Text","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(32px,4.6vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{font-family:"Red Hat Display","Segoe UI",system-ui,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.2vw,52px);line-height:1.05}h2{font-size:clamp(27px,3vw,38px);line-height:1.1;margin-bottom:.4em}h3{font-size:20px;line-height:1.25;margin-bottom:.35em}
+p{margin:0 0 .8em;max-width:66ch}ul,ol{margin:0;padding:0;list-style:none}.soft{color:var(--soft)}img{max-width:100%;height:auto;display:block}
+header{background:var(--band);color:#fff}.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:26px clamp(26px,5vw,72px);align-items:end}
+.top p{font-size:18px;color:#dbe4fa;margin:16px 0 0}.top p.l{font-size:16px;color:#c3d1f5}
+.ask{border-left:3px solid #ff5f95;padding-left:20px}.ask h2{font-size:19px;margin:0 0 10px}.ask li{color:#dbe4fa;line-height:1.45;padding-bottom:9px}.ask li:last-child{padding:0}.ask b{color:#fff}
+.dark{background:var(--band);color:#fff}.dark>.in>p{color:#dbe4fa}
+.phs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(272px,1fr);gap:clamp(16px,2.6vw,36px);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}.phs li{scroll-snap-align:start}.phs p{color:#dbe4fa;margin:16px auto 0;max-width:300px;font-size:16px}
+.eg{font-size:14px;color:#c3d1f5;margin:18px 0 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,52px)}
+.t li{padding:0 0 9px 20px;position:relative;line-height:1.45}.t li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--soft)}
+.deep{background:var(--tint)}
+.gate{background:var(--hot);color:light-dark(#fff,#200510);font-weight:700;padding:15px 20px;margin:26px 0;font-size:18px;line-height:1.35}
+.side{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(22px,3.4vw,48px);align-items:start}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:14px;color:var(--soft);font-weight:500;padding:0 16px 8px 0}td{padding:13px 22px 13px 0;border-top:1px solid var(--line);vertical-align:top}
+.stop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(22px,3.4vw,48px);align-items:start;border-top:1px solid var(--line);padding-top:20px;margin-top:20px}.stop b.h{display:block;color:var(--hot);font-size:18px;line-height:1.4;margin-bottom:10px}.stop figure{margin:0}
+.shot{border:1px solid var(--line);margin:0 0 26px}.cap{font-size:14.5px;color:var(--soft);margin:8px 0 0}
+.k b.f{display:block;font:800 clamp(44px,6vw,76px)/1 "Red Hat Display",system-ui,sans-serif;margin-bottom:.12em}
+.st{counter-reset:s var(--from,0)}.st li{counter-increment:s;position:relative;padding:0 0 11px 32px;line-height:1.45}.st li::before{content:counter(s);position:absolute;left:0;top:0;font-weight:700;color:var(--hot);font-variant-numeric:tabular-nums}
+.ch{display:grid;gap:clamp(26px,3.4vw,44px)}.ch>li{border-top:2px solid var(--ink);padding-top:16px}.ch p{margin:0 0 4px;color:var(--soft)}.op{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px;margin-top:12px}.op>div{line-height:1.45;padding:14px 16px;border:1px solid var(--line)}.op>div.y{border:2px solid var(--hot);background:var(--bg)}.op b{display:block;margin-bottom:4px}.op.o2{grid-template-columns:repeat(2,minmax(0,1fr))}.op i{font-style:normal;color:var(--hot);font-weight:700;font-size:14.5px}.op em{font-style:normal;color:var(--soft);display:block;margin-top:5px}
+{{css}}
+.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 236px;gap:clamp(24px,3.4vw,52px);align-items:start}.trio figure{margin:0}.trio img{border:1px solid var(--line);border-radius:14px}
+@media(max-width:900px){.top,.two,.three,.side,.stop,.trio,.op,.op.o2{grid-template-columns:minmax(0,1fr)}.trio img{max-width:260px}}
+@media(max-width:680px){.phs{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr);gap:30px;overflow:visible}.phs .sc{min-height:0}.phs .bt{margin-top:6px}.phs p{margin-top:12px}.pc thead{display:none}.pc tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 12px;padding:11px 0;border-top:1px solid #e1e7f0}.pc tr:first-child{border:0}.pc td{border:0;padding:0;color:#55647a}.pc td:first-child{color:#14202e}.pc td:nth-child(3)::after{content:" projects"}.pc td:nth-child(4){grid-column:1/-1;margin-top:6px}}
+</style></head><body>
+<header><div class="in top"><div><h1>Step 2: two files for ten engineers</h1>
+<p>Yes, it is okay. We start without a web address. The ten get a Windows program and an Android file. It costs nothing, and you need no card.</p>
+<p>Nothing is built yet. Read this page, then tell me in the chat: build it, or change something.</p></div>
+<div class="ask"><h2>Your four answers</h2><ul>
+<li><b>Ten engineers first.</b> They use it free and tell us what is wrong.</li>
+<li><b>Two files, no web address for now.</b> New versions come into the installed app by themselves. A new file is needed only seldom.</li>
+<li><b>Pay for the database when a customer pays.</b> Until then we use the free one.</li>
+<li><b>One project stays free.</b> This comes with the payment, later.</li></ul></div></div></header>
+
+<section id="need"><div class="in"><h2>What I need from you</h2>
+<div class="three" style="margin-top:18px"><div><h3>For your own test</h3><ol class="st">
+<li>Your yes.</li>
+<li>Three switches and a second lock in Supabase. I write you every step.</li>
+<li>A Windows PC and an Android phone. You install both files, sign up, and try ten things. I give you the list.</li></ol></div>
+<div><h3>Before the ten come in</h3><ol class="st" style="--from:3">
+<li>A WhatsApp number that users may see.</li>
+<li>Read ten screens in Kurdish. Send me the wrong words.</li>
+<li>Choose about ten engineers. Ask each which phone and which Windows he has.</li>
+<li>Send them the files and the word by WhatsApp. Be beside each of them, or on the phone, when he installs.</li></ol></div>
+<div><h3>During the test</h3><ol class="st" style="--from:7">
+<li>Open the app on your PC every day or two. It makes the copy of all accounts, and it keeps the free database awake.</li>
+<li>Answer the ten on WhatsApp, and tell me what they say.</li></ol></div></div></div></section>
+
+<section class="dark" id="see"><div class="in"><h2>What an engineer sees</h2><p>Sketches with invented people and prices.</p>{{phones}}</div></section>
+
+<section class="deep" id="you"><div class="in"><h2>Your page, inside the same app</h2>
+<div class="two"><p>Only you can open it, with your password and a code from your phone. It shows people and numbers, not their projects.</p>
+<p><b>Somebody forgot his password?</b> He writes to you on WhatsApp. You press New password and send it to him. He must choose his own at once.</p></div>
+<div class="side" style="margin-top:14px"><div>{{pc}}<p class="cap">Sketch. The people are invented.</p></div><div>{{ver}}<p class="cap">A new version comes to you first. When it is good, you give it to everybody. If something is wrong, you go back.</p></div></div></div></section>
+
+<section id="safe"><div class="in trio"><div><h2>Their work is kept in three places</h2><ul class="t">
+<li><b>On the server.</b> What somebody deletes can be brought back for 30 days.</li>
+<li><b>On his own device.</b> Every day the app saves a copy of his projects there.</li>
+<li><b>On your PC.</b> Every day a locked copy of all accounts. The key is not on the PC. It is in the safe copy that I send you.</li></ul></div>
+<div><h2>When something stops</h2><ul class="t">
+<li><b>The internet goes away while he works:</b> he goes on. It is sent later by itself.</li>
+<li><b>He starts the app without internet:</b> today it does not open. I can build this now, or after the test. I tried it once: a project with 1,200 items opened with the same total. I recommend now, and I ask you in the chat.</li>
+<li><b>Nobody uses the app for a week:</b> the free database goes to sleep. Nothing is lost. You press one button in Supabase, or you write to me.</li></ul></div>
+<figure><img src="{{offline}}" alt="A room of 22.8 square metres in the app on an Android phone in flight mode. At the top it says: Offline, 2 waiting" width="500" height="832"><figcaption class="cap">No sketch: today's app from an Android file, on a simulated phone. The internet is off. Two changes wait.</figcaption></figure></div></section>
+
+<section class="deep" id="first"><div class="in"><h2>I repair this before the ten come</h2>
+<div class="stop" style="border:0;padding:0;margin:10px 0 0"><div><b class="h">Today his first bill has 20 correct quantities, and every price is zero. Nothing tells him.</b>
+<ul class="t"><li>A line above the bill: 20 items have no price. It opens one page with only these items.</li>
+<li>The app asks before a tender with a price of zero goes out.</li>
+<li>The tender is a PDF with his own name and logo. One small line stays at the bottom: Made with B.A.B.Y BOQ.</li>
+<li>One form to sign up, not two.</li>
+<li>On new Android phones the keyboard covers the password, and the Back button closes the app.</li>
+<li>The known faults that could lose somebody's work.</li></ul></div>
+<figure><img class="shot" style="margin:0" src="{{zero}}" alt="Part of a room on a phone: porcelain floor tile, 31 pieces, price IQD 0" width="720" height="556"><figcaption class="cap">Part of his first room today, on a phone. The 31 tiles are right, the price is zero.</figcaption></figure></div></div></section>
+
+<section id="tried"><div class="in three"><div><h3>What I tried already</h3><ul class="t">
+{{tried}}</ul></div>
+<div><h3>Not known yet</h3><ul class="t">
+<li>A real Windows PC and a real phone. That is why you test first.</li>
+<li>Whether WhatsApp lets both files through. If not, use a USB stick. Gmail refuses such files, and Iraq has ordered Telegram blocked.</li>
+<li>Windows warns about a program it does not know. He presses More info, then Run anyway. On a few new PCs Windows refuses it completely until a setting is changed.</li></ul></div>
+<div><h3>Not in the test</h3><ul class="t">
+<li>iPhone. An iPhone cannot install our file. He can use a Windows PC.</li>
+<li>Phones with Android 8 or older.</li>
+<li>Payment, plans and receipts.</li>
+<li>Pictures and files on the server.</li>
+<li>Several people in one account.</li></ul></div></div></section>
+
+<section class="deep" id="decided"><div class="in"><h2>What I decided. Tell me if you see it differently</h2>
+<div class="two" style="margin-top:14px"><ul class="t">
+<li>At most 12 people can come in with the word. You can switch it off. Everybody else waits for your yes.</li>
+<li>Each engineer can have 10 projects in the test.</li>
+<li>Nobody loses his work when payment starts. The app tells them at least 14 days before.</li>
+<li>It keeps today's look. The new look comes in step 3.</li></ul><ul class="t">
+<li>You could technically look into the database, and you can give a new password. When you ask me to repair something, I can reach it too. The privacy page in the app says all this.</li>
+<li>Who wants to leave writes to you. We remove his account within 7 days.</li>
+<li>The test takes at least two weeks. It is good when five of the ten have made a priced bill for a real job and nobody has lost work.</li></ul></div></div></section>
+
+<section id="later"><div class="in"><h2>Later, with a new page and a new yes</h2>
+<div class="two"><p>Web address, page for browsers and iPhones, e‑mail, plans, payment and receipts. I show you the rules again before I build that part. The accounts, the projects and the installed files of the ten stay as they are.</p>
+<div><p><b>babyboq.com</b> was still free on 25 December. It costs about $12 a year. You can buy it any day if you want to keep it for us.</p>
+<p><b>Google</b> starts in January 2027 to ask makers of Android files for their name, country after country. It costs $25 once and needs your identity card. The ten do not need it. We do it before March.</p></div></div></div></section>
+</body></html>

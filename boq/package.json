@@ -1,0 +1,11 @@
+{
+  "name": "baby-engineering-build",
+  "version": "1.0.0",
+  "description": "Build and scramble the B.A.B.Y Engineering app",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "javascript-obfuscator": "4.1.1",
+    "acorn": "8.8.2"
+  },
+  "private": true
+}

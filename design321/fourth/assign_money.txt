@@ -1,0 +1,31 @@
+Changed lines of the design that are YOURS (money). Each entry: line number, size in characters, the section it stands in, and how it begins.
+Read the full text with: sed -n '<line>p' on the design file. The text this replaced is in fourth/changes.diff (find the hunk whose header has "+<line>").
+
+--- ### Mine (each can be overturned when he reads this)
+  147  (193 chars)  18. **WhatsApp bill text** (`features4.js:196-206`, found beside line 24): the line "Direct cost (materials + labour)" is removed from the message; th
+  149  (867 chars)  **Its trade amounts follow the tender paper** (third check). The paper's trade headings become the sums of its printed lines (line 10), while the mess
+  151  (315 chars)  No new text ("Rounding" comes with line 10). `d4_labels` asserts the message holds "Tender price" and not "Direct cost"; `d1_tender` asserts that ever
+  167  (911 chars)  24. **Tender paper against certificates** (line 10): a line amount on the tender paper can differ from the same line's "Contract amount" on a payment 
+  169  (378 chars)  **Trade headings** on the paper are the sums of their printed lines, so a heading can differ from the same trade's amount elsewhere in the app (certif
+  171  (742 chars)  **A quantity with a third decimal** (third check). The limit above holds only when the printed quantity is the stored one. Quantities the app works ou
+  173  (81 chars)  One rounded rate for the bill, the tender, the certificates and Excel is 3.3.
+  219  (573 chars)  32. **The certificate's paid state is drawn by the person's real right to change it** (line 31; third check). The heading is drawn inside `renderSite`
+  221  (497 chars)  The wrapper now keeps the value `canWrite` had before its override in a variable the heading reads. "May change the paid state" = that value and the "
+  223  (226 chars)  The Accounting manager still marks a certificate paid as today, by recording the client's payment against it in the cash book (`features9.js:80-82`); 
+  225  (877 chars)  33. **"Change rate" on a supplier payment** (line 23; third check). The owner is asked to have his accountant look at old payments made in the other c
+  227  (246 chars)  `t5_money` gains: a $ 1,000 invoice paid with IQD 1,310,000 at a saved rate of 1,315 shows $ 3.80 still owed; Change rate to 1,310: the invoice reads 
+  229  (354 chars)  Editing or deleting a supplier payment stays 3.3, and an old other-currency payment made without choosing an invoice stays "Paid in advance" until the
+--- #### Line 31 — The accountant cannot see that a certificate is paid, or print it
+  707  (583 chars)  **Designer's correction (third check).** Decision 32 replaces the condition in the Fix below ("not a bill editor who sees prices"), which gives the wr
+--- #### Line 10 — Tender document: quantity × rate does not give the amount on most lines
+  830  (108 chars)  **The owner's answer (13 December 2026).** Question 2: one small "Rounding" row, as this section is written.
+  832  (419 chars)  **Designer's correction (after the check).** Decision 24 states the leftover against payment certificates: up to half a dinar for each unit of quantit
+  834  (693 chars)  **Designer's correction (third check).** (1) The quantity is printed with two decimals, or with three when the stored quantity has a third (decision 2
+--- #### Line 24 — Tender document always shows the client the direct cost, overheads, profit and wastage
+  880  (364 chars)  **Designer's correction (third check).** Decision 18 as corrected: the WhatsApp message takes its trade amounts and its Rounding line from `tenderLine
+--- #### Line 23 — A dollar invoice paid in dinars is filed under the wrong currency and stays unpaid
+  967  (723 chars)  **Designer's correction (after the check).** (1) "Delete and enter again", offered below for an old dinar payment made without choosing an invoice, is
+  969  (447 chars)  **Designer's correction (third check).** Decision 33 adds "Change rate" on an existing supplier payment, so points (2) and (3) of the correction above
+--- #### Line 20 — Owner and accountant see different company totals; cash-book figures differ by a dinar
+ 1211  (575 chars)  **Designer's correction (after the check).** `r7_money_agree` finds the cash tile by position, not by the label "Profit so far" (section 8, item 3). H
+ 1213  (399 chars)  **Designer's correction (third check).** "Every person reads the same figure" holds when the total is shown in one of the project's own two currencies
